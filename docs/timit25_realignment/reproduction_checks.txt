@@ -1,0 +1,18 @@
+PASS  segmentation.json: top-level keys equal
+PASS  segmentation.json: deep-equal to delivered (1e-6)
+PASS  segmentation.json: all 25 cut windows identical
+PASS  001_005_ref2tar.npy: identical to delivered  [max|diff| = 0 frames, n = 919]
+PASS  SPARC-CTW QC: mean_abs_r = 0.7618  [0.7618]
+PASS  SPARC-CTW QC: end shift +34 fr absorbed in log
+PASS  SPARC-CTW QC: mean |r| 0.762, max 0.843 in log
+PASS  006_010_ref2tar_mfcc.npy: identical to delivered  [max|diff| = 0 fr]
+PASS  006_010: plateau QC (max_frozen_s = 0.0 on 5 sentences)  [max 0.0]
+PASS  011_015_ref2tar_mfcc.npy: identical to delivered  [max|diff| = 0 fr]
+PASS  011_015: plateau QC (max_frozen_s = 0.0 on 5 sentences)  [max 0.0]
+PASS  016_020_ref2tar_mfcc.npy: identical to delivered  [max|diff| = 0 fr]
+PASS  016_020: plateau QC (max_frozen_s = 0.0 on 5 sentences)  [max 0.0]
+PASS  021_025_ref2tar_mfcc.npy: identical to delivered  [max|diff| = 0 fr]
+PASS  021_025: plateau QC (max_frozen_s = 0.0 on 5 sentences)  [max 0.0]
+PASS  per-sentence MRI frames used: all 20 values match the delivered QC
+
+ALL CHECKS PASS

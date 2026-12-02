@@ -1,0 +1,409 @@
+{
+ "blocks": {
+  "001_005": {
+   "ref_frames": 919,
+   "tar_frames": 953,
+   "mean_abs_r": 0.7618,
+   "test_alignment_log": "[test] inter-session shift absorbed by the CTW: start +0 fr. (+0.00 s), end +34 fr. (+0.68 s), mean deviation from no-realignment 46.0 fr.\n[test] correlations ref EMA vs warped MRI (12 channels, |r|): mean 0.762, max 0.843, min 0.672 ; inverted channels: 0/12"
+  }
+ },
+ "sparc_source": {
+  "001_005": "tests/fixtures (committed SPARC outputs)"
+ },
+ "pending": [
+  "006_010",
+  "011_015",
+  "016_020",
+  "021_025"
+ ],
+ "mfcc_fallback": {
+  "006_010": {
+   "method": "block-level speech-continuous MFCC DTW (wrapvideo parameters, ONE symmetric2 DTW per block through the 5 sentence clusters of both sessions, silences excluded \u2014 never rendered) + ctw_ref_to_tar-style densification + slope in [0.2, 4.0] guaranteed (the MRI always advances >= 0.2x real time; frozen stretches are impossible by construction)",
+   "ema_clusters": [
+    [
+     0.788,
+     2.814
+    ],
+    [
+     4.51,
+     5.976
+    ],
+    [
+     8.102,
+     10.526
+    ],
+    [
+     12.751,
+     14.178
+    ],
+    [
+     15.565,
+     17.181
+    ]
+   ],
+   "mri_clusters": [
+    [
+     2.24,
+     4.12
+    ],
+    [
+     5.58,
+     7.17
+    ],
+    [
+     9.23,
+     11.28
+    ],
+    [
+     13.99,
+     15.56
+    ],
+    [
+     17.21,
+     18.69
+    ]
+   ],
+   "n_ref50": 1036,
+   "n_anchors": 549,
+   "mri_dur_s": 20.06,
+   "per_sentence": {
+    "6": {
+     "ema_cut": [
+      0.688,
+      2.964
+     ],
+     "mri_frames_used": 59,
+     "mri_25hz_frames_available": 57,
+     "max_frozen_s": 0.0
+    },
+    "7": {
+     "ema_cut": [
+      4.41,
+      6.126
+     ],
+     "mri_frames_used": 51,
+     "mri_25hz_frames_available": 43,
+     "max_frozen_s": 0.0
+    },
+    "8": {
+     "ema_cut": [
+      8.002,
+      10.676
+     ],
+     "mri_frames_used": 63,
+     "mri_25hz_frames_available": 67,
+     "max_frozen_s": 0.0
+    },
+    "9": {
+     "ema_cut": [
+      12.651,
+      14.328
+     ],
+     "mri_frames_used": 47,
+     "mri_25hz_frames_available": 42,
+     "max_frozen_s": 0.0
+    },
+    "10": {
+     "ema_cut": [
+      15.465,
+      17.331
+     ],
+     "mri_frames_used": 50,
+     "mri_25hz_frames_available": 47,
+     "max_frozen_s": 0.0
+    }
+   }
+  },
+  "011_015": {
+   "method": "block-level speech-continuous MFCC DTW (wrapvideo parameters, ONE symmetric2 DTW per block through the 5 sentence clusters of both sessions, silences excluded \u2014 never rendered) + ctw_ref_to_tar-style densification + slope in [0.2, 4.0] guaranteed (the MRI always advances >= 0.2x real time; frozen stretches are impossible by construction)",
+   "ema_clusters": [
+    [
+     0.948,
+     2.554
+    ],
+    [
+     4.31,
+     6.824
+    ],
+    [
+     8.66,
+     10.895
+    ],
+    [
+     12.811,
+     14.477
+    ],
+    [
+     16.453,
+     17.979
+    ]
+   ],
+   "mri_clusters": [
+    [
+     1.71,
+     3.27
+    ],
+    [
+     5.07,
+     7.36
+    ],
+    [
+     9.78,
+     11.98
+    ],
+    [
+     14.07,
+     15.79
+    ],
+    [
+     17.84,
+     19.28
+    ]
+   ],
+   "n_ref50": 939,
+   "n_anchors": 581,
+   "mri_dur_s": 20.707,
+   "per_sentence": {
+    "11": {
+     "ema_cut": [
+      0.848,
+      2.704
+     ],
+     "mri_frames_used": 47,
+     "mri_25hz_frames_available": 46,
+     "max_frozen_s": 0.0
+    },
+    "12": {
+     "ema_cut": [
+      4.21,
+      6.974
+     ],
+     "mri_frames_used": 78,
+     "mri_25hz_frames_available": 69,
+     "max_frozen_s": 0.0
+    },
+    "13": {
+     "ema_cut": [
+      8.56,
+      11.045
+     ],
+     "mri_frames_used": 63,
+     "mri_25hz_frames_available": 62,
+     "max_frozen_s": 0.0
+    },
+    "14": {
+     "ema_cut": [
+      12.711,
+      14.627
+     ],
+     "mri_frames_used": 55,
+     "mri_25hz_frames_available": 48,
+     "max_frozen_s": 0.0
+    },
+    "15": {
+     "ema_cut": [
+      16.353,
+      18.129
+     ],
+     "mri_frames_used": 45,
+     "mri_25hz_frames_available": 44,
+     "max_frozen_s": 0.0
+    }
+   }
+  },
+  "016_020": {
+   "method": "block-level speech-continuous MFCC DTW (wrapvideo parameters, ONE symmetric2 DTW per block through the 5 sentence clusters of both sessions, silences excluded \u2014 never rendered) + ctw_ref_to_tar-style densification + slope in [0.2, 4.0] guaranteed (the MRI always advances >= 0.2x real time; frozen stretches are impossible by construction)",
+   "ema_clusters": [
+    [
+     0.718,
+     2.903
+    ],
+    [
+     4.59,
+     6.565
+    ],
+    [
+     8.441,
+     9.927
+    ],
+    [
+     11.634,
+     13.27
+    ],
+    [
+     14.956,
+     16.792
+    ]
+   ],
+   "mri_clusters": [
+    [
+     1.39,
+     3.46
+    ],
+    [
+     5.45,
+     7.44
+    ],
+    [
+     9.6,
+     11.14
+    ],
+    [
+     12.79,
+     14.15
+    ],
+    [
+     16.59,
+     18.71
+    ]
+   ],
+   "n_ref50": 925,
+   "n_anchors": 559,
+   "mri_dur_s": 19.5,
+   "per_sentence": {
+    "16": {
+     "ema_cut": [
+      0.618,
+      3.053
+     ],
+     "mri_frames_used": 68,
+     "mri_25hz_frames_available": 61,
+     "max_frozen_s": 0.0
+    },
+    "17": {
+     "ema_cut": [
+      4.49,
+      6.715
+     ],
+     "mri_frames_used": 61,
+     "mri_25hz_frames_available": 56,
+     "max_frozen_s": 0.0
+    },
+    "18": {
+     "ema_cut": [
+      8.341,
+      10.077
+     ],
+     "mri_frames_used": 46,
+     "mri_25hz_frames_available": 43,
+     "max_frozen_s": 0.0
+    },
+    "19": {
+     "ema_cut": [
+      11.534,
+      13.42
+     ],
+     "mri_frames_used": 49,
+     "mri_25hz_frames_available": 47,
+     "max_frozen_s": 0.0
+    },
+    "20": {
+     "ema_cut": [
+      14.856,
+      16.942
+     ],
+     "mri_frames_used": 59,
+     "mri_25hz_frames_available": 52,
+     "max_frozen_s": 0.0
+    }
+   }
+  },
+  "021_025": {
+   "method": "block-level speech-continuous MFCC DTW (wrapvideo parameters, ONE symmetric2 DTW per block through the 5 sentence clusters of both sessions, silences excluded \u2014 never rendered) + ctw_ref_to_tar-style densification + slope in [0.2, 4.0] guaranteed (the MRI always advances >= 0.2x real time; frozen stretches are impossible by construction)",
+   "ema_clusters": [
+    [
+     0.728,
+     2.265
+    ],
+    [
+     4.031,
+     5.657
+    ],
+    [
+     7.283,
+     9.149
+    ],
+    [
+     11.075,
+     12.631
+    ],
+    [
+     14.497,
+     16.483
+    ]
+   ],
+   "mri_clusters": [
+    [
+     1.26,
+     2.86
+    ],
+    [
+     4.8,
+     6.52
+    ],
+    [
+     8.12,
+     9.97
+    ],
+    [
+     12.34,
+     13.73
+    ],
+    [
+     15.65,
+     17.69
+    ]
+   ],
+   "n_ref50": 897,
+   "n_anchors": 531,
+   "mri_dur_s": 19.37,
+   "per_sentence": {
+    "21": {
+     "ema_cut": [
+      0.628,
+      2.415
+     ],
+     "mri_frames_used": 46,
+     "mri_25hz_frames_available": 45,
+     "max_frozen_s": 0.0
+    },
+    "22": {
+     "ema_cut": [
+      3.931,
+      5.807
+     ],
+     "mri_frames_used": 23,
+     "mri_25hz_frames_available": 47,
+     "max_frozen_s": 0.0
+    },
+    "23": {
+     "ema_cut": [
+      7.183,
+      9.299
+     ],
+     "mri_frames_used": 54,
+     "mri_25hz_frames_available": 53,
+     "max_frozen_s": 0.0
+    },
+    "24": {
+     "ema_cut": [
+      10.975,
+      12.781
+     ],
+     "mri_frames_used": 56,
+     "mri_25hz_frames_available": 45,
+     "max_frozen_s": 0.0
+    },
+    "25": {
+     "ema_cut": [
+      14.397,
+      16.633
+     ],
+     "mri_frames_used": 59,
+     "mri_25hz_frames_available": 56,
+     "max_frozen_s": 0.0
+    }
+   }
+  }
+ }
+}
