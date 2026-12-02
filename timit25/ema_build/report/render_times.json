@@ -1,0 +1,421 @@
+{
+ "fps": 100,
+ "scale": 2,
+ "radius_px": 8,
+ "labels": {
+  "T1": "TT",
+  "T2": "TB",
+  "T3": "TD",
+  "UL": "UL",
+  "LL": "LL",
+  "JAW": "JT"
+ },
+ "passes": [
+  "white rings",
+  "colored dots",
+  "USC-TIMIT labels"
+ ],
+ "wall_s": 2056.2,
+ "videos": [
+  {
+   "n": 1,
+   "side": "covtl",
+   "frames": 258,
+   "seconds": 46.0,
+   "bytes": 544564,
+   "error": null
+  },
+  {
+   "n": 1,
+   "side": "vtl",
+   "frames": 162,
+   "seconds": 30.0,
+   "bytes": 446996,
+   "error": null
+  },
+  {
+   "n": 2,
+   "side": "covtl",
+   "frames": 493,
+   "seconds": 136.0,
+   "bytes": 1124361,
+   "error": null
+  },
+  {
+   "n": 2,
+   "side": "vtl",
+   "frames": 255,
+   "seconds": 72.6,
+   "bytes": 762420,
+   "error": null
+  },
+  {
+   "n": 3,
+   "side": "covtl",
+   "frames": 309,
+   "seconds": 82.9,
+   "bytes": 667498,
+   "error": null
+  },
+  {
+   "n": 3,
+   "side": "vtl",
+   "frames": 156,
+   "seconds": 43.3,
+   "bytes": 412542,
+   "error": null
+  },
+  {
+   "n": 4,
+   "side": "covtl",
+   "frames": 455,
+   "seconds": 140.0,
+   "bytes": 1144191,
+   "error": null
+  },
+  {
+   "n": 4,
+   "side": "vtl",
+   "frames": 237,
+   "seconds": 78.1,
+   "bytes": 739540,
+   "error": null
+  },
+  {
+   "n": 5,
+   "side": "covtl",
+   "frames": 441,
+   "seconds": 121.7,
+   "bytes": 978585,
+   "error": null
+  },
+  {
+   "n": 5,
+   "side": "vtl",
+   "frames": 244,
+   "seconds": 69.1,
+   "bytes": 710144,
+   "error": null
+  },
+  {
+   "n": 6,
+   "side": "covtl",
+   "frames": 462,
+   "seconds": 134.5,
+   "bytes": 1037489,
+   "error": null
+  },
+  {
+   "n": 6,
+   "side": "vtl",
+   "frames": 241,
+   "seconds": 73.2,
+   "bytes": 725199,
+   "error": null
+  },
+  {
+   "n": 7,
+   "side": "covtl",
+   "frames": 367,
+   "seconds": 101.2,
+   "bytes": 776495,
+   "error": null
+  },
+  {
+   "n": 7,
+   "side": "vtl",
+   "frames": 193,
+   "seconds": 68.9,
+   "bytes": 560124,
+   "error": null
+  },
+  {
+   "n": 8,
+   "side": "covtl",
+   "frames": 541,
+   "seconds": 101.4,
+   "bytes": 1297630,
+   "error": null
+  },
+  {
+   "n": 8,
+   "side": "vtl",
+   "frames": 282,
+   "seconds": 53.6,
+   "bytes": 849729,
+   "error": null
+  },
+  {
+   "n": 9,
+   "side": "covtl",
+   "frames": 319,
+   "seconds": 61.2,
+   "bytes": 619034,
+   "error": null
+  },
+  {
+   "n": 9,
+   "side": "vtl",
+   "frames": 156,
+   "seconds": 28.5,
+   "bytes": 449337,
+   "error": null
+  },
+  {
+   "n": 10,
+   "side": "covtl",
+   "frames": 375,
+   "seconds": 72.5,
+   "bytes": 731782,
+   "error": null
+  },
+  {
+   "n": 10,
+   "side": "vtl",
+   "frames": 190,
+   "seconds": 36.6,
+   "bytes": 557063,
+   "error": null
+  },
+  {
+   "n": 11,
+   "side": "covtl",
+   "frames": 407,
+   "seconds": 73.6,
+   "bytes": 945593,
+   "error": null
+  },
+  {
+   "n": 11,
+   "side": "vtl",
+   "frames": 217,
+   "seconds": 42.4,
+   "bytes": 632985,
+   "error": null
+  },
+  {
+   "n": 12,
+   "side": "covtl",
+   "frames": 585,
+   "seconds": 112.3,
+   "bytes": 1278289,
+   "error": null
+  },
+  {
+   "n": 12,
+   "side": "vtl",
+   "frames": 342,
+   "seconds": 68.0,
+   "bytes": 1000994,
+   "error": null
+  },
+  {
+   "n": 13,
+   "side": "covtl",
+   "frames": 545,
+   "seconds": 148.5,
+   "bytes": 1168096,
+   "error": null
+  },
+  {
+   "n": 13,
+   "side": "vtl",
+   "frames": 335,
+   "seconds": 63.9,
+   "bytes": 938038,
+   "error": null
+  },
+  {
+   "n": 14,
+   "side": "covtl",
+   "frames": 395,
+   "seconds": 106.4,
+   "bytes": 852085,
+   "error": null
+  },
+  {
+   "n": 14,
+   "side": "vtl",
+   "frames": 202,
+   "seconds": 41.9,
+   "bytes": 599148,
+   "error": null
+  },
+  {
+   "n": 15,
+   "side": "covtl",
+   "frames": 369,
+   "seconds": 133.6,
+   "bytes": 788211,
+   "error": null
+  },
+  {
+   "n": 15,
+   "side": "vtl",
+   "frames": 187,
+   "seconds": 67.6,
+   "bytes": 534539,
+   "error": null
+  },
+  {
+   "n": 16,
+   "side": "covtl",
+   "frames": 474,
+   "seconds": 145.8,
+   "bytes": 1078109,
+   "error": null
+  },
+  {
+   "n": 16,
+   "side": "vtl",
+   "frames": 261,
+   "seconds": 97.2,
+   "bytes": 784987,
+   "error": null
+  },
+  {
+   "n": 17,
+   "side": "covtl",
+   "frames": 443,
+   "seconds": 161.9,
+   "bytes": 944163,
+   "error": null
+  },
+  {
+   "n": 17,
+   "side": "vtl",
+   "frames": 259,
+   "seconds": 95.1,
+   "bytes": 754679,
+   "error": null
+  },
+  {
+   "n": 18,
+   "side": "covtl",
+   "frames": 344,
+   "seconds": 98.3,
+   "bytes": 785938,
+   "error": null
+  },
+  {
+   "n": 18,
+   "side": "vtl",
+   "frames": 200,
+   "seconds": 74.7,
+   "bytes": 561510,
+   "error": null
+  },
+  {
+   "n": 19,
+   "side": "covtl",
+   "frames": 351,
+   "seconds": 94.1,
+   "bytes": 775497,
+   "error": null
+  },
+  {
+   "n": 19,
+   "side": "vtl",
+   "frames": 209,
+   "seconds": 58.1,
+   "bytes": 564920,
+   "error": null
+  },
+  {
+   "n": 20,
+   "side": "covtl",
+   "frames": 382,
+   "seconds": 104.8,
+   "bytes": 933843,
+   "error": null
+  },
+  {
+   "n": 20,
+   "side": "vtl",
+   "frames": 221,
+   "seconds": 61.3,
+   "bytes": 662807,
+   "error": null
+  },
+  {
+   "n": 21,
+   "side": "covtl",
+   "frames": 384,
+   "seconds": 101.1,
+   "bytes": 876938,
+   "error": null
+  },
+  {
+   "n": 21,
+   "side": "vtl",
+   "frames": 208,
+   "seconds": 54.4,
+   "bytes": 595124,
+   "error": null
+  },
+  {
+   "n": 22,
+   "side": "covtl",
+   "frames": 362,
+   "seconds": 75.5,
+   "bytes": 787031,
+   "error": null
+  },
+  {
+   "n": 22,
+   "side": "vtl",
+   "frames": 161,
+   "seconds": 46.5,
+   "bytes": 456625,
+   "error": null
+  },
+  {
+   "n": 23,
+   "side": "covtl",
+   "frames": 463,
+   "seconds": 123.7,
+   "bytes": 881688,
+   "error": null
+  },
+  {
+   "n": 23,
+   "side": "vtl",
+   "frames": 218,
+   "seconds": 62.5,
+   "bytes": 614118,
+   "error": null
+  },
+  {
+   "n": 24,
+   "side": "covtl",
+   "frames": 360,
+   "seconds": 62.5,
+   "bytes": 776275,
+   "error": null
+  },
+  {
+   "n": 24,
+   "side": "vtl",
+   "frames": 178,
+   "seconds": 48.2,
+   "bytes": 534835,
+   "error": null
+  },
+  {
+   "n": 25,
+   "side": "covtl",
+   "frames": 503,
+   "seconds": 65.6,
+   "bytes": 1155958,
+   "error": null
+  },
+  {
+   "n": 25,
+   "side": "vtl",
+   "frames": 256,
+   "seconds": 34.1,
+   "bytes": 823995,
+   "error": null
+  }
+ ]
+}

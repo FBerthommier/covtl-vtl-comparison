@@ -1,0 +1,18 @@
+{
+ "block": "001_005",
+ "mri_frames": 477,
+ "ctw_source": "sparc-ctw (SPARC estimates, tslearn CTW)",
+ "head_shift_600px": [
+  0.0,
+  0.0
+ ],
+ "head_shift_conf": 1.0,
+ "mri_frames_used_per_sentence": {
+  "1": 32,
+  "2": 58,
+  "3": 37,
+  "4": 60,
+  "5": 58
+ },
+ "wall_s": 0.1
+}

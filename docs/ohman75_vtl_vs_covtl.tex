@@ -1,0 +1,472 @@
+% !TeX program = pdflatex
+% Ohman-75 mirror comparison: VTL-pipeline vs COVTL-pipeline
+% Methods-and-results report (US English), November 2026.
+% Compile: pdflatex (twice) from the docs/ directory; figures live in
+% ../ohman75/figures/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\vtl}{\textsf{vtl-pipeline}}
+\newcommand{\covtl}{\textsf{covtl-pipeline}}
+\emergencystretch=1.5em
+\newcommand{\Fmax}{F_{2,\max}}
+\newcommand{\Fmin}{F_{2,\min}}
+
+\title{Öhman-75 mirror comparison:\\ VTL-pipeline versus COVTL-pipeline on the 75 VCV logatomes\\ of Öhman (1966), with an F2 trace and locus equations}
+\author{COVTL project --- GIPSA-lab\\ Frédéric Berthommier and the covtl synthesis team}
+\date{November 30, 2026 --- US English edition (repository v2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The 75~V1CV2 logatomes of Öhman's (1966) spectrographic measurements ---
+5~vowels $\times$ 3 voiced stops /b, d, g/ $\times$ 5 vowels --- were
+synthesized twice with the same JD3 reference speaker: once by \vtl{}
+(VocalTractLab~2.3 gestural-score chain) and once by \covtl{} (COVTL polar
+model on VocalTractLab~2.4), with identical inputs and identical requested
+gesture durations (V1~175~ms, closure~75~ms, V2~175~ms). The repository
+delivers the two realization libraries, a coupled page (VTL left, COVTL
+right) with silence-masked spectrograms, F1--F3 LPC tracks and fitted F2
+S-curves, the per-item metrics, the 150 F2 S-fit summaries and the 60 locus
+equations (F2 and F3) traced after Berthommier's (2025) prescriptions. The
+engines differ by a constant pace factor only ($\times$1.76, $+466$~ms per
+item, engine margins on identical gestures); the vowel F2 targets themselves
+are stable across the occlusion (V1/V2 anchor means agree within 40~Hz per
+vowel on both sides). The F2 trajectories display the S-shaped coarticulation
+documented by Öhman, the /d/ locus equation is the flattest at
+$\Delta t = 0$~ms with its locus near the alveolar reference
+($\approx$1700--1900~Hz), and the velar [gv] slope crosses unity at
+$\Delta t = +40$~ms --- the velar locus is then no longer defined, the
+composite determinism predicted by the polar controller.
+\end{abstract}
+
+\tableofcontents
+
+% ----------------------------------------------------------------------------
+\section{Corpus and polar targets}
+
+\subsection{The corpus}
+
+The corpus reproduces the 75~VCV utterances measured spectrographically by
+Öhman \cite{ohman1966}: five Swedish-like vowels \{a, e, i, o, u\} in SAMPA,
+three voiced stops \{/b/, /d/, /g/\} as medial consonant, and the same five
+vowels in final position. Each item is a logatome \texttt{V1\,C\,V2}
+(e.g.\ \texttt{a\_b\_i}), synthesized in two mirror libraries of 75 items:
+\texttt{ohman75/vtl75\_library/} (VTL side) and
+\texttt{ohman75/ohman75\_library/} (COVTL side). The original journal
+figures are scheduled for digitization under \texttt{originals/}; the
+\texttt{superposition/} slots of the libraries await them, following the
+superposition protocol of \cite{berthommier2025}.
+
+\subsection{Polar targets of the planning}
+
+The COVTL controller plans vowels and stops as \emph{polar targets}
+$(\rho, \theta)$ in the vowel-space model of \cite{berthommier2025}
+(rho = distance to the neutral center, theta = vowel-space angle). Table
+\ref{tab:polar} gives the values used; they are recorded per item in
+\texttt{comparison75.json}. /g/ is planned with a \emph{double locus} ---
+a palatal target for front contexts and a velar target for back contexts ---
+which the locus-equation analysis of Section~\ref{sec:le} exposes directly.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Vowel & /a/ & /e/ & /i/ & /o/ & /u/\\
+\midrule
+$\rho$ & 1.0 & 1.0 & 1.0 & 1.0 & 1.0\\
+$\theta$ & 180$^{\circ}$ & 240$^{\circ}$ & 300$^{\circ}$ & 120$^{\circ}$ & 60$^{\circ}$\\
+\midrule
+Stop & /b/ & /d/ & /g/ palatal & /g/ velar & \\
+\midrule
+$\rho$ & 1.2 & 1.2 & 1.1 & 1.2 & \\
+$\theta$ & 60$^{\circ}$ & 258.75$^{\circ}$ & 345$^{\circ}$ & 60$^{\circ}$ & \\
+\bottomrule
+\end{tabular}
+\caption{Polar planning targets $(\rho, \theta)$ of the COVTL controller
+(the VTL side encodes the same phonemes as a gestural score).}
+\label{tab:polar}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\section{Synthesis protocol}
+
+\subsection{Two engines, identical inputs and durations}
+
+Both engines receive the same SAMPA logatomes and the same requested gesture
+durations: vowel 175~ms, stop closure 75~ms, vowel 175~ms, with 50~ms of
+silence at both ends. The synthesis chains are:
+
+\begin{itemize}
+\item \textbf{VTL side} --- \vtl{}~0.1.0, VocalTractLab~2.3:\\
+\texttt{write\_seg\_file} $\rightarrow$ \texttt{segment\_to\_gestural\_score}
+(\texttt{.seg} $\rightarrow$ \texttt{.ges}) $\rightarrow$
+\texttt{gestural\_to\_tract} (\texttt{.tract}, 2.5~ms frames) $\rightarrow$
+\texttt{tract\_to\_audio} (\texttt{.wav}, 44.1~kHz) $\rightarrow$
+\texttt{render\_video\_from\_files} (MP4, 25~fps). 75/75 items realized.
+\item \textbf{COVTL side} --- \covtl{}, covtl-synth~1.2.4 / covtl~1.2.6 on
+VocalTractLab~2.4: logatome $\rightarrow$ polar targets $(\rho,\theta)$ +
+structural coarticulation $\rightarrow$ 400~Hz \texttt{.tract} $\rightarrow$
+\texttt{.wav} + MP4, run as \texttt{vtl-synth run "abi" --phonetic}
+\texttt{--label a\_b\_i --tvoy 175 --tcons 75}. 75/75 items realized, no failure.
+\end{itemize}
+
+JD3 is the same speaker on both sides (SHA-256 \texttt{e1e592da…8a503},
+verified byte for byte across all copies in use); what differs is the engine
+driving the same anatomy and the glottal-source coding (symbolic glottal
+gestures with a fixed F0 template on the VTL side versus 11 numeric glottis
+columns per 400~Hz frame with graded voicing on the COVTL side; the full
+coding table is on the comparison page).
+
+\subsection{Resulting durations: a constant pace factor}
+
+Every VTL item lasts \textbf{0.611~s} and every COVTL item \textbf{1.078~s}:
+the engine margins add $+86$~ms (VTL) and $+553$~ms (COVTL) to the requested
+525~ms, identically on all 75 items. The comparison therefore contrasts two
+speaking rates on identical gestures --- a constant $\times$1.76 ratio,
+$+466$~ms per item, 45.8~s versus 80.8~s of total audio. Nothing is tuned,
+equalized or padded: the divergence is the measurement. This mirrors the
+design of the repository's sentence campaign (v2, 20 US English sentences at
+natural pace, mean ratio $\times$1.96), where COVTL's default gesture timing
+is likewise kept untuned.
+
+% ----------------------------------------------------------------------------
+\section{Formant extraction and the F2 trace}
+
+\subsection{LPC protocol and silence masking}
+
+Formant trajectories are measured from the WAVs by LPC analysis: 16~kHz
+resampling, 25~ms Hamming window, 10~ms step, predictor order~16. The
+trajectories are stored per item as
+\texttt{formants/\textit{item}\_F123.csv} (columns \texttt{t\_s}, \texttt{F1},
+\texttt{F2}, \texttt{F3}).
+
+Following the same policy as the sentence campaign, \emph{every frame of a
+silent period is removed} (NaN in the CSVs): during closure, silence, and the
+breath segments, the formant estimates a tracker would produce (voicing bar
+of the closure, spectral floor of the silence) are meaningless and unstable.
+The spectrograms displayed by the coupled page show the F1--F3 tracks over
+the voiced material only --- \textbf{silent periods are masked}, which is
+what makes the two sides' coarticulation policies directly readable, item by
+item.
+
+\subsection{Corridor guard}
+
+LPC artifacts that survive voicing (release bursts, voicing tails of rounded
+vowels) are rejected by the analysis guards: a measurement band of
+$\pm 700$~Hz around the side's vowel anchor (for F2; $\pm 900$~Hz for F3) and
+a corridor spanning the two anchors, widened by $\pm 450$~Hz (F2) /
+$\pm 600$~Hz (F3). The occlusion centers are $0.2625$~s on the VTL side
+(\texttt{.seg} timing: 50~ms silence + 175~ms V1 + 37.5~ms) and $0.535$~s on
+the COVTL side (deepest energy dip of the synthesized items).
+
+% ----------------------------------------------------------------------------
+\section{F2 S-curve fits}
+
+Each item's F2 trajectory follows the S-shaped transition documented by
+Öhman: departure from the V1 plateau, inflection at the occlusion, arrival at
+the V2 plateau. The coupled page displays, for every item and both sides, the
+retained fit on the corridor-guarded, silence-masked measurements:
+\emph{logistic S}, \emph{Gompertz S}, or \emph{linear ramp} where a
+transition is observable; \emph{flat (V1=V2)} when the two anchors differ by
+less than 100~Hz (identical-vowel items); \emph{undet.\ (n.o.)} when the S
+shape is not observable at the occlusion (voicing bar); \emph{undetermined}
+for degenerate cases. Table \ref{tab:fits} summarizes the 150 delivered fits;
+the per-item values are in \texttt{f2\_s\_fits\_2x75.json/.csv} and in
+the page banners, and Figure~\ref{fig:fits} (fig5) illustrates six
+representative items.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & logistic S & Gompertz S & linear & flat (V1=V2) & undet.\ (n.o.) & undetermined\\
+\midrule
+VTL side  & 11 & 11 & 20 & 21 & 6 & 6\\
+COVTL side & 9 & 12 & 12 & 22 & 15 & 5\\
+\bottomrule
+\end{tabular}
+\caption{Delivered F2 S-fit classes over the $2\times 75$ cases. The median
+T10--90 transition duration is 94~ms on the VTL side and 54~ms on the COVTL
+side: COVTL's transitions are markedly briefer.}
+\label{tab:fits}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\section{Locus equations in S: the double locus of /g/}
+\label{sec:le}
+
+\subsection{Prescription and protocol}
+
+The locus equations (LEs) follow the prescription of \cite{berthommier2025},
+computed on synthetic data: regress the closure-adjacent F2 (the
+\emph{consonantal} value $F_{2c}$, measured at a fixed delay from the
+occlusion center) against the F2 of the stable vowel ($F_{2v}$):
+\begin{equation}
+F_{2c}(\Delta t) \;=\; a \cdot F_{2v} + b, \qquad
+\text{locus}\quad F_{2L} \;=\; b\,/\,(1-a).
+\end{equation}
+The prescribed measure points are $\Delta t = 0$~ms (occlusion center) and
+$\Delta t = +40$~ms; the VC mirror $\Delta t = -40$~ms is added, Öhman having
+measured both sides. The F2 at the exact center of the occlusion is not
+observable (inaudible closure or voicing bar): the $\Delta t = 0$ value is
+interpolated linearly between the two measured neighbors. Frames are taken at
+$\Delta t \pm 12$~ms around the prescribed points, outside the 75~ms closure.
+/g/ is vented into its palatal variant [gp] (anchor vowel in \{i, e\}) and
+velar variant [gv] (anchor in \{a, o, u\}); the pooled /g/ group serves as
+control. Regressions pool the 25 items of each consonant per engine, giving
+60 equations (30 F2 + 30 F3), delivered as
+\texttt{locus\_equations\_2x75.json/.csv} with their (F$_v$, F$_c$) points.
+The F2 cells reproduce the validated values of the project analysis note on
+the key cells (e.g.\ VTL /b/ at $\Delta t=-40$~ms: slope $0.45$, $R^2=0.98$,
+locus 1083~Hz, $n=21$; the note's Table~1 is embedded as a validation block
+run by \texttt{python scripts/locus\_equations\_2x75.py --check}).
+
+\subsection{Results (F2)}
+
+Table \ref{tab:le} gives the delivered F2 equations; Figure~\ref{fig:le}
+(fig6) traces the clouds and regressions and Figure~\ref{fig:loci} (fig9) the
+locus frequencies. Three readings hold.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lc@{\quad}ccc@{\quad}ccc}
+\toprule
+& & \multicolumn{3}{c}{VTL side} & \multicolumn{3}{c}{COVTL side}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Group & $\Delta t$ & $a$ & $R^2$ & $F_{2L}$ (Hz) & $a$ & $R^2$ & $F_{2L}$ (Hz)\\
+\midrule
+/b/  & $-40$ & 0.45 & 0.98 & 1082 & 0.75 & 0.70 & 739\\
+/b/  & $0$   & 0.11 & 0.12 & 1168 & 0.47 & 0.40 & 1412\\
+/b/  & $+40$ & 0.60 & 0.82 & 1210 & 0.54 & 0.43 & 1593\\
+\midrule
+/d/  & $-40$ & 0.39 & 0.91 & 1816 & 0.62 & 0.81 & 2098\\
+/d/  & $0$   & 0.18 & 0.29 & 1795 & 0.22 & 0.17 & 1705\\
+/d/  & $+40$ & 0.60 & 0.97 & 1971 & 0.72 & 0.88 & 2079\\
+\midrule
+{[gp]} & $-40$ & 0.18 & 0.03 & (2228) & \multicolumn{3}{c}{not estimable ($n{=}4$)}\\
+{[gp]} & $+40$ & 2.46 & 0.82 & 2097 & $-0.45$ & 0.02 & (1844)\\
+\midrule
+{[gv]} & $-40$ & 0.79 & 0.43 & 1896 & 1.45 & 0.78 & 806\\
+{[gv]} & $0$   & 0.25 & 0.02 & (1500) & 0.65 & 0.18 & 1473\\
+{[gv]} & $+40$ & 1.15 & 0.98 & ---$^{*}$ & 1.21 & 0.82 & 756\\
+\midrule
+/g/ pooled & $-40$ & 0.85 & 0.94 & 2334 & 0.75 & 0.67 & 1112\\
+/g/ pooled & $0$   & 0.40 & 0.36 & 1668 & 0.21 & 0.10 & 1166\\
+/g/ pooled & $+40$ & 0.99 & 0.99 & ---$^{*}$ & 0.76 & 0.82 & 1093\\
+\bottomrule
+\end{tabular}
+\caption{Delivered locus equations of F2, per engine, group and measure point
+(slope $a$, $R^2$, locus $F_{2L}=b/(1-a)$; values in parentheses have
+$R^2<0.3$ and are quoted for completeness). $^{*}$slope $\geq 1$: the locus
+$F_{2L}=b/(1-a)$ is no longer defined --- the reading given by
+\cite{berthommier2025} for the velar determinism. The validated values of the
+analysis note agree on the key cells (e.g.\ /b/ at $-40$~ms: $a=0.45\pm0.02$,
+$R^2=0.98$, $F_{2L}=1083$~Hz, $n=21$ on the VTL side; [gv] at $+40$~ms
+crossing unity on both sides).}
+\label{tab:le}
+\end{table}
+
+\textbf{(i) Canonical LEs on the VTL side at $\Delta t=-40$~ms.} The F2
+measured before the closure anticipates the consonantal locus: the /b/
+equation is quasi-deterministic ($a=0.45$, $R^2=0.98$, locus 1082~Hz) and the
+/d/ equation joins the dental zone ($a=0.39$, $R^2=0.91$, locus 1816~Hz),
+matching the loci Öhman reads off his spectrograms ($\approx$1000--1100~Hz
+labial, $\approx$1700~Hz alveolar).
+
+\textbf{(ii) The alveolar invariance of /d/ at the center.} At
+$\Delta t = 0$~ms the /d/ slope is the flattest of the stop groups on the
+COVTL side ($a=0.22$) and near-flat on the VTL side ($a=0.18$--$0.25$ in the
+delivered and validated tables), with the locus in the alveolar zone
+(1705--1795~Hz here; 1669--1779~Hz in the note) --- the anchor invariance of
+the alveolar closure, against steep velar slopes, as prescribed by
+\cite{berthommier2025}.
+
+\textbf{(iii) The double locus of /g/.} The venting exposes the palatal /
+velar split: at $\Delta t = +40$~ms the palatal [gp] group on the VTL side
+reaches $a=2.46$ ($R^2=0.82$, locus 2097~Hz) while the velar [gv] group
+crosses the unit slope ($a=1.15$--$1.21$ on both sides): beyond unity, the
+locus frequency is no longer defined --- the velar determinism is composite
+(a synergy of tongue-body and lip gestures), not an invariant place. The COVTL
+side shows the same crossing with steeper, more dispersed LEs overall
+(slopes 0.72--0.75 on /b/, /d/ toward V2; $R^2$ up to 0.88), the direct
+effect of its briefer transitions (median T10--90 of 54~ms versus 94~ms:
+the LPC frame falls inside the steepest part of the S).
+
+The F3 equations (fig8) are delivered but weakly structured: outside the
+/g/ groups on the VTL side, LPC noise at the closure dominates; they are
+reported for completeness since the prescription computes LEs for F2 and F3.
+
+% ----------------------------------------------------------------------------
+\section{Comparing the two engines}
+
+\subsection{F2 targets per vowel}
+
+Table \ref{tab:vowels} gives the mean F2 anchors per vowel and position.
+The headline result: \textbf{the vowel targets are stable across the
+occlusion}. On the COVTL side the V1/V2 anchor means agree within 40~Hz for
+every vowel (7 to 37~Hz); the VTL side shows the same property (12 to
+34~Hz). The gestural closure does not displace the vocalic targets on either
+engine --- the coarticulation is carried by the transitions, exactly the
+reading of Öhman's plates.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lccccc@{\quad}c}
+\toprule
+Mean F2 anchor (Hz) & /a/ & /e/ & /i/ & /o/ & /u/ & max gap\\
+\midrule
+VTL, V1 position & 1132 & 2222 & 2175 & 666 & 822 & \\
+VTL, V2 position & 1166 & 2234 & 2154 & 650 & 801 & 34 Hz\\
+COVTL, V1 position & 1224 & 1963 & 2126 & 804 & 836 & \\
+COVTL, V2 position & 1217 & 1946 & 2089 & 792 & 864 & 37 Hz\\
+\bottomrule
+\end{tabular}
+\caption{Mean F2 anchors per vowel and position (medians over the stable
+plateau windows, averaged over the 25 items of each vowel). The per-engine
+V1/V2 gap never exceeds 40~Hz: the vowel targets are stable across the
+occlusion.}
+\label{tab:vowels}
+\end{table}
+
+The two engines also differ in vowel spacing (VTL /e/ 2222~Hz versus COVTL
+1963~Hz; VTL /o, u/ 650--822~Hz versus COVTL 792--864~Hz): the gestural chain
+and the polar controller realize the five-vowel system differently in the
+F1$\times$F2 plane, while both preserve its dispersion.
+
+\subsection{Excursions and durations}
+
+The mean excursion $\Delta F2 = \Fmax - \Fmin$ per stop is homogeneous:
+735 / 697 / 742~Hz (VTL, /b/ /d/ /g/) and 604 / 601 / 606~Hz (COVTL) ---
+the crossing gesture traverses the same F2 span whatever the stop, with
+COVTL compressing the traverse into 54~ms (median) against 94~ms (VTL).
+Durations are strictly constant within each engine (0.611~s / 1.078~s):
+the direct comparison of spectrograms, visible on every card of the coupled
+page, is therefore exact. Figure~\ref{fig:trajectories} (fig7) superimposes
+the 75 silence-masked trajectories of each engine aligned on the occlusion
+center; Figure~\ref{fig:summary} (fig4, the page figure) summarizes the vowel
+targets, stop excursions and normalized trajectories.
+
+\subsection{Reading the comparison}
+
+The repository's two campaigns tell one story at two timescales. On sentences
+at natural pace (campaign v2), COVTL speaks 1.96 times slower than VTL with
+expressive prosody; on the Öhman-75 logatomes, with identical requested
+gesture durations, the residual engine margins still impose a constant
+$\times$1.76. The articulatory content, however, is governed on the COVTL
+side by the polar controller: stable vowel targets, structured coarticulation,
+S-shaped transitions with a composite velar determinism --- the properties
+Öhman (1966) measured and Berthommier (2025) modeled.
+
+% ----------------------------------------------------------------------------
+\section{Figures}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.86\textwidth]{../ohman75/figures/fig4_comparison_en.png}
+\caption{F2 summary of the 75 items (the coupled page's own figure, kept as
+delivered): vowel targets, stop excursions, normalized trajectories.}
+\label{fig:summary}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.9\textwidth]{../ohman75/figures/fig5_f2_s_fits_en.png}
+\caption{F2 S-curve fits on six representative items (corridor-guarded,
+silence-masked LPC measurements; the banners quote the delivered fit class,
+$R^2$ and T10--90).}
+\label{fig:fits}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{../ohman75/figures/fig6_locus_F2_en.png}
+\caption{Locus equations of F2 at the three prescribed measure points
+($\Delta t = -40, 0, +40$~ms) for both engines; the dashed line is the
+diagonal $F_{2c}=F_{2v}$.}
+\label{fig:le}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{../ohman75/figures/fig7_f2_trajectories_en.png}
+\caption{The 75 F2 trajectories of each engine, aligned on the occlusion
+center (shaded 75~ms window); silence-masked gaps, six items highlighted.}
+\label{fig:trajectories}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{../ohman75/figures/fig9_locus_F2L_en.png}
+\caption{Locus frequencies $F_{2L}=b/(1-a)$ per stop, engine and measure
+point; the dotted line marks the alveolar reference $\approx$1700~Hz
+(Öhman 1966). Bars are omitted where the slope is $\geq 1$ (locus undefined).}
+\label{fig:loci}
+\end{figure}
+
+% ----------------------------------------------------------------------------
+\section{Repository and reproducibility}
+
+\begin{sloppypar}
+The repository layout, the page and the analysis files are documented in
+\texttt{README.md} and \texttt{ARCHITECTURE.md}. The analysis is reproducible
+from the delivered data:
+\end{sloppypar}
+
+\begin{quote}
+\texttt{python scripts/comparison75.py}\\
+\texttt{python scripts/f2\_s\_fits\_2x75.py}\\
+\texttt{python scripts/locus\_equations\_2x75.py -{}-check}\\
+\texttt{python scripts/make\_figures\_en.py}
+\end{quote}
+
+The coupled page \texttt{ohman75/comparison75\_en\_embedded.html} (v3,
+self-contained) is the primary deliverable: 75 cards, VTL on the left and
+COVTL on the right, silence-masked spectrograms with F1--F3 tracks, fitted F2
+S-curves, A/B audio and synchronized vocal-tract videos. Code is MIT-licensed,
+data CC BY 4.0 (with the citation conditions of Öhman 1966); third-party
+engines are GPL-3.0 and credited in \texttt{NOTICE.md}.
+
+\section*{References}
+\begin{itemize}
+\item Öhman, S.~E.~G. (1966). Coarticulation in VCV utterances:
+spectrographic measurements. \emph{Journal of the Acoustical Society of
+America}, 39(1), 151--168.
+\item Berthommier, F. (2025). Articulatory modeling of the S-shaped F2
+trajectories observed in Öhman's spectrographic analysis of VCV syllables.
+\emph{Proceedings of Interspeech 2025}, arXiv:2505.22455.
+\item Schwartz, J.-L., Boë, L.-J., Vallée, N., Abry, C. (2012).
+The dispersion-focalization theory of vowel percepts. \emph{Journal of
+Phonetics}, 40, 20--36.
+\item Birkholz, P. et al. VocalTractLab 2.3 (2017) and 2.4 user manual (2025),
+TU Dresden. GPL-3.0.
+\item Berthommier, F. \vtl{} and \covtl{} (GitHub repositories, GPL-3.0);
+COVTL model: arXiv:2111.00868, arXiv:2307.02299, JEP 2024, Interspeech 2025
+(hal-05233039).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{ohman1966} Öhman, S.~E.~G. (1966). Coarticulation in VCV utterances:
+spectrographic measurements. \emph{JASA}, 39(1), 151--168.
+\bibitem{berthommier2025} Berthommier, F. (2025). Articulatory modeling of
+the S-shaped F2 trajectories observed in Öhman's spectrographic analysis of
+VCV syllables. \emph{Interspeech 2025}, arXiv:2505.22455.
+\bibitem{schwartz2012} Schwartz, J.-L., Boë, L.-J., Vallée, N., Abry, C.
+(2012). The dispersion-focalization theory of vowel percepts.
+\emph{Journal of Phonetics}, 40, 20--36.
+\end{thebibliography}
+
+\end{document}

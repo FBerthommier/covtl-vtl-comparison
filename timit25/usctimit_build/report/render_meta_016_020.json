@@ -1,0 +1,18 @@
+{
+ "block": "016_020",
+ "mri_frames": 488,
+ "ctw_source": "mfcc-dtw fallback (wrapvideo audio DTW, no models)",
+ "head_shift_600px": [
+  1.7,
+  -1.7
+ ],
+ "head_shift_conf": 0.919,
+ "mri_frames_used_per_sentence": {
+  "16": 77,
+  "17": 64,
+  "18": 46,
+  "19": 56,
+  "20": 59
+ },
+ "wall_s": 301.4
+}

@@ -1,0 +1,30 @@
+{
+ "a": {
+  "file": "work/ema/sanity/ab_a583.npz",
+  "sha": "a583bdaaa7ffe216d65b088cc7541664e2633bfff76b79c63861fdd7bc571f00"
+ },
+ "b": {
+  "file": "work/ema/sanity/ab_e1e5.npz",
+  "sha": "e1e592dae13991e981c17bcc326cccc7bce3705e3862eb77fdeaeb238418a503"
+ },
+ "keys": {
+  "001_vtl": {
+   "max_dx_cm": 0.0,
+   "max_dy_cm": 0.0
+  },
+  "001_covtl": {
+   "max_dx_cm": 0.0,
+   "max_dy_cm": 0.0
+  },
+  "003_vtl": {
+   "max_dx_cm": 0.0,
+   "max_dy_cm": 0.0
+  },
+  "003_covtl": {
+   "max_dx_cm": 0.0,
+   "max_dy_cm": 0.0
+  }
+ },
+ "worst_cm": 0.0,
+ "verdict": "identical"
+}

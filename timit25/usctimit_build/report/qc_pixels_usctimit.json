@@ -1,0 +1,360 @@
+{
+ "thresholds": {
+  "pix_tol": 40,
+  "min_pix": 20,
+  "move_px_between_picks": 400.0,
+  "label_box_std": 25
+ },
+ "videos": [
+  {
+   "video": "001_this_was_easy_for_us.mp4",
+   "n_frames": 125,
+   "picks": [
+    12,
+    62,
+    112
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 66.7,
+   "max_move_px": 42.0,
+   "ok": true
+  },
+  {
+   "video": "002_jane_may_earn_more_money_by_working_hard.mp4",
+   "n_frames": 225,
+   "picks": [
+    22,
+    112,
+    202
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 67.8,
+   "max_move_px": 61.4,
+   "ok": true
+  },
+  {
+   "video": "003_she_is_thinner_than_i_am.mp4",
+   "n_frames": 151,
+   "picks": [
+    15,
+    75,
+    135
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 68.9,
+   "max_move_px": 37.7,
+   "ok": true
+  },
+  {
+   "video": "004_bright_sunshine_shimmers_on_the_ocean.mp4",
+   "n_frames": 219,
+   "picks": [
+    21,
+    109,
+    197
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 67.3,
+   "max_move_px": 44.7,
+   "ok": true
+  },
+  {
+   "video": "005_nothing_is_as_offensive_as_innocence.mp4",
+   "n_frames": 214,
+   "picks": [
+    21,
+    107,
+    192
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 65.3,
+   "max_move_px": 39.6,
+   "ok": true
+  },
+  {
+   "video": "006_why_yell_or_worry_over_silly_items.mp4",
+   "n_frames": 227,
+   "picks": [
+    22,
+    113,
+    204
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 71.6,
+   "max_move_px": 43.4,
+   "ok": true
+  },
+  {
+   "video": "007_where_were_you_while_we_were_away.mp4",
+   "n_frames": 171,
+   "picks": [
+    17,
+    85,
+    153
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 67.5,
+   "max_move_px": 49.8,
+   "ok": true
+  },
+  {
+   "video": "008_are_your_grades_higher_or_lower_than_nancy_s.mp4",
+   "n_frames": 267,
+   "picks": [
+    26,
+    133,
+    240
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 69.5,
+   "max_move_px": 43.4,
+   "ok": true
+  },
+  {
+   "video": "009_he_will_allow_a_rare_lie.mp4",
+   "n_frames": 167,
+   "picks": [
+    16,
+    83,
+    150
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 67.2,
+   "max_move_px": 58.3,
+   "ok": true
+  },
+  {
+   "video": "010_will_robin_wear_a_yellow_lily.mp4",
+   "n_frames": 186,
+   "picks": [
+    18,
+    93,
+    167
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 65.3,
+   "max_move_px": 49.2,
+   "ok": true
+  },
+  {
+   "video": "011_swing_your_arm_as_high_as_you_can.mp4",
+   "n_frames": 185,
+   "picks": [
+    18,
+    92,
+    166
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 68.5,
+   "max_move_px": 53.8,
+   "ok": true
+  },
+  {
+   "video": "012_before_thursday_s_exam_review_every_formula.mp4",
+   "n_frames": 276,
+   "picks": [
+    27,
+    138,
+    248
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 72.1,
+   "max_move_px": 59.9,
+   "ok": true
+  },
+  {
+   "video": "013_the_museum_hires_musicians_every_evening.mp4",
+   "n_frames": 248,
+   "picks": [
+    24,
+    124,
+    223
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 69.2,
+   "max_move_px": 21.9,
+   "ok": true
+  },
+  {
+   "video": "014_a_roll_of_wire_lay_near_the_wall.mp4",
+   "n_frames": 191,
+   "picks": [
+    19,
+    95,
+    171
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 64.6,
+   "max_move_px": 78.7,
+   "ok": true
+  },
+  {
+   "video": "015_carl_lives_in_a_lively_home.mp4",
+   "n_frames": 177,
+   "picks": [
+    17,
+    88,
+    159
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 69.0,
+   "max_move_px": 60.7,
+   "ok": true
+  },
+  {
+   "video": "016_alimony_harms_a_divorced_man_s_wealth.mp4",
+   "n_frames": 243,
+   "picks": [
+    24,
+    121,
+    218
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 66.2,
+   "max_move_px": 48.1,
+   "ok": true
+  },
+  {
+   "video": "017_she_wore_warm_fleecy_woolen_overalls.mp4",
+   "n_frames": 222,
+   "picks": [
+    22,
+    111,
+    199
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 68.6,
+   "max_move_px": 63.7,
+   "ok": true
+  },
+  {
+   "video": "018_alfalfa_is_healthy_for_you.mp4",
+   "n_frames": 173,
+   "picks": [
+    17,
+    86,
+    155
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 69.8,
+   "max_move_px": 41.5,
+   "ok": true
+  },
+  {
+   "video": "019_when_all_else_fails_use_force.mp4",
+   "n_frames": 188,
+   "picks": [
+    18,
+    94,
+    169
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 66.7,
+   "max_move_px": 46.6,
+   "ok": true
+  },
+  {
+   "video": "020_although_always_alone_we_survive.mp4",
+   "n_frames": 208,
+   "picks": [
+    20,
+    104,
+    187
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 66.3,
+   "max_move_px": 52.2,
+   "ok": true
+  },
+  {
+   "video": "021_only_lawyers_love_millionaires.mp4",
+   "n_frames": 178,
+   "picks": [
+    17,
+    89,
+    160
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 64.1,
+   "max_move_px": 53.6,
+   "ok": true
+  },
+  {
+   "video": "022_did_dad_do_academic_bidding.mp4",
+   "n_frames": 187,
+   "picks": [
+    18,
+    93,
+    168
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 57.0,
+   "max_move_px": 36.4,
+   "ok": true
+  },
+  {
+   "video": "023_help_greg_to_pick_a_peck_of_potatoes.mp4",
+   "n_frames": 211,
+   "picks": [
+    21,
+    105,
+    189
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 66.9,
+   "max_move_px": 28.6,
+   "ok": true
+  },
+  {
+   "video": "024_a_good_attitude_is_unbeatable.mp4",
+   "n_frames": 180,
+   "picks": [
+    18,
+    90,
+    162
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 68.4,
+   "max_move_px": 44.9,
+   "ok": true
+  },
+  {
+   "video": "025_coconut_cream_pie_makes_a_nice_dessert.mp4",
+   "n_frames": 223,
+   "picks": [
+    22,
+    111,
+    200
+   ],
+   "missing": [],
+   "labels_ok": true,
+   "min_label_box_std": 69.7,
+   "max_move_px": 54.1,
+   "ok": true
+  }
+ ]
+}

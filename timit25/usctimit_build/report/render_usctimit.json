@@ -1,0 +1,144 @@
+{
+ "fps": 100,
+ "canvas": [
+  960,
+  840
+ ],
+ "panel": 840,
+ "radius_px": 8,
+ "labels": {
+  "TT": "TT",
+  "TB": "TB",
+  "TD": "TD",
+  "UL": "UL",
+  "LL": "LL",
+  "JAW": "JT"
+ },
+ "videos": [
+  {
+   "n": 1,
+   "status": "skip",
+   "bytes": 238852
+  },
+  {
+   "n": 2,
+   "status": "skip",
+   "bytes": 423984
+  },
+  {
+   "n": 3,
+   "status": "skip",
+   "bytes": 272696
+  },
+  {
+   "n": 4,
+   "status": "skip",
+   "bytes": 442499
+  },
+  {
+   "n": 5,
+   "status": "skip",
+   "bytes": 375811
+  },
+  {
+   "n": 6,
+   "status": "ok",
+   "bytes": 442339
+  },
+  {
+   "n": 7,
+   "status": "ok",
+   "bytes": 346406
+  },
+  {
+   "n": 8,
+   "status": "ok",
+   "bytes": 524162
+  },
+  {
+   "n": 9,
+   "status": "ok",
+   "bytes": 320829
+  },
+  {
+   "n": 10,
+   "status": "ok",
+   "bytes": 380728
+  },
+  {
+   "n": 11,
+   "status": "ok",
+   "bytes": 358673
+  },
+  {
+   "n": 12,
+   "status": "ok",
+   "bytes": 591934
+  },
+  {
+   "n": 13,
+   "status": "ok",
+   "bytes": 476557
+  },
+  {
+   "n": 14,
+   "status": "ok",
+   "bytes": 377222
+  },
+  {
+   "n": 15,
+   "status": "ok",
+   "bytes": 314469
+  },
+  {
+   "n": 16,
+   "status": "ok",
+   "bytes": 525688
+  },
+  {
+   "n": 17,
+   "status": "ok",
+   "bytes": 416465
+  },
+  {
+   "n": 18,
+   "status": "ok",
+   "bytes": 343741
+  },
+  {
+   "n": 19,
+   "status": "ok",
+   "bytes": 384849
+  },
+  {
+   "n": 20,
+   "status": "ok",
+   "bytes": 397842
+  },
+  {
+   "n": 21,
+   "status": "ok",
+   "bytes": 354900
+  },
+  {
+   "n": 22,
+   "status": "ok",
+   "bytes": 212349
+  },
+  {
+   "n": 23,
+   "status": "ok",
+   "bytes": 426216
+  },
+  {
+   "n": 24,
+   "status": "ok",
+   "bytes": 405779
+  },
+  {
+   "n": 25,
+   "status": "ok",
+   "bytes": 431601
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[submodule "dependencies/vtl-patch-ema"]
+	path = dependencies/vtl-patch-ema
+	url = https://github.com/FBerthommier/vtl-patch-ema
+[submodule "dependencies/usctimit-articulatory-tools"]
+	path = dependencies/usctimit-articulatory-tools
+	url = https://github.com/FBerthommier/usctimit-articulatory-tools
