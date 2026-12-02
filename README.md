@@ -1,0 +1,450 @@
+# VTL-pipeline vs COVTL-pipeline — English synthesis comparison repository
+
+This repository gathers the **comparison campaigns** between the
+two articulatory synthesis chains of F. Berthommier, both driven by the same
+**JD3 reference speaker** (VocalTractLab). The TIMIT-25 campaign is carried as
+a **three-modality comparison**: the two simulated engines and the **real
+USC-TIMIT speaker F1** (rtMRI + measured EMA) speaking the same prompts:
+
+| Campaign | Corpus | Engines compared | Entry page |
+|---|---|---|---|
+| **v2 — natural pace + expressive prosody** | 20 US English sentences | `vtl-pipeline` (VocalTractLab **2.3**) vs `covtl-pipeline` (COVTL model, VocalTractLab **2.4**), each at its own natural pace | [`comparison.html`](comparison.html) — self-contained edition: [`comparison_embedded.html`](comparison_embedded.html) |
+| **Öhman-75 — mirror comparison with F2 trace** | 75 VCV logatomes (5 V1 × 3 stops /b, d, g/ × 5 V2) after Öhman (1966) | the same two engines on identical SAMPA inputs and identical requested gesture durations | [`ohman75/comparison75_en_embedded.html`](ohman75/comparison75_en_embedded.html) (self-contained) |
+| **TIMIT-25 — three-modality comparison** | 25 TIMIT prompts (matched pairs, natural pace + expressive prosody) | the same two engines and the **real USC-TIMIT speaker F1** (rtMRI + six **measured** EMA coils) speaking the same prompts — three panels per sentence, F2 and **TDx tracks** on all three modalities | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) — self-contained edition: [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) |
+
+Every HTML page in the repository is the **US English edition** and opens
+offline in any browser — no server, no external dependency.
+
+## Quick access — all comparison pages (direct pointers)
+
+Open any file below directly (GitHub shows the HTML source: download the file
+or serve the repository locally for a rendered view; GitHub Pages works
+as-is).
+
+| # | Page | File (direct pointer) | Size |
+|---|---|---|---|
+| 1 | **TIMIT-25 ternary — VTL / COVTL / real USC-TIMIT** (entry page) | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) | 466 KB |
+| 2 | TIMIT-25 ternary, self-contained (all 150 media inline) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) | 87 MB |
+| 3 | TIMIT-25 EMA edition (coil overlays + TDx) | [`timit25/comparison_ema.html`](timit25/comparison_ema.html) | 380 KB |
+| 4 | TIMIT-25 EMA edition, self-contained | [`timit25/comparison_embedded_ema.html`](timit25/comparison_embedded_ema.html) | 71 MB |
+| 5 | TIMIT-25 binary edition (VTL vs COVTL) | [`timit25/comparison.html`](timit25/comparison.html) | 232 KB |
+| 6 | TIMIT-25 binary edition, self-contained | [`timit25/comparison_embedded.html`](timit25/comparison_embedded.html) | 40 MB |
+| 7 | **Öhman-75 mirror comparison** (75 VCV logatomes, self-contained) | [`ohman75/comparison75_en_embedded.html`](ohman75/comparison75_en_embedded.html) | 22 MB |
+| 8 | Öhman-75 VTL library index | [`ohman75/vtl75_library/index.html`](ohman75/vtl75_library/index.html) | — |
+| 9 | Öhman-75 COVTL library index | [`ohman75/ohman75_library/index.html`](ohman75/ohman75_library/index.html) | — |
+| 10 | Campaign v2 (20 sentences, natural pace) | [`comparison.html`](comparison.html) / self-contained: [`comparison_embedded.html`](comparison_embedded.html) | 179 KB / 27 MB |
+
+Campaign data: [`campaign_data.json`](campaign_data.json) (v2),
+[`ohman75/data/`](ohman75/data/) (Öhman-75 analysis),
+[`timit25/campaign_data.json`](timit25/campaign_data.json) (TIMIT-25).
+Methods and results: [`ARCHITECTURE.md`](ARCHITECTURE.md),
+[`docs/ohman75_vtl_vs_covtl.pdf`](docs/ohman75_vtl_vs_covtl.pdf) (Öhman-75 report),
+[`docs/timit25_realignment/`](docs/timit25_realignment/) (TIMIT-25 real-modality
+methods, realignment annex and reproduction evidence).
+External tooling: [`dependencies/`](dependencies/README.md).
+
+---
+
+## 1. The two engines
+
+| | Pipeline | Engine | Chain |
+|---|---|---|---|
+| A | [`vtl-pipeline` 0.1.0](https://github.com/FBerthommier/vtl-pipeline) | VocalTractLab **2.3** (ctypes `libVocalTractLabApi.so`) | text → CMUdict ARPAbet → SAMPA → `.seg` (fixed intrinsic phone durations) → `.ges` gestural score → tract sequence → WAV + MP4 |
+| B | [`covtl-pipeline` / covtl-synth 1.2.4](https://github.com/FBerthommier/covtl-pipeline) | Berthommier **COVTL** model → VocalTractLab **2.4** (`vocaltractlab-cython`) | text → CMUdict g2p → syllabified engine SAMPA → **polar (rho, theta) targets** + structural coarticulation → 400 Hz `.tract` → WAV + MP4 |
+
+**JD3 is the same speaker on both sides — verified byte for byte**
+(SHA-256 `e1e592da…8a503`, 91,067 bytes): the copy `vtl-pipeline` loads at
+runtime, the two copies shipped in `covtl-pipeline`, and the
+`resources/JD3.speaker` of the `vocaltractlab-cython` 0.0.13 wheel. What
+differs is the engine driving the same anatomy, and the glottal-source coding
+(full table in [`comparison.html`](comparison.html)).
+
+---
+
+## 2. Campaign v2 — natural pace + expressive prosody (20 sentences)
+
+Twenty US English sentences, each synthesized twice from the **same text**,
+**each engine at its own natural pace**. Nothing is tuned, equalized or
+padded: the two natural speaking rates are compared as they are.
+
+- **What changed vs v1.** Version 1 synchronized the two engines by tuning
+  COVTL's `tcons`/`tvoy` toward the VTL duration, which compressed COVTL's
+  gestures to about half of their default values. In this v2 the COVTL corpus
+  was **resynthesized from scratch without any synchronization**: engine-default
+  gesture timing (`tcons` 100 ms / `tvoy` 80 ms, untuned) with the package's
+  **expressive prosody** enabled (`--expressive`: syntactic breathing groups
+  with 130 ms breath pauses, and a sculpted F0 contour — declination, block
+  re-attacks, pitch accents, nuclear fall — that touches only the glottis F0
+  column and pause durations). The VTL side uses the original, unpadded
+  stage-A outputs of each sentence.
+- **Results (natural pace).** Total audio: VTL **37.0 s**, COVTL **71.6 s**
+  (mean ratio **×1.96**; sentence ratios ×1.57 to ×2.57). Expressive prosody:
+  **13/20** sentences received breath pauses at syntactic boundaries; mean F0
+  dynamics **1.59 semitones**. Prosody is articulator-neutral by design: it
+  modifies only the glottis F0 column and the pause durations, never the
+  tract — so the sagittal videos still show pure articulation differences.
+- **F2 trajectories.** 40 strips (one per sentence per side) LPC-tracked from
+  the campaign WAVs (order 12 on a 16 kHz resampling, 25 ms Hamming window,
+  10 ms hop, roots with bandwidth ≤ 600 Hz, nearest-admissible-candidate
+  continuity within 500 Hz, 5-frame median with a 600 Hz deviation gate,
+  30 ms gap fill, Savitzky-Golay 9/2). Every frame under −45 dB of its
+  sentence peak is **removed** — silent periods are left as gaps, because the
+  formant estimates a tracker would produce there (leading/trailing silence,
+  the COVTL 130 ms breath pauses) are meaningless and unstable. Full 10 ms
+  traces, durations, SAMPA and prosody metrics in
+  [`campaign_data.json`](campaign_data.json).
+- **The 20 sentences** cover varied English phonetics (stops, fricatives,
+  affricates, nasals, liquids, glides, long vowels, diphthongs, clusters) while
+  staying fully inside CMUdict coverage for both pipelines' g2p. Sentence 01 is
+  the reference demo sentence of both repositories' READMEs.
+
+**Reading the pages.** [`comparison.html`](comparison.html) shows, for each
+sentence, the two MP4s side by side; **"Play both from start"** starts both
+videos at the same instant and then lets each run at its own pace (the live
+*pace gap* readout shows the divergence — there is deliberately no drift
+enforcement, because the divergence is the measurement). Audio-only A/B
+players, both engines' transcripts and the per-sentence prosody metrics
+(breath pauses, F0 sigma in semitones, pitch accents) are included. Under each
+video, an **F2 trajectory strip** plots the second formant measured from the
+very WAV the video plays, with its own cursor following its player;
+**silent periods are left as gaps** — so the two sides' coarticulation
+policies can be read directly against each other, sentence by sentence.
+
+[`comparison_embedded.html`](comparison_embedded.html) is the same page as one
+self-contained file with all 80 media files inlined (~27 MB).
+
+---
+
+## 3. Öhman-75 — mirror comparison with F2 trace (75 logatomes)
+
+The 75 V1CV2 items of Öhman's (1966) corpus — **5 vowels × 3 stops × 5
+vowels** — were synthesized twice with the same speaker JD3 and **identical
+inputs and requested gesture durations** (V1 175 ms / closure 75 ms / V2
+175 ms, 50 ms end silences):
+
+- **vtl-pipeline** side: `write_seg_file(seg, [v1, c, v2], [0.175, 0.075, 0.175])`
+  → `segment_to_gestural_score` → `gestural_to_tract` → `tract_to_audio` →
+  `render_video_from_files(…, fps=25)` — 75/75 items realized.
+- **covtl-pipeline** side: `vtl-synth run "abi" --phonetic --label a_b_i
+  --tvoy 175 --tcons 75 -o ohman75_library/` — 75/75 items realized,
+  no failure.
+
+**Main measured outcome.** COVTL speaks every item in **1.078 s** against
+**0.611 s** for VTL (engine margins on identical gestures): a constant
+**×1.76** ratio, +466 ms per item, i.e. 45.8 s vs 80.8 s of total audio.
+The vowel targets themselves are stable across the occlusion: per vowel, the
+F2 measured in V1 and V2 agree within ~40 Hz on the COVTL side, and the mean
+ΔF2 excursion (F2max−F2min) is 725 Hz (VTL) / 604 Hz (COVTL).
+
+**Entry page — [`ohman75/comparison75_en_embedded.html`](ohman75/comparison75_en_embedded.html)
+(self-contained, ~22 MB).** Each of the 75 cards places the VTL realization on
+the left (blue) and the COVTL realization on the right (orange): vocal-tract
+video, A/B audio, **silence-masked spectrogram with F1–F3 (LPC) tracks and the
+fitted F2 S-curve overlaid**, and the occlusion window (75 ms) marked. The F2
+tracks keep their own guard: the unstable estimates during silent periods are
+removed, and the corridor guard rejects LPC artifacts (release bursts, voicing
+tails of rounded vowels). A summary table above the item list gives the
+per-item durations, F2 anchors and S-fit classes; the *F2 summary* figure
+closes the campaign section. The library indexes
+[`ohman75/vtl75_library/index.html`](ohman75/vtl75_library/index.html)
+and [`ohman75/ohman75_library/index.html`](ohman75/ohman75_library/index.html)
+give per-item cards (audio, spectrogram, vocal-tract video, polar targets),
+filterable by stop.
+
+### Öhman-75 folder layout
+
+```
+ohman75/
+├── comparison75_en_embedded.html   # the coupled page (VTL left / COVTL right, self-contained)
+├── vtl75_library/             # the 75 mirror VTL items
+│   ├── wav/  *.wav                 # 44.1 kHz audio
+│   ├── tract/ *.tract              # VTL tract sequences (engine output)
+│   ├── seg/   *.seg *.ges          # requested .seg + gestural scores
+│   ├── videos/ *.mp4               # vocal-tract animations (25 fps)
+│   ├── spectro/ *_sim.png          # spectrograms + F1-F3 trajectories (300 dpi)
+│   ├── formants/ *_F123.csv        # LPC trajectories (16 kHz, 10 ms step)
+│   ├── superposition/ *_sup.png    # simulation × original slots (originals/ pending)
+│   ├── originals/                  # Öhman (1966) digitizations (pending)
+│   ├── index.html                  # library index (US English)
+│   └── manifest.json               # campaign, targets, per-item metrics
+├── ohman75_library/           # the 75 COVTL items (same structure, plus
+│   │                               #   the polar targets in the manifest)
+├── data/                           # analysis deliverables (see below)
+│   ├── comparison75.json           # per-item metrics, both engines
+│   ├── f2_s_fits_2x75.json/.csv    # the 150 F2 S-fits (class, R2, T10-90)
+│   └── locus_equations_2x75.json/.csv/_points.csv  # the 60 locus equations (F2 + F3)
+└── figures/
+    ├── fig4_comparison_en.png      # F2 summary: vowel targets, stop excursions
+    ├── fig5_f2_s_fits_en.png       # S-curve fits on representative items
+    ├── fig6_locus_F2_en.png        # locus equations of F2 (dt = -40/0/+40 ms)
+    ├── fig7_f2_trajectories_en.png # the 75 F2 trajectories per engine
+    ├── fig8_locus_F3_en.png        # locus equations of F3
+    └── fig9_locus_F2L_en.png       # locus frequencies vs the alveolar reference
+```
+
+### Öhman-75 analysis data
+
+- **`comparison75.json`** — per-item metrics: requested/actual durations,
+  constant ×1.76 ratio, F1/F2/F3 anchors at V1 and V2 (medians over the stable
+  plateau windows), ΔF2 excursions, polar targets (ρ, θ), and the delivered
+  F2 S-fit summary of each side.
+- **`f2_s_fits_2x75.json` / `.csv`** — the 150 F2 S-fits (75 items × 2
+  engines) exactly as displayed by the page: model class (*logistic S*,
+  *Gompertz S*, *linear*, *flat (V1=V2)*, *undetermined*, *undet. (n.o.)*),
+  R² and the T10–90 transition duration. An item whose V1/V2 anchors differ by
+  less than 100 Hz is classified *flat (V1=V2)*; *undet. (n.o.)* marks items
+  whose S shape is not observable at the occlusion (voicing bar).
+- **`locus_equations_2x75.json` / `.csv` / `_points.csv`** — the 60 locus
+  equations (30 F2 + 30 F3) following Berthommier's (2025) prescriptions:
+  regression `F2c(Δt) = a·F2v + b` at Δt = −40 / 0 / +40 ms around the
+  occlusion center (occlusion centers: vtl 0.2625 s from the `.seg` timing;
+  covtl 0.535 s energy dip; the Δt = 0 value is interpolated between the two
+  measured neighbors), /g/ vented into its palatal [gp] (anchor vowel ∈
+  {i, e}) and velar [gv] variants, and the locus frequency F2L = b/(1−a).
+  Headline signatures: the canonical LEs on the vtl side (/b/ at Δt = −40 ms:
+  slope 0.45, R² 0.98, locus 1083 Hz; /d/: slope 0.40, R² 0.93, locus
+  1813 Hz), the flattest /d/ slope at Δt = 0 ms near the alveolar locus
+  ≈ 1700 Hz, and the [gv] slope crossing unity at Δt = +40 ms (velar locus no
+  longer defined).
+
+### Reproducing the Öhman-75 analysis
+
+```bash
+# per-item metrics (joins the two manifests + delivered fit summaries)
+python scripts/comparison75.py
+
+# the 150 F2 S-fit summaries, extracted from the coupled page
+python scripts/f2_s_fits_2x75.py            # (add --refit for a documented
+                                                 #  approximate re-fit from the CSVs)
+
+# the 60 locus equations (F2 + F3) from the libraries' formant CSVs
+python scripts/locus_equations_2x75.py --check   # --check compares against the
+                                                 # validated values of the analysis note
+
+# analysis figures (fig5-fig9; fig4 is the page figure, kept as delivered)
+python scripts/make_figures_en.py
+```
+
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the end-to-end processing flow,
+[`docs/ohman75_vtl_vs_covtl.pdf`](docs/ohman75_vtl_vs_covtl.pdf) for the full
+methods-and-results report, and [`LICENSES.md`](LICENSES.md) /
+[`NOTICE.md`](NOTICE.md) for licensing and citation conditions.
+
+---
+
+## 3bis. TIMIT-25 — three-modality comparison: VTL / COVTL / real USC-TIMIT (25 prompts)
+
+The [`timit25/`](timit25/README.md) folder carries the **complete TIMIT-25
+campaign** (25 TIMIT prompts, matched pairs, natural pace + expressive
+prosody, same JD3 speaker on the simulated sides) in **three editions** over
+the same 25 sentences and the same measurements:
+
+- **Binary comparison** — [`timit25/comparison.html`](timit25/comparison.html)
+  and its self-contained edition
+  [`timit25/comparison_embedded.html`](timit25/comparison_embedded.html)
+  (~40 MB, all 100 media inlined): VTL vs COVTL videos, A/B audio, F2 strips.
+- **EMA edition** — [`timit25/comparison_ema.html`](timit25/comparison_ema.html)
+  and [`timit25/comparison_embedded_ema.html`](timit25/comparison_embedded_ema.html)
+  (~71 MB, 50 coil videos + 50 WAVs inlined): the six **simulated-EMA coil
+  dots** (USC-TIMIT naming — TD, TB, TT, UL, LL, JT) overlaid on both videos
+  at 100 fps, plus the **TDx track** (tongue-dorsum x, cm) under each F2
+  strip, built with the exact F2 protocol (identical silence gate and
+  smoothing — silent periods stay gaps). Render-only: no re-synthesis. Pixel
+  QC **49/50** videos; **speaker A/B test (JD3)**: identical EMA tracks with
+  either JD3 copy (max |Δ| = **0.0000 cm**); corr(TDx, F2) mean **+0.25**,
+  up to **+0.84** (VTL on the /i/-fronted 001). Full report:
+  [`timit25/ema_build/report/report.md`](timit25/ema_build/report/report.md).
+- **Real modality** — [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html)
+  and [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html)
+  (~87 MB, all 150 media inlined): the **ternary page**. Each of the 25 cards
+  shows **three panels** — **VTL (blue) / COVTL (orange) / real (green)** —
+  each with its video, audio, F2 strip and TDx track (150 canvas traces; real
+  and simulated videos load side by side).
+
+**The real modality.** Speaker **F1** of the **USC-TIMIT** corpus
+(Narayanan et al. 2014) — the corpus this campaign's sensor naming follows —
+speaking the **same 25 TIMIT prompts** (rtMRI video + six **measured** EMA
+coils projected by the calibrated recipe). **50.1 s of real speech** (25
+sentences, mean 2.01 s). Real **corr(TDx, F2) = +0.36** mean — and the real
+data adds the punchline: on the real speaker, F2 follows the dorsum
+**height** (mean corr **+0.44**) and radial distance (**−0.51**) at least as
+well as its x (+0.36); the three panels of each card make the difference
+visible sentence by sentence.
+
+**Real protocol, in summary.** The two recording sessions are realigned per
+**block of 5 sentences, before cutting**: block 001_005 (reference) by
+**SPARC-based CTW** (absorbs an inter-session drift of **+34 frames
+(+0.68 s)**, 12-channel mean **|r| = 0.76**); blocks 006_010–021_025 by the
+audio **MFCC-DTW** (wrapvideo parameters), block-level and plateau-free. The
+**MRI video is warped onto the EMA timeline** (the measured EMA and its
+audio stay native). Sentences are then cut with a spike-proof gate
+(100 ms-median RMS, **−32 dB**) validated against the corpus `.trans`:
+**5/5** sentences found, boundaries within **±100 ms**; inter-sentence
+silences reduced to 100/150 ms margins.
+
+**QC of the real edition.** **25/25** real videos pass the 6/6-coil pixel
+detection on 3 sampled frames each (projection verified against the tools'
+composite renderer: **all six coils within 1.1 px**). Full campaign report,
+segmentation/CTW QC and documented projection limits:
+[`timit25/usctimit_build/report/report.md`](timit25/usctimit_build/report/report.md).
+
+---
+
+## 3ter. Tooling — external repositories (pinned submodules)
+
+The EMA edition and the real modality were produced with two external tool
+repositories. They are **pinned as git submodules** under
+[`dependencies/`](dependencies/README.md) — not vendored as source copies,
+each keeping its own license — together with the realignment patch and the
+pinned upstream commit:
+
+| Repository (submodule) | Side | License | What it provided |
+|---|---|---|---|
+| [`FBerthommier/vtl-patch-ema`](https://github.com/FBerthommier/vtl-patch-ema) | simulation (EMA edition) | GPL-3.0-or-later (GIPSA-Lab) | material-point coil tracking on the kept `.tract` files, 100 fps coil-overlay rendering, the TDx protocol, `check_anchor_quality.py` |
+| [`FBerthommier/usctimit-articulatory-tools`](https://github.com/FBerthommier/usctimit-articulatory-tools) | real (USC-TIMIT edition) | MIT | SPARC/CTW inter-session realignment, block-level video re-timing (audio MFCC-DTW, wrapvideo parameters), calibrated EMA→MRI projection, composite renderer |
+
+The real-side submodule is pinned at commit `a0ce7ba` with the TIMIT-25
+campaign layer applied via
+[`dependencies/usctimit_realignment_timit25.patch`](dependencies/usctimit_realignment_timit25.patch)
+(4 new files, no upstream modification). Clone with submodules and apply as
+documented in [`dependencies/README.md`](dependencies/README.md):
+
+```bash
+git clone --recurse-submodules <this-repository>
+# real-side patch (pinned commit a0ce7ba):
+git apply dependencies/usctimit_realignment_timit25.patch
+```
+
+Upstream of the real-side tools: the Berkeley Speech-Articulatory-Coding
+group — SPARC, Cho et al., with Microsoft's WavLM-large encoder;
+co-registration reference Kim, Lammert, Ghosh & Narayanan 2014, JASA 135(2)
+EL115.
+
+Call them through their own CLIs: on the simulation side, `tract-to-ema` /
+`tract-to-ema-video` plus `check_anchor_quality.py` on the kept `.tract`
+files; on the real side, the SPARC/CTW pipeline, the EMA→MRI projection and
+the composite renderer, as documented in each repository's README.
+
+---
+
+## 4. Campaign v2 folder layout
+
+```
+vtl_vs_covtl_campaign/
+├── comparison.html            # the natural-pace comparison page (media in assets/)
+├── comparison_embedded.html   # the same page, self-contained (all 80 media inline)
+├── campaign_data.json         # every measurement (durations, SAMPA, breath pauses, F0, F2 traces)
+├── README.md                  # this file
+├── ARCHITECTURE.md            # final tree + end-to-end processing flow
+├── LICENSE / LICENSES.md / NOTICE.md
+├── docs/                      # LaTeX + PDF methods-and-results report
+│   └── timit25_realignment/   # TIMIT-25 real modality: methods report, realignment
+│                              #   annex (PDF), reproduction evidence (JSON/txt)
+├── scripts/                   # analysis pipeline of the Öhman-75 corpus
+├── dependencies/              # pinned external tooling (git submodules) + the
+│                              #   realignment patch (see section 3ter)
+├── assets/
+│   ├── vtl/    <id>.wav + <id>.mp4    # ORIGINAL VTL stage-A outputs (natural pace)
+│   └── covtl/  <id>.wav + <id>.mp4    # COVTL natural timing + expressive prosody
+├── tract/                     # the kept .tract dossier (source of the MP4s)
+│   ├── vtl/    <id>_tract_sequence.txt
+│   └── covtl/  <id>.tract
+├── ohman75/                   # the Öhman-75 corpus (see section 3)
+└── timit25/                   # the TIMIT-25 campaign — three-modality comparison
+                               #   (see section 3bis): three pages + three self-contained
+                               #   editions, campaign_data.json, assets/ (wav+mp4), tract/,
+                               #   ema_build/ (EMA edition), usctimit_build/ (real USC-TIMIT);
+                               #   tooling pinned as submodules (see section 3ter)
+```
+
+### Reproducing campaign v2
+
+```bash
+# A - vtl-pipeline (audio + intermediates, per sentence; original natural outputs)
+vtl-pipeline text-to-wav "<sentence>" --output-dir out_vtl --name <id>
+
+# B - covtl-pipeline (NATURAL timing, no tuning) + expressive prosody
+vtl-synth run -l en --expressive --no-video --label <id> "<sentence>" -o out_covtl
+
+# MP4s from the kept .tract files (25 fps, natural durations)
+vtl-pipeline wav-to-mp4 tract/vtl/<id>_tract_sequence.txt <wav> --fps 25 --width 720 --height 540
+vtl-synth tract-to-mp4 tract/covtl/<id>.tract <wav> --fps 25 --scale 2
+
+# F2 trajectories from the WAVs (LPC tracking, silence-gated) -> campaign_data.json
+# (LPC protocol: order 12 on a 16 kHz resampling, 25 ms Hamming window, 10 ms hop,
+#  roots with bandwidth <= 600 Hz, nearest-admissible continuity within 500 Hz,
+#  5-frame median with a 600 Hz deviation gate, 30 ms gap fill, Savitzky-Golay 9/2;
+#  every frame under -45 dB of the sentence peak is removed)
+```
+
+The `.tract` dossier is the campaign's articulatory record: the VTL files are
+the native VocalTractLab tract sequences written by the vtl-pipeline chain;
+the COVTL files are the engine's 400 Hz state sequences (30 parameters per
+frame). The MP4s were rendered **from these files** with each pipeline's own
+`tract-to-mp4` stage — no padding, no equalization.
+
+---
+
+## 5. Credits & license
+
+- **Peter Birkholz** & the VocalTractLab team (TU Dresden,
+  vocaltractlab.de) — VocalTractLab **2.3** (left side, via
+  `libVocalTractLabApi.so`) and **2.4** (right side, via
+  `vocaltractlab-cython`), the geometric glottis model, the C API and the
+  `JD3.speaker` definition. GPL-3.0.
+- **Konstantin Sering** (Universität Tübingen) — create_vtl_corpus: the
+  seg→ges→tract→wav chain, the bundled VTL 2.3 binary and the
+  `phone_attributes` table. GPL-3.0.
+- **Paul Krug** — vocaltractlab-cython 0.0.13: the Cython binding of the VTL
+  2.4 API used for every COVTL-side synthesis. GPL-3.0.
+- **CMU Pronouncing Dictionary** — English g2p data (© 1993-2015 Carnegie
+  Mellon University, BSD-2-Clause; python package `cmudict` 1.1.3).
+- **ffmpeg** — MP4 encoding (covtl: bundled GPL builds via imageio-ffmpeg;
+  vtl: system ffmpeg).
+- **Frédéric Berthommier** — vtl-pipeline (the harness concentrating the
+  realizations above for homogeneous comparison) and covtl-pipeline with the
+  COVTL model ("A mathematical model of the vowel space", arXiv:2111.00868;
+  arXiv:2307.02299; JEP 2024; Interspeech 2025, hal-05233039).
+
+- **EMA coil-simulation patch** — Frédéric Berthommier, GIPSA-Lab —
+  [`FBerthommier/vtl-patch-ema`](https://github.com/FBerthommier/vtl-patch-ema)
+  (material-point tracking v3.2, coil-overlay rendering, TDx protocol).
+  GPL-3.0-or-later. **External tooling, pinned as the git submodule**
+  [`dependencies/vtl-patch-ema`](dependencies/README.md) (see section 3ter).
+- **[`FBerthommier/usctimit-articulatory-tools`](https://github.com/FBerthommier/usctimit-articulatory-tools)**
+  (MIT) — Frédéric Berthommier: the SPARC/CTW inter-session realignment, the
+  block-level video re-timing, the calibrated EMA→MRI projection and the
+  composite renderer of the real modality. **External tooling, pinned as
+  the git submodule** [`dependencies/usctimit-articulatory-tools`](dependencies/README.md)
+  (commit `a0ce7ba` + realignment patch). Upstream: SPARC — Cho et al. (Berkeley
+  Speech Group) + Microsoft WavLM-large; co-registration reference: Kim,
+  Lammert, Ghosh & Narayanan (2014), JASA 135(2) EL115.
+- **USC-TIMIT** — Narayanan et al. (2014), *Journal of the Acoustical Society
+  of America*, 136(4), 1787–1801, doi:10.1121/1.4894181: the rtMRI + EMA
+  corpus, speaker F1, 25 sentences = the campaign's prompts. The corpus is
+  **not distributed** with the tools nor by this repository; only the derived
+  renders of the 25 processed sentences are delivered, per the corpus terms.
+  Sensor naming (TD/TB/TT/UL/LL/JT): Byun & Rose, USC Speech and Interacting
+  Systems Lab (SAIL).
+- **TIMIT** (Garofolo, Lamel, Fisher, Fiscus, Pallett, Dahlgren & Zue, 1993;
+  Linguistic Data Consortium) — source of the 25 sentence prompts.
+
+Academic use: cite Birkholz, VocalTractLab 2.3 (2017) & the 2.4 user manual
+(2025); Krug, Wagner, Birkholz & Sering, TensorTract3 (ESSV 2026); Sering,
+PAULE PhD thesis (2023); the Berthommier COVTL papers above; the corpus
+paper **Öhman, S. E. G. (1966). Coarticulation in VCV utterances:
+spectrographic measurements. JASA 39(1), 151-168** for the Öhman-75 corpus;
+**Narayanan et al. (2014)** for USC-TIMIT; and **Garofolo et al. (1993)**
+for the TIMIT prompts.
+Full terms in [`LICENSE`](LICENSE) (code and documentation,
+**GPL-3.0-or-later**), [`LICENSES.md`](LICENSES.md) (data, CC BY 4.0, with
+the USC-TIMIT special notice for the derived real renders) and
+[`NOTICE.md`](NOTICE.md) (third-party components and citation conditions).
+
+Generated November 29-30, 2026 — v2 natural pace + expressive prosody, and
+Öhman-75 mirror comparison with F2 trace (US English editions).
+TIMIT-25 extended to the three-modality comparison (real USC-TIMIT speaker
+F1) on December 2, 2026; EMA patch kit moved out of the repository to
+[`FBerthommier/vtl-patch-ema`](https://github.com/FBerthommier/vtl-patch-ema),
+pinned back as a git submodule under `dependencies/` (December 2, 2026,
+GitHub preparation).
