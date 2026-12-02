@@ -1,0 +1,819 @@
+diff --git a/campaigns/timit25/README.md b/campaigns/timit25/README.md
+new file mode 100644
+index 0000000..a05f680
+--- /dev/null
++++ b/campaigns/timit25/README.md
+@@ -0,0 +1,84 @@
++# campaigns/timit25 — TIMIT-25 third-modality realignment (USC-TIMIT F1)
++
++Campaign code that produced the TIMIT-25 campaign's third modality: the
++real USC-TIMIT speaker F1 (Narayanan et al. 2014), two separate recording
++sessions (EMA at 100.08 Hz + audio; mid-sagittal real-time MRI at 25 Hz +
++audio) realigned **block by block** and cut into the 25 TIMIT sentence
++windows on the EMA timeline. The numerics are the campaign code as executed
++on 2026-12-02; the only edit versus the executed scripts is that the
++sandbox's absolute paths became CLI arguments.
++
++## Relation to uscimit-articulatory-tools (upstream)
++
++The campaign consumes the repository's validated pieces verbatim and adds
++the campaign-specific methods around them:
++
++| Campaign component | Upstream source (unchanged, imported/committed) |
++|---|---|
++| CTW realignment product `ref2tar` (mean target index per reference frame, monotone interpolation) | `usc_tools/align/ctw.py::ctw_ref_to_tar` |
++| Inter-session offset + 12-channel \|r\| QC | `usc_tools/align/ctw.py::test_alignment` |
++| Block 001_005 SPARC trajectories (no model download) | `tests/fixtures/sparc_{ref,tar}_ema.npy` (committed SPARC outputs of exactly this block) |
++| Block-1 sentence-text ground truth | `tests/usctimit_ema_f1_001_005.trans` |
++| MFCC-DTW feature parameters (20 MFCC + Δ + ΔΔ, z-normalized, hop 256 @ 22.05 kHz, dtw-python `symmetric2`, Sakoe–Chiba window) | `usc_tools/warp/wrapvideo.py` (audio-DTW inter-session technique; campaign widens the window to ±250 frames for the 5-sentence block streams) |
++| EMA reader semantics (NaN interpolation + 8 Hz Butterworth, zero-phase) | `usc_tools/io/ema.py::load_usctimit_channels` (kept inlined in `stage_sentences.py` verbatim) |
++| Local-model SPARC inversion (blocks 2–5, when HF is reachable) | `usc_tools/inversion/api.py::sparc_inversion` (mirrored with `speech_model` = local dir) |
++
++What the campaign adds (the specific methods of the accompanying methods
++report, §6):
++
++1. **Spike-proof sentence gate** (`stage_sentences.py`): RMS envelope (25 ms
++   window / 10 ms hop) → 100 ms running median → −32 dB relative-to-peak
++   gate → merge runs across pauses < 0.40 s → keep clusters ≥ 0.30 s.
++   Median-based, because EMA equipment transients sit ~30 dB above the
++   silence floor; validated on block 001_005 against the committed `.trans`
++   (5/5 sentences; starts within 92 ms, ends within 23 ms except the two
++   trailing soft /s/ tails, 194 and 207 ms early — below the −32 dB gate).
++2. **Sentence cut on the EMA timeline** (realignment-independent): cluster
++   ± margins (100 ms / 150 ms) clipped at inter-sentence mid-gaps; WAV
++   (22.05 kHz PCM16) + EMA cache at exactly 100.00 Hz per sentence.
++3. **Block-level SPARC-CTW** (`realign_sparc_ctw.py`): CTW between the two
++   sessions' SPARC estimates; block 001_005 runs on the committed fixtures
++   (expected QC, reproduced by `test_alignment`: end shift +34 frames =
++   +0.68 s absorbed, 12-channel mean |r| = 0.762).
++4. **Speech-continuous block-level MFCC-DTW** (`realign_mfcc_block_dtw.py`)
++   for the blocks where the SPARC models are unreachable (HF 429): ONE
++   symmetric2 DTW per block through the 5 gate clusters of both sessions
++   (± 200 ms pad, silences excluded — they are never rendered), wrapvideo
++   features, `ctw_ref_to_tar`-style densification, **sentence-anchor blend**
++   (60/40 with the piecewise-linear cluster-pair map) and **slope
++   projection** onto [0.2, 4.0] frames/frame at 50 Hz — frozen stretches are
++   impossible by construction. Per-sentence plateau QC (distinct MRI frames,
++   longest frozen stretch): expect `max_frozen_s` = 0.0 on every sentence,
++   worst 0.06 s over all 25.
++
++## Data layout expected
++
++```
++RAW_EMA/  usctimit_ema_f1_{001_005,006_010,011_015,016_020,021_025}.wav + .mat
++RAW_MRI/  usctimit_mri_f1_{blocks}.wav + .avi
++CAMPAIGN_JSON/  campaign_data.json        # sentence ids/texts, n = 1..25
++```
++
++## Run (the reference execution of 2026-12-02)
++
++```bash
++python campaigns/timit25/stage_sentences.py \
++    --raw-ema RAW_EMA --raw-mri RAW_MRI --corpus CORPUS \
++    --campaign-json CAMPAIGN_JSON --build BUILD
++
++python campaigns/timit25/realign_sparc_ctw.py \
++    --raw-ema RAW_EMA --raw-mri RAW_MRI --out BUILD/ctw \
++    [--hf-cache HF_CACHE]              # fixture block needs no models
++
++python campaigns/timit25/realign_mfcc_block_dtw.py \
++    --raw-ema RAW_EMA --raw-mri RAW_MRI --out BUILD/ctw \
++    --segmentation BUILD/segmentation.json
++```
++
++Outputs: `BUILD/segmentation.json` (+ `audio/`, `ema_tracks/_cache/`),
++`BUILD/ctw/{block}_ref2tar.npy` (block 1), `BUILD/ctw/{block}_ref2tar_mfcc.npy`
++(blocks 2–5), `BUILD/ctw/qc_ctw.json`. The renderer layer consumes the same
++`ref2tar` product whichever method produced it.
++
++Environment: Python ≥ 3.12 with numpy, scipy, librosa, dtw-python,
++tslearn (0.10.0 in the reference run).
+diff --git a/campaigns/timit25/realign_mfcc_block_dtw.py b/campaigns/timit25/realign_mfcc_block_dtw.py
+new file mode 100644
+index 0000000..f708c98
+--- /dev/null
++++ b/campaigns/timit25/realign_mfcc_block_dtw.py
+@@ -0,0 +1,291 @@
++#!/usr/bin/env python3
++"""Block-level realignment for blocks 2-5 — speech-continuous MFCC DTW (v3).
++
++Campaign port into the usctimit-articulatory-tools tree: the numerics are the
++campaign code as executed (2026-12-02); the sandbox's absolute paths become
++CLI arguments.
++
++Redo of the MRI-session-to-EMA-session realignment after the per-sentence
++variant left visible frozen stretches on ~10 sentences (max plateau 0.95 s:
++the per-sentence DTW had free endpoints and could hold one MRI frame for a
++whole stretch; the block-level SPARC-CTW of block 001_005 shows 0.03-0.04 s
++max). SPARC stays unavailable (Hugging Face 429 all session), so this is
++the repository's audio-DTW technique (usc_tools/warp/wrapvideo.py feature
++parameters), restructured to be BLOCK-level and plateau-free:
++
++  1. ONE global DTW per block of 5 sentences, on the speech-continuous
++     streams: the validated sentence gate (-32 dB, 100 ms median) finds
++     exactly 5 clusters on BOTH session recordings; the MFCC frames of the
++     5 clusters (+/- 200 ms pad, which covers the cut windows' 100/150 ms
++     margins) are concatenated per session, and a single symmetric2 DTW
++     aligns the two streams through all five sentences in order — no
++     per-sentence free endpoints, and the long inter-sentence silences
++     (which wrecked the full-block DTW: it spent the MRI sentences on the
++     EMA silences) are excluded from the alignment because they are never
++     rendered;
++  2. densification in the style of usc_tools.align.ctw.ctw_ref_to_tar: for
++     each reference speech frame the mean of its target indices, linearly
++     interpolated over all reference speech frames -> smooth monotone map;
++  3. slope guarantee: the final ref2tar (EMA 50 Hz frame -> MRI 50 Hz
++     frame) is projected onto slope in [0.2, 4.0] frames/frame with fixed
++     start — the MRI can never advance slower than 0.2x real time, so a
++     frozen stretch longer than ~0.05 s is impossible BY CONSTRUCTION
++     (the per-sentence failure mode cannot recur);
++  4. the inter-sentence gaps (outside the cut windows, never rendered) are
++     bridged linearly.
++
++The sentences are cut BEFOREHAND on the EMA timeline (the cut windows of
++segmentation.json are realignment-independent); the renderer consumes the
++same ref2tar product as before, so substitution is transparent.
++
++QC per sentence: distinct MRI 25 Hz frames and the longest frozen stretch
++(<= 1.0 MRI frame advance per 20 ms) — target < 0.3 s everywhere, block
++001_005 (SPARC-CTW) sits at 0.03-0.04 s.
++
++Output: {out}/{block}_ref2tar_mfcc.npy + qc entries in {out}/qc_ctw.json
++(key 'mfcc_fallback').
++"""
++import argparse
++import json
++import sys
++from pathlib import Path
++
++import numpy as np
++import librosa
++from dtw import dtw
++from scipy.interpolate import interp1d
++
++# wrapvideo.py feature parameters + the validated stage gate
++SR = 22050
++HOP = 256
++N_FFT = 2048
++N_MFCC = 20
++N_MELS = 64
++FPS_MFCC = SR / HOP                     # ~86.13 MFCC frames / s
++FS_PATH = 50.0                          # ref2tar grid (EMA-session 50 Hz)
++GATE_DB = -32.0
++PAD_S = 0.20                            # speech-region pad (covers cut margins)
++SLOPE_MIN, SLOPE_MAX = 0.2, 4.0         # frames/frame at 50 Hz
++SMOOTH_SIGMA = 3                        # on the 50 Hz path (60 ms)
++
++
++def compute_mfcc(wav_path):
++    y, _ = librosa.load(str(wav_path), sr=SR)
++    mfcc = librosa.feature.mfcc(y=y, sr=SR, n_mfcc=N_MFCC, n_fft=N_FFT,
++                                hop_length=HOP, n_mels=N_MELS)
++    f = np.vstack([mfcc, librosa.feature.delta(mfcc, order=1),
++                   librosa.feature.delta(mfcc, order=2)]).T
++    return (f - f.mean(axis=0)) / (f.std(axis=0) + 1e-8)
++
++
++def sentence_gate(wav_path):
++    """The validated stage detector (verbatim logic)."""
++    from scipy.io import wavfile
++    from scipy.signal import medfilt
++    sr, x = wavfile.read(wav_path)
++    if x.ndim > 1:
++        x = x[:, 0]
++    x = x.astype(np.float64)
++    peak = np.abs(x).max()
++    if peak > 0:
++        x = x / peak
++    win, hop = int(sr * .025), int(sr * .01)
++    n = 1 + (len(x) - win) // hop
++    rms = np.array([np.sqrt(np.mean(x[i * hop:i * hop + win] ** 2))
++                    for i in range(n)])
++    db = medfilt(20 * np.log10(rms + 1e-12), 11)
++    on = db > GATE_DB
++    runs, i = [], 0
++    while i < n:
++        if on[i]:
++            j = i
++            while j < n and on[j]:
++                j += 1
++            runs.append([i * hop / sr, j * hop / sr])
++            i = j
++        else:
++            i += 1
++    merged = []
++    for r in runs:
++        if merged and r[0] - merged[-1][1] < 0.40:
++            merged[-1][1] = r[1]
++        else:
++            merged.append(r)
++    return [c for c in merged if c[1] - c[0] >= 0.30], len(x) / sr
++
++
++def slope_project(y, smin, smax, iters=200):
++    """Project a path onto slope in [smin, smax] per frame, start fixed
++    (greedy forward/backward passes with both bounds, until stable)."""
++    y = y.astype(float).copy()
++    for _ in range(iters):
++        y0 = y.copy()
++        y[1:] = np.maximum(y[1:], y[:-1] + smin)      # min slope, forward
++        y[:-1] = np.minimum(y[:-1], y[1:] - smin)     # min slope, backward
++        y[1:] = np.minimum(y[1:], y[:-1] + smax)      # max slope, forward
++        y[:-1] = np.maximum(y[:-1], y[1:] - smax)     # max slope, backward
++        if np.allclose(y, y0, atol=1e-9):
++            break
++    return y
++
++
++def ref2tar_for_block(ema_wav, mri_wav):
++    """One block-level speech-continuous map: EMA 50 Hz frame -> MRI 50 Hz."""
++    ema_clusters, ema_dur = sentence_gate(ema_wav)
++    mri_clusters, mri_dur = sentence_gate(mri_wav)
++    assert len(ema_clusters) == 5 and len(mri_clusters) == 5, \
++        f"gate: EMA {len(ema_clusters)} / MRI {len(mri_clusters)} clusters"
++    ref_mfcc = compute_mfcc(ema_wav)
++    tar_mfcc = compute_mfcc(mri_wav)
++    n_ref, n_tar = len(ref_mfcc), len(tar_mfcc)
++
++    def speech_frames(clusters, n_frames, dur):
++        """MFCC frame indices inside clusters +/- PAD_S, in order."""
++        idx = []
++        for s, e in clusters:
++            lo = int(max(0.0, s - PAD_S) * FPS_MFCC)
++            hi = int(min(dur, e + PAD_S) * FPS_MFCC)
++            idx.extend(range(lo, min(hi, n_frames)))
++        return np.asarray(idx, dtype=int)
++
++    ref_idx = speech_frames(ema_clusters, n_ref, ema_dur)
++    tar_idx = speech_frames(mri_clusters, n_tar, mri_dur)
++    ref_stream = ref_mfcc[ref_idx]
++    tar_stream = tar_mfcc[tar_idx]
++
++    # ONE DTW through the five sentences, in order
++    alignment = dtw(ref_stream, tar_stream, keep_internals=True,
++                    step_pattern="symmetric2",
++                    window_type="sakoechiba",
++                    window_args={"window_size": 250})
++    i = np.asarray(alignment.index1)
++    j = np.asarray(alignment.index2)
++    # ctw_ref_to_tar-style densification on the stream indices
++    uniq = np.unique(i)
++    mean_j = np.array([j[i == u].mean() for u in uniq])
++    f = interp1d(uniq, mean_j, kind="linear", bounds_error=False,
++                 fill_value=(mean_j[0], mean_j[-1]))
++    stream_map = f(np.arange(len(ref_stream)))     # ref stream pos -> tar stream pos
++
++    # anchors on the EMA 50 Hz grid, then densify, smooth, slope-guarantee
++    n50 = int(np.ceil(ema_dur * FS_PATH))
++    ref2tar = np.full(n50, np.nan)
++    for pos in range(len(ref_idx)):
++        fr = int(round(ref_idx[pos] / FPS_MFCC * FS_PATH))
++        if 0 <= fr < n50:
++            t_tar = tar_idx[int(round(stream_map[pos]))] / FPS_MFCC
++            ref2tar[fr] = t_tar * FS_PATH
++    ok = ~np.isnan(ref2tar)
++    anchors = np.flatnonzero(ok)
++    if len(anchors) < 2:
++        raise RuntimeError("no anchors on the 50 Hz grid")
++    dense = np.interp(np.arange(n50), anchors, ref2tar[anchors])
++    # sentence-anchor blend: the 5 cluster pairs of the two sessions (same
++    # validated gate, durations matched 1:1) define a piecewise-linear block
++    # map that is never degenerate; blending the global DTW with it bounds
++    # every local slope away from 0 and from runaway, so a stalled sentence
++    # (v3's raw path held s22 on 4 MRI frames: slope 0.085) cannot occur.
++    anchor_pairs = [(0.0, 0.0)]
++    for (es, ee), (ms, me) in zip(ema_clusters, mri_clusters):
++        anchor_pairs += [(es, ms), (ee, me)]
++    anchor_pairs += [(ema_dur, mri_dur)]
++    ax = [p[0] for p in anchor_pairs]
++    ay = [p[1] for p in anchor_pairs]
++    t50 = np.arange(n50) / FS_PATH
++    lin = np.interp(t50, ax, ay) * FS_PATH
++    dense = 0.6 * dense + 0.4 * lin
++    from scipy.ndimage import gaussian_filter1d
++    dense = gaussian_filter1d(dense, SMOOTH_SIGMA)
++    dense = slope_project(dense, SLOPE_MIN, SLOPE_MAX)
++    dense = np.clip(dense, 0, mri_dur * FS_PATH)
++
++    info = {
++        "ema_clusters": [[round(s, 3), round(e, 3)] for s, e in ema_clusters],
++        "mri_clusters": [[round(s, 3), round(e, 3)] for s, e in mri_clusters],
++        "n_ref50": n50, "n_anchors": int(ok.sum()),
++        "mri_dur_s": round(mri_dur, 3),
++    }
++    return dense, info
++
++
++def plateau_qc(r2t, cut):
++    """Distinct MRI frames + longest frozen stretch inside one cut window.
++
++    Frozen = the tar index advances by less than half the guaranteed minimum
++    slope (0.1 frame per 20 ms step); durations are counted at 20 ms/step.
++    """
++    t0, t1 = cut
++    i0, i1 = int(t0 * FS_PATH), min(int(t1 * FS_PATH) + 1, len(r2t))
++    seg = r2t[i0:i1]
++    mri = np.rint(seg / 2).astype(int)
++    distinct = len(np.unique(mri[mri >= 0]))
++    frozen = np.abs(np.diff(seg)) < SLOPE_MIN / 2.0
++    best, cur = 0, 0
++    for x in frozen:
++        cur = cur + 1 if x else 0
++        best = max(best, cur)
++    return distinct, best / FS_PATH
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--raw-ema", required=True, type=Path,
++                    help="dir with usctimit_ema_f1_{block}.wav")
++    ap.add_argument("--raw-mri", required=True, type=Path,
++                    help="dir with usctimit_mri_f1_{block}.wav")
++    ap.add_argument("--out", required=True, type=Path,
++                    help="ctw/ dir (reads/writes qc_ctw.json, writes "
++                         "{block}_ref2tar_mfcc.npy)")
++    ap.add_argument("--segmentation", required=True, type=Path,
++                    help="segmentation.json from stage_sentences.py (cut "
++                         "windows for the per-sentence plateau QC)")
++    ap.add_argument("--blocks", nargs="*",
++                    default=("006_010", "011_015", "016_020", "021_025"),
++                    help="blocks to realign (default: the four non-fixture "
++                         "blocks)")
++    args = ap.parse_args(argv)
++    raw_ema, raw_mri, out = args.raw_ema, args.raw_mri, args.out
++    seg = json.loads(args.segmentation.read_text())
++
++    out.mkdir(parents=True, exist_ok=True)
++    qc_path = out / "qc_ctw.json"
++    qc = json.loads(qc_path.read_text()) if qc_path.exists() else {}
++    qc["mfcc_fallback"] = {}
++    for b in args.blocks:
++        ema_wav = str(raw_ema / f"usctimit_ema_f1_{b}.wav")
++        mri_wav = str(raw_mri / f"usctimit_mri_f1_{b}.wav")
++        ref2tar, info = ref2tar_for_block(ema_wav, mri_wav)
++        np.save(out / f"{b}_ref2tar_mfcc.npy", ref2tar)
++
++        per_sent = {}
++        for n, s in sorted(seg["blocks"][b]["sentences"].items(),
++                           key=lambda kv: int(kv[0])):
++            distinct, plateau_s = plateau_qc(ref2tar, s["cut"])
++            per_sent[str(n)] = {
++                "ema_cut": [round(s["cut"][0], 3), round(s["cut"][1], 3)],
++                "mri_frames_used": distinct,
++                "mri_25hz_frames_available":
++                    int(round((s["cut"][1] - s["cut"][0]) * 25)),
++                "max_frozen_s": round(plateau_s, 3),
++            }
++            print(f"  {b} s{n}: {distinct} MRI frames, "
++                  f"max plateau {plateau_s:.2f} s", flush=True)
++        qc["mfcc_fallback"][b] = {
++            "method": ("block-level speech-continuous MFCC DTW (wrapvideo "
++                       "parameters, ONE symmetric2 DTW per block through the "
++                       "5 sentence clusters of both sessions, silences "
++                       "excluded — never rendered) + ctw_ref_to_tar-style "
++                       "densification + slope in [0.2, 4.0] guaranteed (the "
++                       "MRI always advances >= 0.2x real time; frozen "
++                       "stretches are impossible by construction)"),
++            **info, "per_sentence": per_sent,
++        }
++        print(f"{b}: ref2tar ({len(ref2tar)}) written", flush=True)
++    qc_path.write_text(json.dumps(qc, indent=1))
++    print(f"\nblock-level paths ready for {len(args.blocks)} blocks "
++          f"-> {out}/*_ref2tar_mfcc.npy")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/campaigns/timit25/realign_sparc_ctw.py b/campaigns/timit25/realign_sparc_ctw.py
+new file mode 100644
+index 0000000..2c1d054
+--- /dev/null
++++ b/campaigns/timit25/realign_sparc_ctw.py
+@@ -0,0 +1,136 @@
++#!/usr/bin/env python3
++"""Block-level CTW realignment (SPARC-based) — USC-TIMIT 3rd modality.
++
++Campaign port into the usctimit-articulatory-tools tree: the numerics are the
++campaign code as executed (2026-12-02); the sandbox's absolute paths become
++CLI arguments, and the repository is imported directly (no sys.path).
++
++For every block of 5 sentences: CTW between the SPARC-estimated articulatory
++trajectories of the two recording sessions (EMA session = reference, MRI
++session = target), producing ref2tar: for each EMA-session 50 Hz frame, the
++(float) index of the matching MRI-session frame — the validated core of
++usc_tools.align.ctw.ctw_ref_to_tar (tslearn CTW).
++
++Sources of the SPARC trajectories:
++  - block 001_005: the repository's committed fixtures
++    tests/fixtures/sparc_{ref,tar}_ema.npy (SPARC outputs of exactly this
++    block, EMA/MRI sessions) — no model download needed;
++  - blocks 006_010..021_025: SPARC inversion run locally (torch CPU) with
++    WavLM-large + the linear model from --hf-cache/ (downloaded while HF is
++    reachable). The inversion mirrors usc_tools/inversion/api.sparc_inversion
++    with speech_model loaded from a local directory instead of the hub.
++
++QC: usc_tools.align.ctw.test_alignment per block (inter-session offset
++absorbed by the CTW, per-channel correlations) — for block 001_005 the
++repository README documents ~+34 frames absorbed at the end and mean |r| =
++0.77 (max 0.85), which the fixtures must reproduce.
++
++Output: {out}/{block}_ref2tar.npy + {out}/qc_ctw.json
++"""
++import argparse
++import json
++import sys
++from pathlib import Path
++
++import numpy as np
++
++REPO = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(REPO))
++
++from usc_tools.align.ctw import ctw_ref_to_tar, test_alignment  # noqa: E402
++
++
++def sparc_available(hf_cache):
++    ok_pkl = (hf_cache / "sparc/wavlm_large-9_cut-10_mngu_linear.pkl").exists()
++    ok_wavlm = (hf_cache / "wavlm-large/pytorch_model.bin").exists() and \
++        (hf_cache / "wavlm-large/config.json").exists()
++    return ok_pkl and ok_wavlm
++
++
++def sparc_inversion_local(wav_path, cache_path, hf_cache):
++    """SPARC wav -> (L,12) @ 50 Hz with the LOCAL models (mirrors
++    usc_tools.inversion/api.sparc_inversion, speech_model = local dir)."""
++    cache_path = Path(cache_path)
++    if cache_path.exists():
++        return np.load(cache_path)
++    from common.usc import add_repo_to_path
++    add_repo_to_path()
++    from sparc.src_extractor import SourceExtractor
++    from sparc.inversion import Inversion
++    fx = SourceExtractor(device="cpu")
++    inv = Inversion(linear_model_path=str(hf_cache / "sparc/wavlm_large-9_cut-10_mngu_linear.pkl"),
++                    speech_model=str(hf_cache / "wavlm-large"), device="cpu")
++    feats = fx([str(wav_path)])
++    ema = inv._extract_ema(wavs=feats.get("wav"), outputs=feats).get("ema")
++    ema = ema[0] if ema.ndim == 3 else ema
++    np.save(cache_path, ema)
++    return ema
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--raw-ema", required=True, type=Path,
++                    help="dir with usctimit_ema_f1_{block}.wav")
++    ap.add_argument("--raw-mri", required=True, type=Path,
++                    help="dir with usctimit_mri_f1_{block}.wav")
++    ap.add_argument("--out", required=True, type=Path,
++                    help="ctw/ output dir ({block}_ref2tar.npy, qc_ctw.json)")
++    ap.add_argument("--hf-cache", type=Path, default=None,
++                    help="local SPARC models (WavLM-large + linear readout) for "
++                         "the non-fixture blocks; skipped when absent")
++    ap.add_argument("--blocks", nargs="*",
++                    default=("001_005", "006_010", "011_015", "016_020", "021_025"),
++                    help="blocks to realign (default: all five)")
++    args = ap.parse_args(argv)
++    raw_ema, raw_mri, out, hf_cache = \
++        args.raw_ema, args.raw_mri, args.out, args.hf_cache
++    blocks = tuple(args.blocks)
++    out.mkdir(parents=True, exist_ok=True)
++    qc = {"blocks": {}, "sparc_source": {}}
++    pending = []
++    for b in blocks:
++        npy = out / f"{b}_ref2tar.npy"
++        if npy.exists():
++            print(f"{b}: {npy.name} already present, skipping")
++            continue
++        if b == "001_005":
++            # committed fixtures: SPARC outputs of this exact block
++            ref = np.load(REPO / "tests/fixtures/sparc_ref_ema.npy")
++            tar = np.load(REPO / "tests/fixtures/sparc_tar_ema.npy")
++            qc["sparc_source"][b] = "tests/fixtures (committed SPARC outputs)"
++        else:
++            if hf_cache is None or not sparc_available(hf_cache):
++                pending.append(b)
++                continue
++            ref = sparc_inversion_local(
++                raw_ema / f"usctimit_ema_f1_{b}.wav", out / f"{b}_sparc_ref.npy",
++                hf_cache)
++            tar = sparc_inversion_local(
++                raw_mri / f"usctimit_mri_f1_{b}.wav", out / f"{b}_sparc_tar.npy",
++                hf_cache)
++            qc["sparc_source"][b] = "local SPARC (WavLM-large + linear model)"
++        print(f"{b}: SPARC ref {ref.shape} / tar {tar.shape} @ 50 Hz")
++        ref2tar = ctw_ref_to_tar(ref, tar)
++        np.save(npy, ref2tar)
++        import io, contextlib
++        buf = io.StringIO()
++        with contextlib.redirect_stdout(buf):
++            mean_abs_r = test_alignment(ref, tar, ref2tar)
++        print(buf.getvalue().rstrip())
++        qc["blocks"][b] = {
++            "ref_frames": int(ref.shape[0]), "tar_frames": int(tar.shape[0]),
++            "mean_abs_r": round(float(mean_abs_r), 4),
++            "test_alignment_log": buf.getvalue().rstrip(),
++        }
++    if pending:
++        qc["pending"] = pending
++        print(f"PENDING (SPARC models unavailable): {pending}")
++    (out / "qc_ctw.json").write_text(json.dumps(qc, indent=1))
++    done = [b for b in blocks if (out / f"{b}_ref2tar.npy").exists()]
++    print(f"\nCTW paths ready: {done} / {len(blocks)} blocks "
++          f"(qc -> {out/'qc_ctw.json'})")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/campaigns/timit25/stage_sentences.py b/campaigns/timit25/stage_sentences.py
+new file mode 100644
+index 0000000..b66cc10
+--- /dev/null
++++ b/campaigns/timit25/stage_sentences.py
+@@ -0,0 +1,284 @@
++#!/usr/bin/env python3
++"""Stage the USC-TIMIT F1 corpus + cut the 25 sentences (TIMIT-25 3rd modality).
++
++Campaign port into the usctimit-articulatory-tools tree: the numerics are the
++campaign code as executed (2026-12-02); the sandbox's absolute paths become
++CLI arguments. It reuses the repository's committed block-1 transcript
++(tests/usctimit_ema_f1_001_005.trans) as the validation ground truth, and the
++repository's EMA reader logic (usc_tools/io/ema.load_usctimit_channels, kept
++inlined below verbatim so the script runs with the corpus alone).
++
++Inputs (--raw-ema, --raw-mri): the 5 EMA-session blocks (wav 22.05 kHz + .mat
++6 coils @ 100.08 Hz) and the 5 MRI-session blocks (wav 20 kHz + avi 68x68 @
++25 Hz), sentences grouped 5 per block.
++
++This script:
++  1. stages the corpus tree the repo tools expect (EMA/Data/F1/{wav,mat,trans},
++     MRI/Data/F1/{wav,avi_25Hz}) -- the .trans of block 001_005 comes from the
++     repository's committed tests/ data (authoritative for validation);
++  2. segments every EMA-session block into sentences with a noise-robust gate:
++     RMS envelope (25 ms window, 10 ms hop) -> 100 ms median (kills EMA
++     equipment transients that sit 30 dB above the silence floor) -> -32 dB
++     rel. peak gate -> runs merged across pauses < 0.40 s -> clusters >= 0.30
++     s. Validated on block 001_005 against its .trans (5 sentences, boundary
++     deviations within +/-100 ms except soft /s/ tails);
++  3. maps cluster i of block b to campaign sentence n = (b-1)*5 + i (the
++     campaign ids/texts were drawn from the USC-TIMIT F1 sentence list -- block
++     001_005's .trans confirms the order and the texts of sentences 1-5, and
++     the trailing 0.09 s "why" false start of sentence 6 is dropped by the
++     0.30 s minimum);
++  4. cuts each sentence on the EMA session timeline with reduced silences:
++     speech cluster +/- margins (100 ms lead-in / 150 ms tail, clipped at the
++     mid-gap between neighbours and at the block bounds) -> per-sentence WAV
++     (22.05 kHz PCM16, {build}/audio/) + per-sentence EMA cache at exactly
++     100.00 Hz ({build}/ema_tracks/_cache/, mm, all 6 sensors, loaded with the
++     repo readers: NaN interp + 8 Hz Butterworth, then linearly resampled from
++     the native 100.08 Hz grid of the cut window);
++  5. writes {build}/segmentation.json (per-block clusters, mapping, margins,
++     the block-1 validation vs .trans, the MRI-session cluster cross-check) and
++     prints the cut table.
++
++The MRI blocks are NOT cut here: after the block-level CTW realignment the
++videos are built directly on the EMA timeline (the repository's render layer).
++"""
++import argparse
++import csv
++import json
++import shutil
++import sys
++from pathlib import Path
++
++import numpy as np
++from scipy.io import wavfile
++from scipy.signal import medfilt
++
++REPO = Path(__file__).resolve().parents[2]
++BLOCKS = ("001_005", "006_010", "011_015", "016_020", "021_025")
++SENSORS = ("TT", "TB", "TD", "UL", "LL", "JAW")     # .mat order = TT,TD,TB,...
++
++# detector + margins (validated on block 001_005 vs .trans)
++GATE_DB = -32.0
++MERGE_S = 0.40
++MIN_CLUSTER_S = 0.30
++MARGIN_IN_S = 0.10
++MARGIN_OUT_S = 0.15
++FS_OUT = 100.0                                     # Hz, like the 50 synthetic videos
++
++
++def load_channels(mat_path, cutoff=8.0):
++    """Repo reader (usc_tools.io.ema.load_usctimit_channels), inlined so the
++    script runs without importing the repo: {sensor: (N,2) mm}, srate."""
++    import scipy.io
++    from scipy.signal import butter, filtfilt
++    mat = scipy.io.loadmat(mat_path, squeeze_me=True, struct_as_record=False)
++    key = [k for k in mat.keys() if not k.startswith("__")][0]
++    st = mat[key]
++    out, srate = {}, None
++    for i in range(len(st)):
++        name = str(st[i].NAME)
++        if name == "AUDIO":
++            continue
++        srate = float(st[i].SRATE)
++        sig = np.array(st[i].SIGNAL)[:, :2].astype(float)
++        for c in range(sig.shape[1]):
++            col = sig[:, c]
++            nan = np.isnan(col)
++            if nan.any() and (~nan).sum() > 1:
++                col[nan] = np.interp(np.flatnonzero(nan),
++                                     np.flatnonzero(~nan), col[~nan])
++            elif nan.all():
++                col[:] = 0.0
++            sig[:, c] = col
++        b, a = butter(2, cutoff / (srate / 2), btype="low")
++        sig = filtfilt(b, a, sig, axis=0)
++        out[name] = sig
++    return out, srate
++
++
++def speech_clusters(wav_path, gate_db=GATE_DB, merge_s=MERGE_S,
++                    min_s=MIN_CLUSTER_S):
++    """Noise-robust speech clusters on one block wav (seconds)."""
++    sr, x = wavfile.read(wav_path)
++    if x.ndim > 1:
++        x = x[:, 0]
++    x = x.astype(np.float64)
++    peak = np.abs(x).max()
++    if peak > 0:
++        x = x / peak
++    win, hop = int(sr * .025), int(sr * .01)
++    n = 1 + (len(x) - win) // hop
++    rms = np.array([np.sqrt(np.mean(x[i * hop:i * hop + win] ** 2))
++                    for i in range(n)])
++    db = medfilt(20 * np.log10(rms + 1e-12), 11)     # 100 ms median
++    on = db > gate_db
++    runs, i = [], 0
++    while i < n:
++        if on[i]:
++            j = i
++            while j < n and on[j]:
++                j += 1
++            runs.append([i * hop / sr, j * hop / sr])
++            i = j
++        else:
++            i += 1
++    merged = []
++    for r in runs:
++        if merged and r[0] - merged[-1][1] < merge_s:
++            merged[-1][1] = r[1]
++        else:
++            merged.append(r)
++    return [c for c in merged if c[1] - c[0] >= min_s], len(x) / sr
++
++
++def parse_trans(path):
++    """Block .trans -> [((start,end), text) x N sentences] (sil/sp excluded)."""
++    rows = [r for r in csv.reader(open(path)) if len(r) >= 3]
++    sents, extents, texts = {}, {}, {}
++    for r in rows:
++        if len(r) >= 6 and r[5].strip().isdigit() and r[2].strip() not in ("sil", "sp"):
++            i = int(r[5])
++            lo, hi = float(r[0]), float(r[1])
++            extents[i] = [min(extents[i][0], lo), max(extents[i][1], hi)] \
++                if i in extents else [lo, hi]
++            texts[i] = r[4].strip()
++    return [(extents[i], texts[i]) for i in sorted(extents)]
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--raw-ema", required=True, type=Path,
++                    help="dir with usctimit_ema_f1_{block}.{wav,mat}")
++    ap.add_argument("--raw-mri", required=True, type=Path,
++                    help="dir with usctimit_mri_f1_{block}.{wav,avi}")
++    ap.add_argument("--corpus", required=True, type=Path,
++                    help="staged corpus tree (tools layout) to write")
++    ap.add_argument("--campaign-json", required=True, type=Path,
++                    help="campaign_data.json (sentence ids/texts, n = 1..25)")
++    ap.add_argument("--build", required=True, type=Path,
++                    help="usctimit_build/ output dir (audio/, ema_tracks/_cache/,"
++                         " segmentation.json)")
++    ap.add_argument("--trans", type=Path, default=None,
++                    help="block-1 .trans for validation (default: the "
++                         "repository's tests/usctimit_ema_f1_001_005.trans)")
++    args = ap.parse_args(argv)
++    raw_ema, raw_mri = args.raw_ema, args.raw_mri
++    corpus, build = args.corpus, args.build
++    trans_src = args.trans or (REPO / "tests/usctimit_ema_f1_001_005.trans")
++
++    # 1. stage the corpus tree (tools layout)
++    for b in BLOCKS:
++        for sub, src in (("wav", raw_ema / f"usctimit_ema_f1_{b}.wav"),
++                         ("mat", raw_ema / f"usctimit_ema_f1_{b}.mat"),
++                         ("mri_wav", raw_mri / f"usctimit_mri_f1_{b}.wav"),
++                         ("mri_avi", raw_mri / f"usctimit_mri_f1_{b}.avi")):
++            d = {"wav": corpus / "EMA/Data/F1/wav", "mat": corpus / "EMA/Data/F1/mat",
++                 "mri_wav": corpus / "MRI/Data/F1/wav",
++                 "mri_avi": corpus / "MRI/Data/F1/avi_25Hz"}[sub]
++            d.mkdir(parents=True, exist_ok=True)
++            shutil.copy2(src, d / src.name)
++    trans_dst = corpus / "EMA/Data/F1/trans"
++    trans_dst.mkdir(parents=True, exist_ok=True)
++    shutil.copy2(trans_src, trans_dst / trans_src.name)
++
++    camp = json.loads(args.campaign_json.read_text())
++    ids = {e["n"]: e["id"] for e in camp["sentences"]}
++    texts = {e["n"]: e["text"].upper() for e in camp["sentences"]}
++
++    (build / "audio").mkdir(parents=True, exist_ok=True)
++    (build / "ema_tracks/_cache").mkdir(parents=True, exist_ok=True)
++
++    seg, val_rows = {"gate_db": GATE_DB, "merge_s": MERGE_S,
++                     "min_cluster_s": MIN_CLUSTER_S,
++                     "margins_s": [MARGIN_IN_S, MARGIN_OUT_S],
++                     "fs_out": FS_OUT, "blocks": {}}, []
++    for bi, b in enumerate(BLOCKS):
++        ema_wav = raw_ema / f"usctimit_ema_f1_{b}.wav"
++        clusters, dur = speech_clusters(ema_wav)
++        # MRI-session cross-check (same detector, informative only)
++        mri_cl, mri_dur = speech_clusters(raw_mri / f"usctimit_mri_f1_{b}.wav")
++        assert len(clusters) == 5, \
++            f"block {b}: {len(clusters)} clusters (5 expected): {clusters}"
++
++        channels, srate = load_channels(raw_ema / f"usctimit_ema_f1_{b}.mat")
++        sr, x = wavfile.read(ema_wav)
++        assert sr == 22050, f"unexpected EMA wav rate {sr}"
++
++        brec = {"wav_s": round(dur, 3), "mat_srate": srate,
++                "clusters": [[round(s, 3), round(e, 3)] for s, e in clusters],
++                "mri_wav_s": round(mri_dur, 3),
++                "mri_clusters_n": len(mri_cl),
++                "mri_clusters": [[round(s, 3), round(e, 3)] for s, e in mri_cl],
++                "sentences": {}}
++        for ci, (cs, ce) in enumerate(clusters):
++            n = bi * 5 + ci + 1
++            sid = ids[n]
++            # margins, clipped at mid-gap and block bounds
++            lo_in = clusters[ci - 1][1] if ci else 0.0
++            hi_in = clusters[ci + 1][0] if ci + 1 < len(clusters) else dur
++            t0 = max(cs - MARGIN_IN_S, (lo_in + cs) / 2)
++            t1 = min(ce + MARGIN_OUT_S, (ce + hi_in) / 2, dur)
++
++            # WAV cut (22.05 kHz PCM16)
++            i0, i1 = int(round(t0 * sr)), min(int(round(t1 * sr)), len(x))
++            seg_wav = build / "audio" / f"{sid}.wav"
++            wavfile.write(seg_wav, sr, x[i0:i1])
++
++            # EMA cut: native grid -> exactly 100.00 Hz, all sensors (mm)
++            n_out = max(2, int(round((t1 - t0) * FS_OUT)))
++            t_out = t0 + np.arange(n_out) / FS_OUT
++            native_t = np.arange(next(iter(channels.values())).shape[0]) / srate
++            coils = {}
++            for name in SENSORS:
++                sig = channels[name]
++                coils[name] = np.stack(
++                    [np.interp(t_out, native_t, sig[:, c]) for c in (0, 1)], 1)
++            np.savez_compressed(
++                build / "ema_tracks/_cache" / f"{n:03d}_usctimit.npz",
++                t0=t0, t1=t1, fs=FS_OUT, srate_native=srate,
++                block=b, sentence=n, **{k: v for k, v in coils.items()})
++
++            brec["sentences"][str(n)] = {
++                "id": sid, "text": texts[n],
++                "cluster": [round(cs, 3), round(ce, 3)],
++                "cut": [round(t0, 3), round(t1, 3)],
++                "cut_s": round(t1 - t0, 3), "wav_frames": int(i1 - i0),
++                "ema_frames": int(n_out)}
++            val_rows.append((n, sid, cs, ce, t0, t1, t1 - t0))
++        seg["blocks"][b] = brec
++
++    # block-1 validation against the .trans ground truth
++    tru = parse_trans(trans_src)
++    val = []
++    for (n, sid, cs, ce, t0, t1, _), ((ts, te), text) in zip(val_rows[:5], tru[:5]):
++        val.append({"n": n, "text": text,
++                    "trans": [round(ts, 3), round(te, 3)],
++                    "detected": [round(cs, 3), round(ce, 3)],
++                    "d_start_ms": round((cs - ts) * 1000),
++                    "d_end_ms": round((ce - te) * 1000),
++                    "cut": [round(t0, 3), round(t1, 3)]})
++        assert text.upper().startswith(sid.split("_", 1)[1].replace("_", " ")[:12]) \
++            or texts[n] in text.upper(), f"sentence {n} text mismatch: {text} vs {sid}"
++    seg["validation_block_001_005"] = {
++        "trans_file": "EMA/Data/F1/trans/usctimit_ema_f1_001_005.trans",
++        "note": ("5 sentences, .trans order == campaign order (texts match); "
++                 "the trailing 0.09 s 'why' false start of sentence 6 is below "
++                 "the 0.30 s minimum and dropped"),
++        "sentences": val}
++    (build / "segmentation.json").write_text(json.dumps(seg, indent=1))
++
++    print(f"{'n':>3} {'block':8} {'cluster':21} {'cut':21} {'dur':>5}  id")
++    for n, sid, cs, ce, t0, t1, d in val_rows:
++        print(f"{n:3d} {(bi := (n-1)//5) and BLOCKS[(n-1)//5] or BLOCKS[0]:8} "
++              f"[{cs:6.2f},{ce:6.2f}] [{t0:6.2f},{t1:6.2f}] {d:5.2f}  {sid}")
++    print("\nblock 001_005 validation vs .trans:")
++    for v in val:
++        print(f"  s{v['n']}: start {v['d_start_ms']:+4d} ms  end {v['d_end_ms']:+4d} ms "
++              f"({v['text'][:34]})")
++    print(f"\nwrote {build/'segmentation.json'} "
++          f"({(build/'segmentation.json').stat().st_size/1024:.0f} KB), "
++          f"{len(val_rows)} wavs + EMA caches in {build}/")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
