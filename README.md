@@ -17,24 +17,29 @@ offline in any browser — no server, no external dependency.
 
 ## Quick access — all comparison pages (direct pointers)
 
-Open any file below directly (GitHub shows the HTML source: download the file
-or serve the repository locally for a rendered view; GitHub Pages works
-as-is).
+**Rendered view: every page below is served as a live web page by GitHub Pages
+at `https://fberthommier.github.io/covtl-vtl-comparison/<path>`** — click the
+first link of each row. On github.com itself, opening an HTML file always
+shows its **source code** (GitHub never renders HTML); use the Pages link, or
+download the file. Heavy self-contained editions (40–87 MB) load slowly on
+first open; the relative-path editions are the fast entry points.
 
-| # | Page | File (direct pointer) | Size |
-|---|---|---|---|
-| 1 | **TIMIT-25 four-modality — VTL / COVTL / real USC-TIMIT / TT2-inverted** (entry page) | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) | 582 KB |
-| 2 | TIMIT-25 self-contained — three modalities unpacked (150 media inline); **four modalities as a ZIP** (118 MB page, download + unzip) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) · ZIP: [`comparison_embedded_usctimit_4modality.zip`](timit25/comparison_embedded_usctimit_4modality.zip) | 87 MB · 84 MB |
-| 3 | **TT2 neural sound comparison** — the three TIMIT-25 tract sets re-synthesized by the TT2 neural engine vs the real speaker (25 cards × 4 panels, 100 wav inline, F2 + TDx) | [`timit25/tt2_synth/comparison.html`](timit25/tt2_synth/comparison.html) (self-contained) | 12 MB |
-| 3 | TIMIT-25 EMA edition (coil overlays + TDx) | [`timit25/comparison_ema.html`](timit25/comparison_ema.html) | 380 KB |
-| 4 | TIMIT-25 EMA edition, self-contained | [`timit25/comparison_embedded_ema.html`](timit25/comparison_embedded_ema.html) | 71 MB |
-| 5 | TIMIT-25 binary edition (VTL vs COVTL) | [`timit25/comparison.html`](timit25/comparison.html) | 232 KB |
-| 6 | TIMIT-25 binary edition, self-contained | [`timit25/comparison_embedded.html`](timit25/comparison_embedded.html) | 40 MB |
-| 7 | **Öhman-75 mirror comparison** (75 VCV logatomes, self-contained) | [`ohman75/comparison75_en_embedded.html`](ohman75/comparison75_en_embedded.html) | 22 MB |
-| 8 | Öhman-75 VTL library index | [`ohman75/vtl75_library/index.html`](ohman75/vtl75_library/index.html) | — |
-| 9 | Öhman-75 COVTL library index | [`ohman75/ohman75_library/index.html`](ohman75/ohman75_library/index.html) | — |
-| 10 | **Extended Öhman 9-vowel libraries** (243 cards each, full data) | [`ohman75/extended_9v_libraries/covtl_library/index.html`](ohman75/extended_9v_libraries/covtl_library/index.html) · [`vtl_library/index.html`](ohman75/extended_9v_libraries/vtl_library/index.html) | — |
-| 11 | Campaign v2 (20 sentences, natural pace) | [`comparison.html`](comparison.html) / self-contained: [`comparison_embedded.html`](comparison_embedded.html) | 179 KB / 27 MB |
+| # | Page | Rendered (GitHub Pages) | File in this repository | Size |
+|---|---|---|---|---|
+| 1 | **TIMIT-25 four-modality — VTL / COVTL / real / TT2-inverted** (entry page) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_usctimit.html) | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) | 582 KB |
+| 2 | TIMIT-25 self-contained, three modalities (150 media inline) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_embedded_usctimit.html) (heavy) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) | 87 MB |
+| 3 | TIMIT-25 self-contained, **four modalities** (200 media; download + unzip) | — (zip) | [`timit25/comparison_embedded_usctimit_4modality.zip`](timit25/comparison_embedded_usctimit_4modality.zip) ([zip direct](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_embedded_usctimit_4modality.zip)) | 84 MB |
+| 4 | TIMIT-25 EMA edition (coil overlays + TDx) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_ema.html) | [`timit25/comparison_ema.html`](timit25/comparison_ema.html) | 380 KB |
+| 5 | TIMIT-25 EMA edition, self-contained | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_embedded_ema.html) (heavy) | [`timit25/comparison_embedded_ema.html`](timit25/comparison_embedded_ema.html) | 71 MB |
+| 6 | TIMIT-25 binary edition (VTL vs COVTL) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison.html) | [`timit25/comparison.html`](timit25/comparison.html) | 232 KB |
+| 7 | TIMIT-25 binary edition, self-contained | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_embedded.html) (heavy) | [`timit25/comparison_embedded.html`](timit25/comparison_embedded.html) | 40 MB |
+| 8 | **Öhman-75 mirror comparison** (75 VCV logatomes) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/ohman75/comparison75_en_embedded.html) (heavy) | [`ohman75/comparison75_en_embedded.html`](ohman75/comparison75_en_embedded.html) | 22 MB |
+| 9 | Öhman-75 VTL library index | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/ohman75/vtl75_library/index.html) | [`ohman75/vtl75_library/index.html`](ohman75/vtl75_library/index.html) | 27 KB |
+| 10 | Öhman-75 COVTL library index | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/ohman75/ohman75_library/index.html) | [`ohman75/ohman75_library/index.html`](ohman75/ohman75_library/index.html) | 33 KB |
+| 11 | **Extended Öhman 9-vowel libraries** (243 cards each, full data) | [rendered covtl](https://fberthommier.github.io/covtl-vtl-comparison/ohman75/extended_9v_libraries/covtl_library/index.html) · [rendered vtl](https://fberthommier.github.io/covtl-vtl-comparison/ohman75/extended_9v_libraries/vtl_library/index.html) | [`covtl_library/index.html`](ohman75/extended_9v_libraries/covtl_library/index.html) · [`vtl_library/index.html`](ohman75/extended_9v_libraries/vtl_library/index.html) | 68 KB each |
+| 12 | Extended 9-vowel presentations (package copies) | [rendered covtl](https://fberthommier.github.io/covtl-vtl-comparison/ohman75/locus9v_linear_reproducibility/presentation/bibliotheque_ohman9v_index_en.html) · [rendered vtl](https://fberthommier.github.io/covtl-vtl-comparison/ohman75/locus9v_linear_reproducibility/presentation/bibliotheque_vtl9v_index_en.html) | [`presentation/bibliotheque_ohman9v_index_en.html`](ohman75/locus9v_linear_reproducibility/presentation/bibliotheque_ohman9v_index_en.html) · [`..._vtl9v_index_en.html`](ohman75/locus9v_linear_reproducibility/presentation/bibliotheque_vtl9v_index_en.html) | 68 KB each |
+| 13 | **TT2 neural sound comparison** (the three tract sets vs the real speaker) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/tt2_synth/comparison.html) (12 MB) | [`timit25/tt2_synth/comparison.html`](timit25/tt2_synth/comparison.html) | 12 MB |
+| 14 | Campaign v2 (20 sentences, natural pace) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/comparison.html) | [`comparison.html`](comparison.html) / self-contained: [`comparison_embedded.html`](comparison_embedded.html) ([rendered](https://fberthommier.github.io/covtl-vtl-comparison/comparison_embedded.html), heavy) | 179 KB / 27 MB |
 
 Campaign data: [`campaign_data.json`](campaign_data.json) (v2),
 [`ohman75/data/`](ohman75/data/) (Öhman-75 analysis),
@@ -42,9 +47,11 @@ Campaign data: [`campaign_data.json`](campaign_data.json) (v2),
 Methods and results: [`ARCHITECTURE.md`](ARCHITECTURE.md),
 [`docs/ohman75_vtl_vs_covtl.pdf`](docs/ohman75_vtl_vs_covtl.pdf) (Öhman-75 report),
 [`docs/timit25_realignment/`](docs/timit25_realignment/) (TIMIT-25 real-modality
-methods, realignment annex and reproduction evidence) and
+methods, realignment annex and reproduction evidence),
 [`docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf`](docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf)
-(the fourth-frame TT2→VTL pipeline document).
+(the fourth-frame TT2→VTL pipeline document) and
+[`docs/tt2_synth/tt2-synth-timit25-documentation.pdf`](docs/tt2_synth/tt2-synth-timit25-documentation.pdf)
+(the TT2 neural sound-campaign documentation).
 External tooling: [`dependencies/`](dependencies/README.md).
 
 ---
