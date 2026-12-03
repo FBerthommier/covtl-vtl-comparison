@@ -24,7 +24,7 @@ as-is).
 | # | Page | File (direct pointer) | Size |
 |---|---|---|---|
 | 1 | **TIMIT-25 four-modality — VTL / COVTL / real USC-TIMIT / TT2-inverted** (entry page) | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) | 582 KB |
-| 2 | TIMIT-25 self-contained (three modalities, 150 media inline; the four-modality 118 MB edition exceeds GitHub's 100 MB file limit and is delivered outside the repository) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) | 87 MB |
+| 2 | TIMIT-25 self-contained — three modalities unpacked (150 media inline); **four modalities as a ZIP** (118 MB page, download + unzip) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) · ZIP: [`comparison_embedded_usctimit_4modality.zip`](timit25/comparison_embedded_usctimit_4modality.zip) | 87 MB · 84 MB |
 | 3 | TIMIT-25 EMA edition (coil overlays + TDx) | [`timit25/comparison_ema.html`](timit25/comparison_ema.html) | 380 KB |
 | 4 | TIMIT-25 EMA edition, self-contained | [`timit25/comparison_embedded_ema.html`](timit25/comparison_embedded_ema.html) | 71 MB |
 | 5 | TIMIT-25 binary edition (VTL vs COVTL) | [`timit25/comparison.html`](timit25/comparison.html) | 232 KB |

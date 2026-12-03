@@ -71,9 +71,10 @@ vtl_vs_covtl_campaign/
     ├── comparison_usctimit.html     # the four-modality page: VTL / COVTL / real /
     │                                #   TT2-inverted per card (200 canvas traces)
     ├── comparison_embedded_usctimit.html  # self-contained, THREE modalities (~87 MB);
-    │                                #   the four-modality edition (118 MB) exceeds
-    │                                #   GitHub's 100 MB file limit and is delivered
-    │                                #   outside the repository
+    │                                #   the four-modality edition (118 MB page) is
+    │                                #   committed as comparison_embedded_usctimit_
+    │                                #   4modality.zip (84 MB, below GitHub's 100 MB
+    │                                #   file limit; unzip to open)
     ├── campaign_data.json           # all TIMIT-25 measurements (durations, SAMPA,
     │                                #   breath pauses, F0 reports, 10 ms F2 traces)
     ├── README.md                    # campaign overview, reading rules, tooling references
@@ -388,8 +389,10 @@ non-real panels share the inversion's articulatory estimate, so differences
 between them are pure engine differences. The direct TT2-neural comparison
 was abandoned as not comparable; only the VTL-replayed tracts are shipped.
 The delivered four-modality self-contained page (118 MB) exceeds GitHub's
-100 MB per-file limit and stays outside the repository; the committed
-`comparison_embedded_usctimit.html` remains the three-modality edition.
+100 MB per-file limit as raw HTML and is committed as the ZIP archive
+`timit25/comparison_embedded_usctimit_4modality.zip` (84 MB, the same page
+inside); the unpacked committed `comparison_embedded_usctimit.html` remains
+the three-modality edition.
 
 ---
 

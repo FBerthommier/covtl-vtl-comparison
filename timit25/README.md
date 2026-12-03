@@ -376,10 +376,12 @@ difference, never an inversion difference.
   `tt2_build/ema_tracks/tdx_tt2vtl.json` (F2 + TDx + corr + durations),
   `tt2_build/report/` (pixel + campaign QC), `tract/tt2/` (the kept tract set).
   The self-contained edition of the four-modality page (118 MB, 200 media
-  files inlined) exceeds GitHub's 100 MB per-file limit and is **not
-  committed**; it is delivered alongside the repository
-  (`integration-tt2-vtl/comparison_embedded_usctimit.html`). The committed
-  self-contained edition [`comparison_embedded_usctimit.html`](comparison_embedded_usctimit.html)
+  files inlined) exceeds GitHub's 100 MB per-file limit as raw HTML; it is
+  committed as the **ZIP archive**
+  [`comparison_embedded_usctimit_4modality.zip`](comparison_embedded_usctimit_4modality.zip)
+  (84 MB — download and unzip, then open the HTML inside; the archive holds
+  the same 118 MB page). The committed unpacked self-contained edition
+  [`comparison_embedded_usctimit.html`](comparison_embedded_usctimit.html)
   stays the three-modality one (December 2, ~87 MB).
 - **Browser QA (headless)**: 25 cards × 4 panels, 100 videos + 100 audios all
   loading, 200/200 canvases painted, no horizontal overflow at 375 px, no
