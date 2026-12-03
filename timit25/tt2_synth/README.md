@@ -199,3 +199,12 @@ checkpoint `tensortract2_version_uc81_am100.pth` downloaded from the official
 mirror (SHA-256 verified), WavLM-large (microsoft, MIT-like) via mirror.
 Integration pipeline: `tt2-vtl-pipeline` (GPL-3.0-or-later). TDx tracks:
 `vtl-patch-ema` (GIPSA-Lab). Generated December 3, 2026.
+
+## 7. Documentation
+
+The full technical documentation of this campaign is delivered in this
+repository at
+[`docs/tt2_synth/tt2-synth-timit25-documentation.pdf`](../../docs/tt2_synth/tt2-synth-timit25-documentation.pdf)
+(US English, 10 pages) with its LaTeX source (`main.tex`, `tab_rows.tex`,
+`figures/`) — the source compiles with pdflatex; the delivered PDF is the
+authoritative version.

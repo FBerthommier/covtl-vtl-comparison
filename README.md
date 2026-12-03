@@ -362,7 +362,9 @@ HiFi-GAN + TitaNet, conditioned on each side's physical-twin voice): 75
 syntheses vs the real speaker, an audio-only four-panel page with F2 and
 TDx tracks — [`timit25/tt2_synth/comparison.html`](timit25/tt2_synth/comparison.html)
 (self-contained, ~12 MB; tract duration fixes the neural wav duration:
-covtl ×2.05 / vtl ×1.09 / tt2 ×0.98 vs real). See
+covtl ×2.05 / vtl ×1.09 / tt2 ×0.98 vs real). Documented in
+[`docs/tt2_synth/tt2-synth-timit25-documentation.pdf`](docs/tt2_synth/tt2-synth-timit25-documentation.pdf)
+(with LaTeX source); see also
 [`timit25/tt2_synth/README.md`](timit25/tt2_synth/README.md).
 
 ---
@@ -417,8 +419,10 @@ vtl_vs_covtl_campaign/
 ├── docs/                      # LaTeX + PDF methods-and-results reports
 │   ├── timit25_realignment/   # TIMIT-25 real modality: methods report, realignment
 │   │                          #   annex (PDF), reproduction evidence (JSON/txt)
-│   └── tt2_vtl/               # TIMIT-25 fourth frame: the TT2→VTL pipeline
-│                              #   document (PDF + LaTeX source + figures)
+│   ├── tt2_vtl/               # TIMIT-25 fourth frame: the TT2→VTL pipeline
+│   │                          #   document (PDF + LaTeX source + figures)
+│   └── tt2_synth/               # TIMIT-25 sound campaign: TT2 neural synthesis
+│                              #   technical documentation (PDF + LaTeX + figures)
 ├── scripts/                   # analysis pipeline of the Öhman-75 corpus
 ├── dependencies/              # pinned external tooling (git submodules) + the
 │                              #   realignment patch (see section 3ter)

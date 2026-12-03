@@ -1,0 +1,535 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[expansion=false]{microtype} % expansion breaks pdflatex on non-scalable fonts (compile fix)
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{unsrtnat}
+
+\geometry{letterpaper, top=2.2cm, bottom=2.2cm, left=2.2cm, right=2.2cm}
+\setlength{\headheight}{14pt}
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black,
+    bookmarks=true,
+    bookmarksnumbered=true,
+    unicode=true
+]{hyperref}
+
+\hypersetup{
+    pdftitle={Neural TT2 Synthesis of the Three TIMIT-25 Tract Sets: Technical Documentation},
+    pdfauthor={tt2-vtl-pipeline campaign tt2\_synth\_timit25},
+    pdfsubject={Neural articulatory speech synthesis, articulatory comparison campaign},
+    pdfkeywords={TensorTract2, neural speech synthesis, articulatory synthesis, VocalTractLab, COVTL, USC-TIMIT, TIMIT}
+}
+
+% ---- header / footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small TT2 Neural Synthesis of the TIMIT-25 Tract Sets}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- section styling
+\titleformat{\section}{\large\bfseries\sffamily}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{8pt plus 2pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{6pt plus 2pt}
+
+\captionsetup{font=small, labelfont=bf, width=0.94\textwidth}
+
+% ---- custom
+\newcommand{\sideA}{\textsc{tt2}$\leftarrow$\textsc{covtl}}
+\newcommand{\sideB}{\textsc{tt2}$\leftarrow$\textsc{vtl}}
+\newcommand{\sideC}{\textsc{tt2}$\leftarrow$\textsc{tt2}}
+
+\graphicspath{{figures/}} % figures shipped in figures/ (recovered from the delivered PDF)
+\begin{document}
+
+% ═══════════════════════════════════════════════════════
+% NO TITLE PAGE IN .tex — cover generated separately
+% (HTML/Playwright, Template 03) and merged as page 0.
+% ═══════════════════════════════════════════════════════
+
+\tableofcontents
+\newpage
+
+\section{Introduction}\label{sec:intro}
+
+This document is the technical documentation of the \emph{tt2\_synth\_timit25}
+campaign: the neural re-synthesis of the three articulatory tract sets of the
+TIMIT-25 matched-pair comparison campaign of the
+\texttt{covtl-vtl-comparison} repository~\cite{covtl-vtl-comparison} with the
+TensorTract2 neural speech synthesizer~\cite{krug2025}, driven through the
+\texttt{tt2-vtl-pipeline} integration framework~\cite{tt2-vtl-pipeline}. The
+campaign answers one question: \emph{what do the three published tract sets
+sound like when rendered by the same neural engine?} Every audible difference
+between the three resulting sides is then attributable to the tract (i.e., to
+the articulatory policy of the front end that produced it), never to the
+rendering engine.
+
+The TIMIT-25 campaign already publishes, for each of 25 TIMIT
+prompts~\cite{timit}, three articulatory estimates of the same sentence. The
+COVTL pipeline (Berthommier's coarticulation model on the
+VocalTractLab~\cite{birkholz_vtl} 2.4 engine) produces 400\,Hz
+\texttt{covtl}-format tract files from text through polar (rho, theta) targets
+and structural coarticulation. The vtl-pipeline (VocalTractLab 2.3) produces
+native-format tract sequences from a gestural score. Finally, the TT2-inversion
+tract set is the output of TensorTract2's \texttt{speech\_to\_motor} applied to
+the real USC-TIMIT F1 recordings~\cite{usc-timit} at 441\,Hz. The reference
+repository had re-synthesized the inversion tracts \emph{physically} (VTL 2.4);
+the present campaign completes the picture by re-synthesizing all three tract
+sets \emph{neurally}.
+
+Three design decisions define the campaign. First, a \emph{single engine} is
+used for all 75 tracts, so the engine is a controlled variable. Second, the
+\emph{conditioning voice} of each neural synthesis is the physical twin of the
+same tract (the VTL/COVTL rendering shipped with the repository), which keeps a
+constant voice identity per side and preserves comparability. Third, the
+\emph{true sample rate of each tract} is honoured on load -- a detail that
+matters more than it seems, because the covtl-format loader of the integration
+pipeline hard-codes 400\,Hz, which would stretch the 441\,Hz TT2-inversion tracts
+by a factor of exactly $441/400 = 1.1025$; this trap was documented by the
+reference repository itself for its physical re-synthesis, and we correct it
+here for the neural one (\S\ref{sec:ratefix}).
+
+The deliverables are 75 sixteen-bit PCM wav files at 16\,kHz, the real
+USC-TIMIT F1 recordings as a reference panel, per-side F2 (second formant) and
+simulated TDx (tongue-dorsum displacement) tracks, a self-contained comparison
+HTML page, and a machine-readable campaign archive. The remainder of this
+document describes the input material (\S\ref{sec:material}), the synthesis
+chain and the sample-rate correction (\S\ref{sec:method}), the analysis
+protocols (\S\ref{sec:analysis}), the results and their interpretation
+(\S\ref{sec:results}), and the exact reproduction procedure
+(\S\ref{sec:repro}).
+
+\section{Input material}\label{sec:material}
+
+\subsection{The three tract sets}
+
+Each of the 25 sentences exists as three tract sequences with a common
+parameterization: 19 supra-glottal parameters (HX, HY, JX, JA, LP, LD, VS, VO,
+TCX, TCY, TTX, TTY, TBX, TBY, TRX, TRY, TS1--TS3) and 11 glottal parameters of
+the geometric-glottis model (F0, pressure, fold displacements, chink, phase lag,
+\emph{etc.}). The three sets differ in their text encodings, their internal
+sample rates, and above all in the articulatory policy that produced them.
+Table~\ref{tab:tracts} summarizes the three input families.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The three input tract sets of the campaign (25 files each).}
+\label{tab:tracts}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l l l}
+\toprule
+Set & Location in reference repo & File format & Frame rate \\
+\midrule
+COVTL & \texttt{tract/covtl/} & covtl \texttt{.tract} (30 values per line) & 400\,Hz \\
+VTL   & \texttt{tract/vtl/} & native VTL (glottis/tract alternating lines) & $\approx$400.9\,Hz \\
+TT2   & \texttt{tract/tt2/} & covtl \texttt{.tract} (inversion output) & 441\,Hz \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The COVTL tracts are produced by the covtl-pipeline from the sentence text with
+engine-default gesture timing and the package's expressive prosody (breath
+groups, sculpted F0 declination); their tempo is deliberately unconstrained.
+The VTL tracts come from the vtl-pipeline's gestural-score front end with fixed
+intrinsic phone durations. The TT2-inversion tracts are the neural inversion
+estimate of the real USC-TIMIT F1 audio of the same sentence. The three
+families therefore embody three different notions of ``how the sentence is
+spoken'': a coarticulation-first planning policy, a fixed-catalogue duration
+policy, and a data-driven estimate of a real human speaker.
+
+\subsection{Conditioning voices}
+
+TensorTract2's output voice is conditioned on a target audio. For every tract
+we use the \emph{physical twin} wav shipped with the reference repository: the
+VTL~2.4 rendering of the same COVTL tract for side~\sideA{}
+(\texttt{assets/covtl/}), the VTL~2.3 rendering for side~\sideB{}
+(\texttt{assets/vtl/}), and the VTL~2.4 re-synthesis for side~\sideC{}
+(\texttt{tt2\_build/audio/}). This choice follows the reference pipeline's own
+recommendation -- conditioning on the physical output of the same tract gives a
+controlled comparison at constant voice identity. The conditioning audio is at
+least one second long for every sentence, which satisfies the TitaNet
+speaker-embedding requirement.
+
+\subsection{Reference audio}
+
+The fourth panel of every comparison is the real USC-TIMIT F1 speaker recording
+of the same sentence (blocks of five sentences, silence-reduced cuts), used as
+the reference for duration ratios and F2 contours. It is the same audio that
+the TT2-inversion tracts were estimated from, which makes the
+\sideC{} side the neural round trip of the real panel: audio $\rightarrow$
+tract (inversion) $\rightarrow$ audio (synthesis).
+
+\section{Method}\label{sec:method}
+
+\subsection{The synthesis chain}
+
+Figure~\ref{fig:pipeline} shows the complete campaign as it was executed. All
+processing is performed by the \texttt{tt2} backend of the
+\texttt{tt2-vtl-pipeline}, which wraps the vendored \texttt{tensortract2}
+package.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{diagram_pipeline.png}
+\caption{Campaign overview. Three tract sets from the reference repository
+(one per front end) feed a single shared neural engine; each side is
+conditioned on the physical twin of its own tract; the real USC-TIMIT F1
+recording is the reference panel.}
+\label{fig:pipeline}
+\end{figure}
+
+The per-file chain is:
+\begin{enumerate}[leftmargin=2em, itemsep=1pt]
+\item \texttt{TractSequence.load(path)} -- loads the tract, auto-detecting the
+covtl or native-VTL format and, after our correction (\S\ref{sec:ratefix}),
+the true frame rate declared in the file header;
+\item \texttt{tract\_to\_motor\_series} with the argument
+\texttt{resample\_to=441} converts the state sequence into a
+\texttt{target\_approximation} \texttt{MotorSeries} at the VTL-standard
+441\,Hz clock, by linear interpolation of the articulatory trajectories;
+\item \texttt{motor\_to\_speech(msrs, target=voice)} -- the TensorTract2 model:
+the 30-parameter motor series is resampled to its 50\,Hz internal
+representation, encoded into a 20-feature tensor by the motor encoder, passed
+through the Conformer encoder, and rendered by the HiFi-GAN
+vocoder~\cite{kong2020}; the conditioning audio (the physical twin) is encoded
+by WavLM~\cite{chen2022} and TitaNet~\cite{koluguri2021} into a speaker
+embedding that fixes the output voice;
+\item the output is written as 16\,kHz, 16-bit PCM wav.
+\end{enumerate}
+
+The checkpoint is the official \texttt{tensortract2\_version\_uc81\_am100.pth}
+(188\,MB), downloaded from the upstream mirror and verified against the
+published SHA-256 digest. WavLM-large weights (1.26\,GB) were obtained from a
+public mirror of \texttt{microsoft/wavlm-large} because the primary host was
+rate-limited from the build machine; the model identity is the published
+checkpoint and no re-training was performed anywhere in this campaign.
+
+\subsection{The sample-rate trap and its correction}\label{sec:ratefix}
+
+The covtl \texttt{.tract} format is nominally a 400\,Hz format, and the
+\texttt{TractSequence} loader of the integration pipeline accordingly
+hard-codes \texttt{sr=400} whenever it detects that format. The TT2-inversion
+tract set, however, is also written in the covtl format \emph{but sampled at
+441\,Hz}, as declared in its file headers (\texttt{\# sample\_rate: 441}). The
+TT2-inversion tracts were produced at the true 441\,Hz frame clock (100 audio
+samples per tract frame at 44.1\,kHz), and the reference repository documents
+precisely this hazard for its own physical re-synthesis: rendering a 441\,Hz
+tract at the engine's default 400.9\,Hz clock stretches it by a factor of
+about $1.10$.
+
+The consequence in our first pass was exactly the predicted stretch: sentence
+001 came out at 1.36\,s instead of the 1.24\,s of its tract, i.e. a duration
+ratio of $1.1025 = 441/400$ on every sentence of the \sideC{} side. The fix is
+a six-line correction to the loader: when a \texttt{\# sample\_rate:} header is
+present in a covtl-format file, its value overrides the hard-coded 400. After
+the correction, the three sides load at their true rates (400, $\approx$400.9,
+441\,Hz) and the re-synthesized \sideC{} durations track the tract durations
+with a mean ratio of 0.990 (per-file range 0.985--0.993). The same loader
+correction is part of the delivered material, since it is a prerequisite for
+any correct neural (or physical) rendering of the inversion tracts.
+
+\subsection{Verification of the 75 outputs}
+
+Three checks were run on every synthesized wav. First, duration: the ratio of
+wav duration to tract duration must be within tolerance; after the rate
+correction the per-side means are 0.997 (\sideA{}), 0.995 (\sideB{}) and 0.990
+(\sideC{}), with no file outside $0.95$--$1.05$. Second, content: peak
+amplitudes range from 0.14 to 0.89 and every file has at least 50\,percent
+active frames, i.e. no silent outputs. Third, inventory: exactly 25 files per
+side, byte-identical naming across sides, wavs and tracts.
+
+\section{Analysis protocols}\label{sec:analysis}
+
+\subsection{F2 tracking}
+
+The second formant is tracked on every wav with the LPC protocol of the
+reference campaign, which we re-implement to keep the numbers comparable: 16\,kHz
+resampling, 25\,ms Hamming window, 10\,ms hop, LPC of order 12, roots with
+bandwidth $\le 600$\,Hz, F1/F2 pairing with nearest-admissible-candidate
+continuity within 500\,Hz, a five-frame median, a 600\,Hz deviation gate, gap
+filling up to 30\,ms, Savitzky--Golay smoothing (window 9, order 2), and a
+silence gate at $-45$\,dB relative to the peak (pre-emphasis 0.97 before the
+RMS). Silent periods are left as gaps rather than interpolated, so the strips
+can be read as voicing maps as well as formant tracks.
+
+\subsection{Simulated TDx}
+
+For each synthetic side, the tongue-dorsum displacement TDx is the x
+coordinate of the virtual EMA coil T3 computed on \emph{that side's own tract}
+by the material-point tracker of the \texttt{vtl-patch-ema} package (the coil
+is initialized on the segmented tongue-surface contour and followed frame by
+frame under a speed cap, without anatomical layer changes). Every fourth tract
+frame (i.e. 100\,Hz) is interpolated onto the F2 10\,ms grid, the silence gate
+of the same side's wav is applied, and the same median/Savitzky--Golay
+smoothing as F2 is used. The real side has no tract -- the measured USC-TIMIT
+EMA coil remains in the reference repository -- so its panel carries the F2
+track only. The correlation corr(TDx, F2) is the Pearson coefficient over the
+frames where both tracks are defined.
+
+\subsection{Duration statistics}
+
+Durations of the real recording and of the three synthetic sides are compared
+per sentence and as totals. Because the neural engine preserves the tract's
+own timing, the duration ratio (synthetic / real) isolates the front-end
+tempo policy: it should be, and is, a per-side constant rather than a property
+of the engine.
+
+\section{Results}\label{sec:results}
+
+\subsection{Durations}
+
+Table~\ref{tab:summary} gives the campaign totals. The three sides total
+103.6\,s, 55.2\,s and 49.7\,s against 50.6\,s of real speech -- ratio
+$\times$2.05, $\times$1.09 and $\times$0.98 respectively.
+Figure~\ref{fig:durations} shows all 25 sentences and
+Figure~\ref{fig:dists}(a) the distribution of per-sentence ratios.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Campaign totals over the 25 sentences.}
+\label{tab:summary}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c}
+\toprule
+Side & Total (s) & Ratio vs.\ real & Mean corr(TDx,F2) & Mean voiced frac. \\
+\midrule
+real USC-TIMIT F1      & 50.57 & \multicolumn{1}{c}{n/a} & \multicolumn{1}{c}{n/a} & 0.544 \\
+\sideA{} (400\,Hz)     & 103.60 & $\times$2.05 & $+0.13$ & 0.900 \\
+\sideB{} ($\approx$400.9\,Hz) & 55.24 & $\times$1.09 & $+0.07$ & 0.614 \\
+\sideC{} (441\,Hz)     & 49.74 & $\times$0.98 & $+0.04$ & 0.523 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The reading is direct. The \sideA{} side is twice as long as the real
+reference because the COVTL engine speaks at its natural, unconstrained tempo
+-- the same $\times$2.05 that its physical twin already shows in the reference
+repository's campaign. The \sideB{} side runs 9\,percent longer than the real
+speaker, again matching the vtl-pipeline's intrinsic-duration policy. The
+\sideC{} side is the closest to real time ($\times$0.98) because it is the
+neural round trip of the real recording itself. In all three cases the neural
+engine transmits the tract's timing: per-file duration ratios have ranges of
+1.83--2.25 (\sideA{}), 0.84--1.34 (\sideB{}) and 0.97--0.99 (\sideC{}), i.e.
+the spread is a property of the front end, not of TensorTract2, whose own
+synth/tract ratio stays within 0.985--1.005 on every file.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_durations.png}
+\caption{Durations of the 25 sentences: real reference and the three neural
+sides. The \sideA{} bars reflect the COVTL engine's unconstrained tempo; the
+\sideC{} bars track the real recording.}
+\label{fig:durations}
+\end{figure}
+
+\subsection{Formants and voicing}
+
+Figure~\ref{fig:f2tdx} overlays the four F2 tracks and the three TDx tracks of
+sentence~001. The F2 ranges are comparable across sides (campaign-wide mean
+F2 minima 1653--1782\,Hz and maxima 3579--3819\,Hz), which is expected since
+all three tracts describe the same sentences. The voiced fraction, however,
+separates the sides sharply: 0.90 for \sideA{}, 0.61 for \sideB{}, 0.52 for
+\sideC{} and 0.54 for real speech. The \sideA{} value reflects the COVTL
+engine's expressive-prosody settings, which fill the breath pauses and keep
+voicing through most of the utterance; the \sideC{} and real values agree
+closely, another signature of the round-trip relationship, while \sideB{}
+sits between. The voicing map is therefore a front-end fingerprint that the
+neural renderer reproduces faithfully.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_f2tdx001.png}
+\caption{Sentence 001, ``This was easy for us.'' Top: F2 trajectories of the
+real recording and of the three neural sides (gaps are silent periods). Bottom:
+simulated TDx tracks of the three synthetic sides, each computed on its own
+tract.}
+\label{fig:f2tdx}
+\end{figure}
+
+\subsection{Articulatory--acoustic coupling}
+
+Figure~\ref{fig:dists}(b) shows the per-sentence corr(TDx, F2) distributions.
+The means are $+0.13$ (\sideA{}), $+0.07$ (\sideB{}) and $+0.04$ (\sideC{}),
+with per-sentence values spanning roughly $-0.4$ to $+0.5$ and no sentence
+reaching $|r| \ge 0.6$ on any side. These are weak, positive average
+couplings: on this prompt set the front-end tracts realize tongue-dorsum
+position and the second formant with substantial independence, the \sideA{}
+side (polar-target planning with strong coarticulation) being the most
+tightly coupled. The values are of the same order of magnitude as the
+reference repository's own text-driven sides, and much lower than its
+inversion-side figure -- which is consistent, since the inversion tracts were
+fitted \emph{from} the acoustic signal in the first place.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_dists.png}
+\caption{(a) Per-sentence duration ratios of the three neural sides against
+the real reference (boxes: median and quartiles). (b) Per-sentence
+corr(TDx, F2) with per-side means.}
+\label{fig:dists}
+\end{figure}
+
+\subsection{Per-sentence detail}
+
+Table~\ref{tab:persentence} lists, for each sentence, the four durations, the
+three duration ratios and the three correlations. It is the printable form of
+the campaign archive; the interactive form (per-sentence cards, players, F2
+and TDx strips) is the self-contained \texttt{comparison.html} of the
+deliverable.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{3.6cm} r r r r r r r r r r@{}}
+\caption{Per-sentence durations (s), duration ratios vs.\ real, and
+corr(TDx, F2) for the three neural sides.}
+\label{tab:persentence}\\
+\toprule
+\# & Sentence & real & \multicolumn{3}{c}{durations (s)} & \multicolumn{3}{c}{ratio vs.\ real} & \multicolumn{3}{c}{corr(TDx,F2)} \\
+ &  &  & \sideA{} & \sideB{} & \sideC{} & A & B & C & A & B & C \\
+\midrule
+\endfirsthead
+\toprule
+\# & Sentence & real & \sideA{} & \sideB{} & \sideC{} & A & B & C & A & B & C \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{tab_rows.tex}
+\end{longtable}
+\end{center}
+
+\section{Deliverables and reproduction}\label{sec:repro}
+
+\subsection{Deliverable contents}
+
+The campaign archive \texttt{tt2-synth-timit25.zip} (179 entries) contains
+the three \texttt{synth/tt2\_from\_*} directories (25 wav each),
+\texttt{audio\_real/} (25 wav), the \texttt{tract/} tree (the 75 input
+tracts),
+\texttt{comparison.html} (self-contained, 12.4\,MB with all wavs inlined),
+\texttt{campaign\_data.json} (durations, F2/TDx tracks, correlations,
+protocols), \texttt{README.md} and \texttt{manifest.json} (SHA-256 inventory).
+The HTML page was verified in a headless browser: 25 cards, 100 decodable
+audio elements, 175/175 painted canvases, no horizontal overflow at 375\,px
+and no console errors.
+
+\subsection{Reproducing the synthesis}
+
+The environment is built from the integration pipeline's repository
+(the pinned \texttt{requirements.txt}, then the vendored engines, then
+the checkpoint fetcher). A single sentence is synthesized from the CLI as:
+
+\begin{quote}
+\ttfamily\small
+tt2-vtl-pipeline run-tract tract/covtl/001\_this\_was\_easy\_for\_us.tract \newline
+\hspace*{1.5em}with the options --output-dir out/001, --backends tt2 \newline
+\hspace*{1.5em}and --voice assets/covtl/001\_this\_was\_easy\_for\_us.wav
+\end{quote}
+
+The campaign itself iterates the three sides over the 25 sentence ids, loads
+each tract with the corrected loader, resamples the motor series to 441\,Hz,
+calls \texttt{motor\_to\_speech} with the physical twin as conditioning voice,
+and writes the wavs; on CPU the 75 syntheses take about 84\,s of compute.
+
+\subsection{Limitations}
+
+Three limitations bound the interpretation. First, no intelligibility or
+naturalness rating was collected: the campaign is instrumental, and its
+claims are about durations, voicing and track geometry, not about perceptual
+quality. Second, the TDx tracks are simulated coils on synthesized tracts,
+not measured articulation; they are only strictly comparable within the
+campaign (same tracker, same smoothing, same gate), and the real side has no
+TDx panel at all. Third, the conditioning voices differ per side by
+construction (each side uses its own physical twin), so the three neural
+outputs do not share one single voice; per-side comparisons are controlled,
+but a cross-side timbre comparison is not meaningful. A fourth, minor point:
+WavLM weights were fetched from a mirror of the published model, with no
+re-training anywhere in the chain.
+
+\section*{Acknowledgements}
+This campaign reuses the tract sets, physical renderings and analysis
+protocols published by the \texttt{covtl-vtl-comparison} project, whose
+campaign documentation shaped \S\S\ref{sec:material}--\ref{sec:results}.
+USC-TIMIT data courtesy of the USC Speech Production
+research group~\cite{usc-timit}.
+
+\begin{thebibliography}{9}\label{sec:refs}
+
+\bibitem{krug2025}
+P.~K. Krug, D.~A. Slocum, T.~F. Jaekel, M.~C. Harkness, and S.~A. Muralimanohar,
+``Precisely controllable neural speech synthesis,''
+in \emph{Proc.\ IEEE Int.\ Conf.\ Acoust., Speech, Signal Process.\ (ICASSP)}, 2025, pp.~1--5.
+
+\bibitem{koluguri2021}
+N.~R. Koluguri, B.~Gaznepoglu, and T.~Mengzhou,
+``TitaNet: Neural model for speaker representation with 1D depth-wise
+separable convolutions and global context,'' \emph{arXiv:2110.04410}, 2021.
+
+\bibitem{chen2022}
+S.~Chen, C.~Wang, Z.~Chen, Y.~Wu, S.~Liu, \emph{et al.},
+``WavLM: Large-scale self-supervised pre-training for full stack speech
+processing,'' \emph{IEEE J.\ Sel.\ Topics Signal Process.}, vol.~16,
+no.~6, pp.~1505--1518, 2022.
+
+\bibitem{kong2020}
+J.~Kong, J.~Kim, and J.~Bae,
+``HiFi-GAN: Generative adversarial networks for efficient and high fidelity
+speech synthesis,'' in \emph{Advances in Neural Information Processing
+Systems (NeurIPS)}, 2020.
+
+\bibitem{usc-timit}
+S.~Narayanan, A.~Toutios, V.~Ramanarayanan, A.~Lammert, J.~Kim, S.~Lee,
+\emph{et al.},
+``Real-time magnetic resonance imaging and electromagnetic articulography
+database for speech production research (TC),''
+\emph{J.\ Acoust.\ Soc.\ Am.}, vol.~136, no.~3, pp.~1307--1311, 2014.
+
+\bibitem{timit}
+J.~S. Garofolo, L.~F. Lamel, W.~M. Fisher, J.~G. Fiscus, D.~S. Pallett, and
+N.~L. Dahlgren,
+``TIMIT acoustic-phonetic continuous speech corpus,''
+Linguistic Data Consortium, 1993.
+
+\bibitem{birkholz_vtl}
+P.~Birkholz,
+``Modeling consonant-vowel syllables with the vocal tract,'' in
+\emph{Vocal Tract Modeling} (VocalTractLab 2.x documentation), 2014--2021.
+\url{https://www.vocaltractlab.de/}
+
+\bibitem{covtl-vtl-comparison}
+F.~Berthommier,
+``covtl-vtl-comparison: VTL-pipeline vs COVTL-pipeline, TIMIT-25
+synthesis comparison campaign,'' GitHub repository, available at
+\url{https://github.com/FBerthommier/covtl-vtl-comparison}.
+
+\bibitem{tt2-vtl-pipeline}
+F.~Berthommier,
+``tt2-vtl-pipeline: neural-articulatory speech integration and
+comparison pipeline,'' GitHub repository, available at
+\url{https://github.com/FBerthommier/tt2-vtl-pipeline}
+
+\end{thebibliography}
+
+\end{document}

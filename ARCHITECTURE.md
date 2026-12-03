@@ -31,8 +31,10 @@ vtl_vs_covtl_campaign/
 │   ├── ohman75_vtl_vs_covtl.pdf     # compiled report (US English)
 │   ├── timit25_realignment/         # TIMIT-25 real modality: methods report,
 │   │                                #   realignment annex, reproduction evidence
-│   └── tt2_vtl/                     # TIMIT-25 fourth frame: TT2→VTL pipeline
-│                                    #   document (PDF + LaTeX source + figures)
+│   ├── tt2_vtl/                     # TIMIT-25 fourth frame: TT2→VTL pipeline
+│   │                                #   document (PDF + LaTeX source + figures)
+│   └── tt2_synth/                   # TIMIT-25 sound campaign: TT2 neural synthesis
+│                                    #   technical documentation (PDF + LaTeX + figures)
 │
 ├── scripts/                         # analysis pipeline of the Öhman-75 corpus
 │   ├── ohman75_library.py           # shared library: corpus, protocol constants,
@@ -415,7 +417,8 @@ timit25/tract/{covtl,vtl,tt2} (this repository)
 Tract duration fixes the neural wav duration (covtl ×2.05 / vtl ×1.09 /
 tt2 ×0.98 vs the real 50.57 s); the ×1.10 stretch of the 441 Hz tt2 set
 (hard-coded sr=400 loader) was detected and corrected. Full details and
-checks in `timit25/tt2_synth/README.md`.
+checks in `timit25/tt2_synth/README.md`; technical documentation:
+`docs/tt2_synth/tt2-synth-timit25-documentation.pdf` (PDF + LaTeX source).
 
 The delivered four-modality self-contained page (118 MB) exceeds GitHub's
 100 MB per-file limit as raw HTML and is committed as the ZIP archive
