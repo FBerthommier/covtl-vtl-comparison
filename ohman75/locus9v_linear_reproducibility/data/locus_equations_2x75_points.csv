@@ -1,4 +1,4 @@
-chaine,item,V1,C,V2,F2v1,F2v2,F2c1,F2c2,rejet_F2c1,rejet_F2c2,F2centre,F3v1,F3v2,F3c1,F3c2,rejet_F3c1,rejet_F3c2,F3centre
+chain,item,V1,C,V2,F2v1,F2v2,F2c1,F2c2,rej_F2c1,rej_F2c2,F2center,F3v1,F3v2,F3c1,F3c2,rej_F3c1,rej_F3c2,F3center
 covtl,a_b_a,a,b,a,1227.0,1211.0,988.0,1071.0,0,0,1029.5,2321.0,2324.0,2239.0,2275.0,0,0,2257.0
 covtl,a_b_e,a,b,e,1227.0,1964.0,1115.0,2127.0,0,0,1621.0,2321.0,2358.0,2218.0,2143.0,0,0,2180.5
 covtl,a_b_i,a,b,i,1227.0,2085.0,1130.0,1888.0,0,0,1509.0,2321.0,2320.0,2235.0,2266.0,0,0,2250.5

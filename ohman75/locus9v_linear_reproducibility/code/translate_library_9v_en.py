@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """US-English translation of the EXTENDED library presentation HTML
-(bibliothèque étendue — 9 vowels, Öhman extended corpus).
+(extended library — 9 vowels, Öhman extended corpus).
 
 Applies to both mirror chains:
   - download/ohman75/bibliotheque_ohman9v/index.html  (covtl-pipeline)

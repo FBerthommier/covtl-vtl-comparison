@@ -18,6 +18,8 @@ complementary vowel domains).  No S-shaped curve anywhere (retracted).
 Output: work/locus_pdf/fig1_le_grid.png  (~1980 x 1560 px, RGBA-free).
 """
 import json
+import tempfile
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -25,34 +27,36 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = "/home/z/my-project/download/ohman75"
-OUT = "/home/z/my-project/work/locus_pdf/fig1_le_grid.png"
+BASE = Path(__file__).resolve().parents[1] / "data"
+OUTDIR = Path(__file__).resolve().parents[1] / "docs" / "latex"
+OUTDIR.mkdir(parents=True, exist_ok=True)
+OUT = OUTDIR / "fig1_le_grid.png"
 
 FRONT = {"i", "e", "E", "y", "2"}      # palatal /g/ domain (gp)
 BACK = {"a", "O", "o", "u"}            # velar /g/ domain (gv)
 
 COTES = {  # delta_t -> (x col suffix, y col suffix, conditioning vowel col)
     "+40": ("v2", "c2", "V2"),
-    "0": ("v2", "centre", "V2"),
+    "0": ("v2", "center", "V2"),
     "-40": ("v1", "c1", "V1"),
 }
 CHAINS = [("covtl", "COVTL"), ("vtl", "VTL")]
 DTS = [("+40", "CV onset"), ("0", "closure center"), ("-40", "VC mirror")]
 
-COUL = {"b": "#1f77b4", "d": "#ff7f0e", "gp": "#2ca02c", "gv": "#d62728"}
+COLORS = {"b": "#1f77b4", "d": "#ff7f0e", "gp": "#2ca02c", "gv": "#d62728"}
 MARK = {"b": "o", "d": "^", "gp": "s", "gv": "D"}
 LBLG = {"b": "/b/", "d": "/d/", "gp": "gp (/g/ front)", "gv": "gv (/g/ back)"}
 
 pts = pd.read_csv(f"{BASE}/locus_equations_2x243_points.csv")
 with open(f"{BASE}/locus_equations_2x243.json") as f:
     jdoc = json.load(f)
-fits_json = {(d["chaine"], d["delta_t_ms"], d["groupe"]): d
+fits_json = {(d["chain"], d["delta_t_ms"], d["group"]): d
              for d in jdoc["fits"] if d["formant"] == "F2"}
 
 
 def points_for(chain, dt, group):
     xk, yk, vk = COTES[dt]
-    rows = pts[pts.chaine == chain]
+    rows = pts[pts.chain == chain]
     xs, ys = [], []
     for _, r in rows.iterrows():
         v = r[vk]
@@ -73,13 +77,13 @@ def points_for(chain, dt, group):
 
 def fit_lin(x, y):
     if len(x) < 5 or np.ptp(x) < 1.0:
-        return dict(n=len(x), pente=np.nan, intercept=np.nan, R2=np.nan, F_locus=np.nan)
+        return dict(n=len(x), slope=np.nan, intercept=np.nan, R2=np.nan, locus_hz=np.nan)
     lr = stats.linregress(x, y)
     f2l = lr.intercept / (1 - lr.slope) if abs(1 - lr.slope) > 1e-3 else np.nan
     if not (np.isfinite(f2l) and 250 <= f2l <= 3500):
         f2l = np.nan
-    return dict(n=len(x), pente=lr.slope, intercept=lr.intercept,
-                R2=lr.rvalue ** 2, F_locus=f2l)
+    return dict(n=len(x), slope=lr.slope, intercept=lr.intercept,
+                R2=lr.rvalue ** 2, locus_hz=f2l)
 
 
 # ------------------------------------------------------------- verification
@@ -94,12 +98,12 @@ for chain, _ in CHAINS:
             recomputed[(chain, dt, g)] = res
             j = fits_json.get((chain, dt, g))
             same = (j is not None and res["n"] == j["n"]
-                    and abs(res["pente"] - j["pente"]) < 1e-9
+                    and abs(res["slope"] - j["slope"]) < 1e-9
                     and abs(res["R2"] - j["R2"]) < 1e-9)
             ok_all &= same
             print(f"{chain:7s} {dt:>4s} {g:3s} {res['n']:5d} "
                   f"{(j['n'] if j else -1):6d}  "
-                  f"{res['pente']:.4f}  {(j['pente'] if j else float('nan')):.4f}   "
+                  f"{res['slope']:.4f}  {(j['slope'] if j else float('nan')):.4f}   "
                   f"{'OK' if same else 'MISMATCH'}")
 print("ALL FITS MATCH JSON:", ok_all)
 
@@ -118,22 +122,22 @@ for ri, (chain, chain_lab) in enumerate(CHAINS):
         for g in ("b", "d", "gp", "gv"):
             x, y = points_for(chain, dt, g)
             res = recomputed[(chain, dt, g)]
-            ax.scatter(x, y, s=15, marker=MARK[g], color=COUL[g],
+            ax.scatter(x, y, s=15, marker=MARK[g], color=COLORS[g],
                        alpha=0.7, edgecolor="white", linewidth=0.3, zorder=3)
             # fitted straight line over the group's own x-domain (half-lines!)
-            if res["n"] >= 5 and np.isfinite(res["pente"]):
+            if res["n"] >= 5 and np.isfinite(res["slope"]):
                 pad = 0.04 * (x.max() - x.min() if len(x) > 1 else 200.0)
                 xr = np.linspace(x.min() - pad, x.max() + pad, 60)
                 lw = 2.2 if g in ("gp", "gv") else 1.6   # half-lines emphasized
                 r2_txt = f"  R\u00b2={res['R2']:.2f}" if np.isfinite(res["R2"]) else ""
-                ax.plot(xr, res["pente"] * xr + res["intercept"],
-                        color=COUL[g], lw=lw, zorder=4,
-                        label=f"{LBLG[g]}: m={res['pente']:.2f}{r2_txt}  n={res['n']}")
+                ax.plot(xr, res["slope"] * xr + res["intercept"],
+                        color=COLORS[g], lw=lw, zorder=4,
+                        label=f"{LBLG[g]}: m={res['slope']:.2f}{r2_txt}  n={res['n']}")
                 # locus marker on the identity (diamond), when defined;
                 # colliding loci are displaced along the identity with a
                 # dotted connector so every group stays visible
-                if np.isfinite(res["F_locus"]):
-                    fl = res["F_locus"]
+                if np.isfinite(res["locus_hz"]):
+                    fl = res["locus_hz"]
                     dfl = 0.0
                     while any(abs(fl + dfl - p) < 55.0 for p in placed):
                         dfl += 70.0
@@ -144,13 +148,13 @@ for ri, (chain, chain_lab) in enumerate(CHAINS):
                                s=86, facecolor="white", edgecolor="none",
                                zorder=4.5)          # white halo for contrast
                     ax.scatter([fl + dfl], [fl + dfl], marker="D",
-                               s=46, facecolor=COUL[g], edgecolor="black",
+                               s=46, facecolor=COLORS[g], edgecolor="black",
                                linewidth=0.7, zorder=5)
                     placed.append(fl + dfl)
             xs_all.extend(x)
             ys_all.extend(y)
         # identity line over the visible range (include extrapolated loci F_L)
-        fls_all = [recomputed[(chain, dt, g)]["F_locus"] for g in ("b", "d", "gp", "gv")]
+        fls_all = [recomputed[(chain, dt, g)]["locus_hz"] for g in ("b", "d", "gp", "gv")]
         fls = [v for v in fls_all if np.isfinite(v)]
         if xs_all:
             xlo, xhi = min(xs_all), max(xs_all)

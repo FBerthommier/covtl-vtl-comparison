@@ -34,22 +34,22 @@ VOY, CONS = "aeiouyEO2", "bdg"
 IDS = [f"{v1}_{c}_{v2}" for v1 in VOY for c in CONS for v2 in VOY]
 
 
-def figure_en(wav_path: Path, png_path: Path, iid: str, chaine: str):
+def figure_en(wav_path: Path, png_path: Path, iid: str, chain: str):
     x, fs = cp.lire_wav(wav_path)
     t, F1, F2, F3, rms = cp.formants_lpc(x, fs)
-    masque = ~np.isnan(F2)
+    mask = ~np.isnan(F2)
     fig, ax = plt.subplots(figsize=(7.0, 3.8), dpi=300)
     ax.specgram(x, NFFT=1024, Fs=fs, noverlap=896, cmap="gray_r",
                 xextent=(0, len(x) / fs), vmin=-140)
     for F, c, lb in ((F1, "#1f6fb2", "F1"), (F2, "#c0392b", "F2"),
                      (F3, "#2ca25f", "F3")):
-        ax.plot(t[masque], F[masque], color=c, lw=1.8, label=lb)
+        ax.plot(t[mask], F[mask], color=c, lw=1.8, label=lb)
     ax.set_xlim(0, len(x) / fs)
     ax.set_ylim(0, 4000)
     ax.set_xlabel("time (s)")
     ax.set_ylabel("frequency (Hz)")
     v1, c, v2 = iid.split("_")
-    ax.set_title(f"{chaine} (JD3):  {v1} {c} {v2}   \u2014   "
+    ax.set_title(f"{chain} (JD3):  {v1} {c} {v2}   \u2014   "
                  "spectrogram + F1-F3 (LPC)", fontsize=10.5, fontweight="bold")
     ax.legend(loc="upper right", fontsize=8, ncols=3)
     fig.tight_layout()
@@ -60,12 +60,12 @@ def figure_en(wav_path: Path, png_path: Path, iid: str, chaine: str):
 def main(only: int | None = None):
     t0 = time.time()
     done = 0
-    for ch, racine in LIBS.items():
-        out_dir = racine / "spectro_en"
+    for ch, root_dir in LIBS.items():
+        out_dir = root_dir / "spectro_en"
         out_dir.mkdir(exist_ok=True)
         items = IDS[:only] if only else IDS
         for iid in items:
-            wav = racine / "wav" / f"{iid}.wav"
+            wav = root_dir / "wav" / f"{iid}.wav"
             out_png = out_dir / f"{iid}_sim.png"
             if out_png.exists():
                 continue            # resumable: already rendered in English
@@ -73,11 +73,12 @@ def main(only: int | None = None):
                 print(f"MISSING {wav}", flush=True)
                 continue
             figure_en(wav, out_png, iid, f"{ch}-pipeline")
+
             done += 1
             if done % 25 == 0:
                 print(f"  {done} rendered, {time.time()-t0:.0f}s", flush=True)
         # point the English presentation at the English spectrograms
-        idx = racine / "index_en.html"
+        idx = root_dir / "index_en.html"
         h = idx.read_text(encoding="utf-8")
         h2 = h.replace('src="spectro/', 'src="spectro_en/')
         assert h2.count('spectro_en/') == 243

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Exécution par lots des 243 items « Öhman étendu — 9 voyelles » avec vtl-synth
-(covtl-pipeline). Mêmes conditions que la campagne Öhman-75 : locuteur JD3,
---tvoy 175 ms, --tcons 75 ms, occlusives /b/ /d/ /g/ ; jeu de voyelles étendu :
-a e i o u + y E O 2 (système vocalique oral français, 9 voyelles).
-Vidéos non générées (--no-video) : la campagne étendue sert à l'analyse des
-équations du locus (wav + tract suffisent) ; la restitution vidéo reste assurée
-par les bibliothèques Öhman-75 d'origine.
+"""Batch execution of the 243 "extended Öhman — 9 vowels" items with vtl-synth
+(covtl-pipeline). Same conditions as the Öhman-75 campaign: JD3 speaker,
+--tvoy 175 ms, --tcons 75 ms, plosives /b/ /d/ /g/ ; extended vowel set:
+a e i o u + y E O 2 (French oral vowel system, 9 vowels).
+Videos not generated (--no-video): the extended campaign is used for the
+locus-equation analysis (wav + tract are enough); video rendering remains
+provided by the original Öhman-75 libraries.
 
-Usage : python3 campaign_run_9v.py <début> <fin>   # indices dans la liste des 243
+Usage: python3 campaign_run_9v.py <start> <end>   # indices in the list of 243
 """
 import subprocess
 import sys
@@ -27,7 +27,7 @@ def main():
         iid = f"{sampa[0]}_{sampa[1]}_{sampa[2]}"
         if ((STAGING / f"{iid}.wav").exists()
                 and (STAGING / f"{iid}.tract").exists()):
-            ok_count += 1          # reprise incrémentale : déjà synthétisé
+            ok_count += 1          # incremental resume: already synthesized
             continue
         t0 = time.time()
         try:
@@ -45,7 +45,7 @@ def main():
             ok_count += 1
         print(f"{iid}\t{'OK' if ok else 'FAIL'}\t{time.time()-t0:.1f}s\t{err}",
               flush=True)
-    print(f"--- lot {a}:{b} : {ok_count}/{b-a} OK")
+    print(f"--- batch {a}:{b} : {ok_count}/{b-a} OK")
 
 if __name__ == "__main__":
     main()

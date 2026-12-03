@@ -15,6 +15,8 @@ locus_equations_2x75_points.csv and locus_equations_2x243_points.csv
 report is reproducible from data alone.
 """
 import json
+import tempfile
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -22,8 +24,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = "/home/z/my-project/download/ohman75"
-OUTDIR = "/home/z/my-project/work/locus_pdf"
+BASE = Path(__file__).resolve().parents[1] / "data"
+OUTDIR = Path(__file__).resolve().parents[1] / "docs" / "latex"
+OUTDIR.mkdir(parents=True, exist_ok=True)
 
 p75 = pd.read_csv(f"{BASE}/locus_equations_2x75_points.csv")
 p9 = pd.read_csv(f"{BASE}/locus_equations_2x243_points.csv")
@@ -43,7 +46,7 @@ def get_fit(fits, **kw):
 
 def gp_points(p, chain):
     """gp (/g/ front half-line) points at delta_t = +40 ms: (F2v2, F2c2)."""
-    rows = p[(p.chaine == chain) & (p.C == "g")]
+    rows = p[(p.chain == chain) & (p.C == "g")]
     xs, ys = [], []
     for _, r in rows.iterrows():
         if r["V2"] not in {"i", "e", "E", "y", "2"}:
@@ -63,8 +66,8 @@ def fig2():
     for ax, (title, p, tag) in zip(axes, specs):
         ax.set_title(title, fontsize=10.5)
         rows = [("VTL", "#ff7f0e", "vtl", 1.0), ("COVTL", "#1f77b4", "covtl", 0.0)]
-        for lab, coul, ch, ypos in rows:
-            sub = p[p.chaine == ch]
+        for lab, color, ch, ypos in rows:
+            sub = p[p.chain == ch]
             meds = sub.groupby("V2")["F2v2"].median()
             xs, labs = [], []
             # merge labels whose anchors nearly coincide (<= 45 Hz)
@@ -81,11 +84,11 @@ def fig2():
             if grp:
                 xs.append((np.mean(gx), " ".join(grp)))
             for xv, lb in xs:
-                ax.scatter([xv], [ypos], s=130, color=coul, edgecolor="black",
+                ax.scatter([xv], [ypos], s=130, color=color, edgecolor="black",
                            linewidth=0.5, zorder=3)
                 ax.annotate(lb, (xv, ypos), textcoords="offset points",
                             xytext=(0, 9 if ypos else -16), ha="center",
-                            fontsize=8.5, fontweight="bold", color=coul)
+                            fontsize=8.5, fontweight="bold", color=color)
         ax.set_yticks([0.0, 1.0])
         ax.set_yticklabels(["COVTL", "VTL"], fontsize=9)
         ax.set_ylim(-0.55, 1.55)
@@ -108,11 +111,11 @@ def fig2():
 def fig3():
     x5, y5 = gp_points(p75, "covtl")
     x9, y9 = gp_points(p9, "covtl")
-    f5 = get_fit(j75, chaine="covtl", formant="F2", delta_t_ms="+40", groupe="gp")
-    f9 = get_fit(j9, chaine="covtl", formant="F2", delta_t_ms="+40", groupe="gp")
+    f5 = get_fit(j75, chain="covtl", formant="F2", delta_t_ms="+40", group="gp")
+    f9 = get_fit(j9, chain="covtl", formant="F2", delta_t_ms="+40", group="gp")
     assert len(x5) == f5["n"] == 5 and len(x9) == f9["n"] == 38, (len(x5), len(x9))
-    assert abs(stats.linregress(x5, y5).slope - f5["pente"]) < 1e-9
-    assert abs(stats.linregress(x9, y9).slope - f9["pente"]) < 1e-9
+    assert abs(stats.linregress(x5, y5).slope - f5["slope"]) < 1e-9
+    assert abs(stats.linregress(x9, y9).slope - f9["slope"]) < 1e-9
 
     fig, axes = plt.subplots(1, 2, figsize=(10.9, 5.0), dpi=200)
     specs = [("5 vowels", x5, y5, f5, "a"), ("9 vowels", x9, y9, f9, "b")]
@@ -125,9 +128,9 @@ def fig3():
         ax.scatter(x, y, s=42, marker="s", color="#c0392b",
                    edgecolor="black", linewidth=0.5, zorder=3)
         xfit = np.linspace(x.min() - 30, x.max() + 30, 50)
-        ax.plot(xfit, f["pente"] * xfit + f["intercept"], color="#7b241c",
+        ax.plot(xfit, f["slope"] * xfit + f["intercept"], color="#7b241c",
                 lw=2.0, zorder=2)
-        box = (f"n = {f['n']}, m = {f['pente']:.3f}, "
+        box = (f"n = {f['n']}, m = {f['slope']:.3f}, "
                f"b = {f['intercept']:.0f} Hz\nR\u00b2 = {f['R2']:.2f}")
         ax.text(0.035, 0.965, box, transform=ax.transAxes, va="top", ha="left",
                 fontsize=9, bbox=dict(boxstyle="round,pad=0.45",
