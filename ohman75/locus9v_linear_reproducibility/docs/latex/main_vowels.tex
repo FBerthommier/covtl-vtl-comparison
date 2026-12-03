@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=black,
+    urlcolor=blue!50!black,
+    bookmarks=true,
+    bookmarksnumbered=true,
+    unicode=true
+]{hyperref}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\setlength{\headheight}{14pt}
+\setstretch{1.13}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\definecolor{accent}{HTML}{1F4E79}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape The Value of More Vowels in Locus-Equation Analysis}
+\fancyhead[R]{\small Nine-vowel extended corpus}
+\fancyfoot[C]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{
+    pdftitle={The Value of More Vowels in Locus-Equation Analysis},
+    pdfauthor={Mirror-synthesis campaign team},
+    pdfsubject={Advantages of the nine-vowel extension of the Ohman-75 corpus for linear locus equations},
+    pdfkeywords={locus equations, vowel inventory, coarticulation, VCV, VocalTractLab, COVTL}
+}
+
+\begin{document}
+
+\tableofcontents
+\clearpage
+
+\section{Context}
+\label{sec:context}
+
+The original mirror-synthesis campaign resynthesized \"Ohman's 75 VCV logatomes (5 vowels $\times$ 3 stops $\times$ 5 vowels) on two chains, VTL and COVTL, with speaker JD3 and fixed durations (V1 175\,ms, closure 75\,ms, V2 175\,ms, 50\,ms silences). For the locus-equation analysis the vowel inventory was extended from five to nine SAMPA vowels --- adding the mid vowels y, E, O, and 2 to the original a, e, i, o, u --- which grows the corpus from 75 to $9 \times 3 \times 9 = 243$ items \emph{per chain}, a factor of 3.24. All other conditions are held fixed: same speaker JD3, same segment durations, same LPC formant extraction (16\,kHz, 25\,ms window, 10\,ms step), same anti-artifact guards, and the same group definitions for the locus regressions (/b/, /d/, and the two /g/ half-lines gp and gv).
+
+This note analyzes the advantages obtained by taking more vowels. It is deliberately quantitative: each claimed benefit is backed by numbers drawn from the two corpora (five-vowel fits from \texttt{locus\_equations\_2x75.json}, nine-vowel fits from \texttt{locus\_equations\_2x243.json}), so the cost--benefit of the extension can be judged directly. The linear locus equation itself --- F2c $= m\,$F2v $+\,b$, with /g/ modeled by two half-lines --- is defined in the companion summary report and is not repeated here.
+
+\section{Gains from the Extended Vowel Set}
+\label{sec:gains}
+
+\subsection{Denser coverage of the F2 vowel space}
+\label{sec:coverage}
+
+The first benefit is coverage of the predictor axis. With five vowels, the measured vowel-target F2 medians (COVTL chain) are 786 (o), 848 (u), 1209 (a), 1961 (e) and 2076\,Hz (i): the largest gap between consecutive anchors is 752\,Hz (between a and e). On the VTL chain the anchors are even sparser --- 614, 773, 1152, 2167 and 2245\,Hz --- with a largest gap of 1015\,Hz. A regression whose predictor takes only five, unevenly spaced values is anchored mostly by its extremes.
+
+The nine-vowel corpus inserts four mid anchors: O (1000), E (1578), 2 (1664) and y (1862\,Hz) on the COVTL chain, which shrinks the largest consecutive gap from 752 to 369\,Hz; on the VTL chain the new anchors (953, 1755, 1738, 1722\,Hz) shrink the largest gap from 1015 to 570\,Hz. Figure~\ref{fig:coverage} shows the two anchor sets side by side. Every straight line fitted on this axis --- in particular both /g/ half-lines --- is now supported by interior points rather than by the corner vowels alone, which is exactly what a stable slope and intercept require.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[max width=\textwidth, max height=0.42\textheight]{fig2_coverage.png}
+\caption{F2 vowel-target coverage, median V2 values per chain, for the five-vowel corpus (a) and the nine-vowel corpus (b). The mid vowels O, E, 2 and y fill the 800--1900\,Hz band that the five-vowel set leaves empty; the largest consecutive anchor gap drops from 752 to 369\,Hz (COVTL) and from 1015 to 570\,Hz (VTL).}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Identifiability of the two /g/ half-lines}
+\label{sec:gp}
+
+The second benefit, and the decisive one, concerns the front /g/ half-line gp. In the five-vowel corpus the front-vowel set $\{i, e\}$ provides at most a handful of usable points: on the COVTL chain only $n = 5$ points survived the guards, and the fitted line is vacuous ($m = -0.27$, $R^2 = 0.01$) --- there is, effectively, \emph{no} front /g/ locus equation at all. On the VTL chain gp had $n = 10$ points and a nominally good fit ($R^2 = 0.83$), but with slope $m = 2.36$: a two-point-like leverage regime whose extrapolated locus (2103\,Hz) is essentially arbitrary.
+
+With nine vowels the front domain $\{i, e, E, y, 2\}$ yields $n = 38$ points on COVTL ($m = 0.968 \pm 0.105$, $R^2 = 0.70$, locus $F_L = 2791$\,Hz) and $n = 45$ on VTL ($m = 1.267 \pm 0.042$, $R^2 = 0.954$, $F_L = 1655$\,Hz). The half-line is thus identified on both chains, with standard errors that actually mean something. Figure~\ref{fig:gp} shows the before/after. The same densification effect makes the boundary between the two /g/ regimes testable, because the mid vowels E, 2 and y sit precisely where the front and back half-lines separate.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[max width=\textwidth, max height=0.42\textheight]{fig3_gp_gain.png}
+\caption{Identifiability of the /g/ front half-line (gp), COVTL chain, $\Delta t = +40$\,ms. (a) Five-vowel corpus: five usable points, no reliable line ($R^2 = 0.01$). (b) Nine-vowel corpus: 38 points, a well-identified half-line ($m = 0.968$, $R^2 = 0.70$). The gray dashed line is the identity.}
+\label{fig:gp}
+\end{figure}
+
+\subsection{Statistical power and coefficient stability}
+\label{sec:power}
+
+Tripling the number of observations per consonant group tightens every regression. At $\Delta t = +40$\,ms the usable sample sizes grow as follows: /b/ from 24 to 80 and /d/ from 25 to 81 points (COVTL); gv from 15 to 36 and gp from 5 to 38 points; the VTL chain shows the same pattern (Table~\ref{tab:compare}). Standard errors of the slope shrink accordingly --- for instance $\pm$0.015 for COVTL /d/ and $\pm$0.031 for COVTL gv --- and the slope of the VTL front /g/ half-line stabilizes from the leverage value 2.36 to 1.267. Coefficients that were either unestimable (COVTL gp) or fragile (VTL gp) become ordinary, quotable numbers.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Five-vowel versus nine-vowel corpora --- F2 locus equations at $\Delta t = +40$\,ms: usable points $n$ and goodness of fit $R^2$ per consonant group and chain. The nine-vowel values are the reference results.}
+\label{tab:compare}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l r r r r}
+\toprule
+Chain & Group & $n$ (5 vowels) & $R^2$ (5 vowels) & $n$ (9 vowels) & $R^2$ (9 vowels) \\
+\midrule
+COVTL & /b/ & 24 & 0.830 & 80 & 0.844 \\
+COVTL & /d/ & 25 & 0.975 & 81 & 0.974 \\
+COVTL & gp   & 5  & 0.010 & 38 & 0.701 \\
+COVTL & gv   & 15 & 0.973 & 36 & 0.975 \\
+\addlinespace[2pt]
+VTL   & /b/ & 25 & 0.828 & 77 & 0.877 \\
+VTL   & /d/ & 18 & 0.960 & 70 & 0.883 \\
+VTL   & gp   & 10 & 0.833 & 45 & 0.954 \\
+VTL   & gv   & 15 & 0.971 & 36 & 0.954 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Better-conditioned locus estimates}
+\label{sec:conditioning}
+
+The locus itself, $F_L = b/(1-m)$, is an abscissa intercept --- an extrapolated quantity. Its variance is inflated when the predictor support is narrow or extreme, which is precisely the five-vowel situation: corner vowels dominate the leverage of the line, and the intercept inherits their noise. With nine vowels the interior anchors fix the line over the whole 800--2100\,Hz range, so the reported loci (e.g.\ COVTL /d/ $F_L = 2258$\,Hz, gv $F_L = 678$\,Hz) are effectively interpolated rather than extrapolated, and the ``undefined locus'' cases ($m \ge 1$) can be diagnosed as a property of the chain rather than as an artifact of sparse sampling.
+
+\subsection{Robustness of the VTL--COVTL comparison}
+\label{sec:robust}
+
+Because both chains are processed identically across the full nine-vowel inventory, every comparative statement --- the shallower /b/ and /d/ slopes on VTL, the low fixed COVTL back-velar locus versus the VTL following (slope $\ge 1$) back-velar onset --- now rests on nine vowel contexts instead of five. Conclusions are therefore less context-dependent, and the differences that survive the extension can be attributed to the articulatory control models (symbolic gestural score versus polar targets with structured coarticulation) rather than to the luck of a sparse vowel draw.
+
+\section{Costs and Honest Trade-offs}
+\label{sec:costs}
+
+The extension is not free, and three costs should be recorded. First, corpus size and synthesis effort grow by a factor of 3.24 per chain (75 to 243 items); with this pipeline that remains a modest, overnight-scale cost. Second, the absolute number of guarded-frame rejections grows (77 to 137 over the whole corpus), although the rejection \emph{rate} per measured frame stays in the same range. Third, some fits honestly get worse: the VTL /d/ $R^2$ drops from 0.960 to 0.883, because the wider vowel sample reveals genuine scatter that five vowels masked. That is diagnostic value, not degradation --- a fit that looked excellent on a sparse sample is replaced by an honest fit on a representative one.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Going from five to nine vowels buys four concrete advantages: a denser, better-leveraged F2 axis (largest anchor gap 752 $\to$ 369\,Hz on COVTL); identification of the front /g/ half-line, previously non-existent as a measurable relation; tighter, more stable coefficients for every group; and a more robust VTL-versus-COVTL comparison. The costs are a 3.24$\times$ corpus and a few honestly weaker nominal fits. On balance, the nine-vowel corpus is the appropriate reference for the linear locus analysis, and the five-vowel results it replaces should be read as provisional.
+
+\end{document}

@@ -32,11 +32,10 @@ vtl_vs_covtl_campaign/
 │
 ├── scripts/                         # analysis pipeline of the Öhman-75 corpus
 │   ├── ohman75_library.py           # shared library: corpus, protocol constants,
-│   │                                #   loaders, guards, locus regressions
+│   │                                #   loaders, guards, LE protocol helpers
 │   ├── comparison75.py              # builds ohman75/data/comparison75.json
-│   ├── f2_s_fits_2x75.py       # builds f2_s_fits_2x75.json/.csv
-│   ├── locus_equations_2x75.py      # builds locus_equations_2x75.json/.csv/_points.csv
-│   └── make_figures_en.py           # builds ohman75/figures/ fig5-fig9 (English)
+│   ├── f2_s_fits_2x75.py            # builds f2_s_fits_2x75.json/.csv
+│   └── make_figures_en.py           # builds ohman75/figures/ fig5 + fig7 (English)
 │
 └── ohman75/
     ├── comparison75_en_embedded.html  # [Öhman-75] the coupled page: 75 cards,
@@ -45,15 +44,19 @@ vtl_vs_covtl_campaign/
     ├── ohman75_library/          # the 75 COVTL items
     ├── data/                          # analysis deliverables
     │   ├── comparison75.json
-    │   ├── f2_s_fits_2x75.json / .csv
-    │   └── locus_equations_2x75.json / .csv / _points.csv
-    └── figures/
-        ├── fig4_comparison_en.png     # F2 summary (page figure, as delivered)
-        ├── fig5_f2_s_fits_en.png
-        ├── fig6_locus_F2_en.png
-        ├── fig7_f2_trajectories_en.png
-        ├── fig8_locus_F3_en.png
-        └── fig9_locus_F2L_en.png
+    │   └── f2_s_fits_2x75.json / .csv
+    ├── figures/
+    │   ├── fig4_comparison_en.png     # F2 summary (page figure, as delivered)
+    │   ├── fig5_f2_s_fits_en.png
+    │   └── fig7_f2_trajectories_en.png
+    └── locus9v_linear_reproducibility/  # [delivered package] linear locus equations
+                                         #   of the EXTENDED 9-vowel corpus (2×243 VCV):
+                                         #   docs/ (2 PDFs + LaTeX), data/ (points CSV,
+                                         #   linear fits incl. the 5-vowel reference),
+                                         #   code/ (reproduction chain), presentation/
+                                         #   (US-English 243-card library pages + manifests);
+                                         #   the five-vowel locus computation is retracted
+                                         #   and removed from the repository scripts/data
 │
 └── timit25/                         # [TIMIT-25] the three-modality comparison campaign
     ├── comparison.html              # binary matched-pair page (media in assets/)
@@ -193,32 +196,52 @@ is kept unmodified.
 |---|---|---|
 | `scripts/comparison75.py` | `comparison75.json` | per-item record: polar targets, requested/actual durations, ratio and gap, F1/F2/F3 anchors at V1/V2, F2 min/max, ΔF2, delivered S-fit summaries; campaign summary (totals, mean ΔF2 725/604 Hz) |
 | `scripts/f2_s_fits_2x75.py` | `f2_s_fits_2x75.json` / `.csv` | the 150 delivered F2 S-fits (model, R², T10–90) extracted from the page banners, with anchors and occlusion centers; `--refit` adds a documented approximate re-fit from the formant CSVs |
-| `scripts/locus_equations_2x75.py` | `locus_equations_2x75.json` / `.csv` / `_points.csv` | the 60 locus equations (30 F2 + 30 F3) with slopes, SEs, R², loci F2L = b/(1−a) and the (Fv, Fc) points of each cell; `--check` prints the comparison against the validated values of the project analysis note |
 
 **Provenance of the analysis data.** `comparison75.json` is a deterministic
 join of the two delivery manifests and the page's fit banners (WAV-header
 durations). `f2_s_fits_2x75` extracts the delivered summaries from the
 page — the page is the generator's own output, so the analysis file cannot
-diverge from it. `locus_equations_2x75` is **recomputed from the libraries'
-formant CSVs** with the protocol documented in the module docstring (and
-recalled in the report): occlusion centers 0.2625 s (vtl, `.seg` timing) and
-0.535 s (covtl, energy dip), measure points Δt = −40/0/+40 ms with a ±12 ms
-frame tolerance, /g/ vented [gp]/[gv], band + corridor guards, Δt = 0
-interpolated. Its F2 cells reproduce the validated values of the analysis
-note on the key cells exactly (vtl /b/ Δt = −40: slope 0.45, R² 0.98, locus
-1083 Hz, n 21; /g/ pooled Δt = −40: slope 0.85, R² 0.94; [gv] Δt = +40: slope
-crossing unity, locus undefined) and to within a few percent on the others;
-`python scripts/locus_equations_2x75.py --check` prints the per-cell
-comparison.
+diverge from it.
+
+### 2.4bis Locus equations — delivered nine-vowel package (retraction of the 75-item computation)
+
+The five-vowel locus-equation computation that this repository used to ship
+(`scripts/locus_equations_2x75.py` + `ohman75/data/locus_equations_2x75.*` +
+figures fig6/fig8/fig9) is **retracted and removed**: the external analysis
+showed that the S-shaped (sigmoidal) locus equation claimed for the pooled
+/g/ — whose asymptotes were read as the two velar loci — **does not exist**
+(reporting hallucination, retracted in full). The locus relation is **linear**
+throughout the corpus, in two regimes for /g/: the front half-line **gp**
+(front vowels) and the back half-line **gv** (back vowels).
+
+The locus analysis is substantiated **only** by the delivered package
+`ohman75/locus9v_linear_reproducibility/` (extended Öhman corpus, 9 SAMPA
+vowels × 3 stops × 9 = **243 VCV per chain, 2 × 243 items**, same protocol as
+Öhman-75: JD3, 175/75/175 ms, 50 ms silences):
+
+- `docs/` — the two US-English reports (`Locus_Equations_Linear_2026-12-03.pdf`,
+  `Nine_Vowels_Advantages_2026-12-03.pdf`) and their LaTeX sources;
+- `data/` — `locus_equations_2x243_points.csv` (primary per-item
+  measurements, guarded; 137 frames rejected over 2×243),
+  `locus_equations_2x243.json/.csv` (the 60 linear fits: 2 chains × {F2,F3} ×
+  3 Δt × 5 groups; the retracted `fits_S` section removed from this copy) and
+  the five-vowel reference files (kept only for the before/after comparison);
+- `code/` — the full reproduction chain (synthesis of the 243 items per
+  chain, post-processing, `locus_equations_2x243.py`, and figure generators
+  that recompute and cross-check every coefficient against the JSON before
+  drawing);
+- `presentation/` — the US-English 243-card library index pages and
+  manifests. The heavy media assets are regenerated by the package scripts.
 
 ### 2.5 Figures (`ohman75/figures/`)
 
 `fig4_comparison_en.png` is the page's own *F2 summary* figure, kept as
-delivered. `scripts/make_figures_en.py` draws fig5–fig9 in English from the
-data files: S-fits on six representative items (fig5), locus equations of F2
-(fig6), the 75 silence-masked F2 trajectories aligned on the occlusion center
-(fig7), locus equations of F3 (fig8), and the locus frequencies against the
-alveolar reference ≈ 1700 Hz (fig9).
+delivered. `scripts/make_figures_en.py` draws the remaining analysis figures
+in English from the data files: S-fits on six representative items (fig5) and
+the 75 silence-masked F2 trajectories aligned on the occlusion center (fig7).
+The former five-vowel locus figures (fig6/fig8/fig9) are no longer drawn —
+locus evidence now comes exclusively from the delivered nine-vowel package
+(§ 2.4bis).
 
 ---
 
@@ -332,11 +355,10 @@ the 25 processed sentences are kept, per the corpus terms.
 
 | Script | Role |
 |---|---|
-| `scripts/ohman75_library.py` | shared library: repository layout, corpus definition (75 items), protocol constants (durations, occlusion centers, guards, flat threshold), manifest/formant loaders, artifact guards, locus regressions, page-banner parser |
+| `scripts/ohman75_library.py` | shared library: repository layout, corpus definition (75 items), protocol constants (durations, occlusion centers, guards, flat threshold), manifest/formant loaders, artifact guards, LE protocol helpers, page-banner parser |
 | `scripts/comparison75.py` | per-item metrics file (joins manifests + delivered fits; WAV-header durations) |
 | `scripts/f2_s_fits_2x75.py` | delivered S-fit summaries of the 150 cases (+ optional documented re-fit) |
-| `scripts/locus_equations_2x75.py` | the 60 locus equations recomputed from the formant CSVs per the documented protocol, with the analysis-note validation block |
-| `scripts/make_figures_en.py` | the five English analysis figures (fig5–fig9) |
+| `scripts/make_figures_en.py` | the two remaining English analysis figures (fig5, fig7) |
 
 Campaign v2 synthesis/post-processing (the `vtl-pipeline` / `vtl-synth`
 command lines above) is driven by the two pipelines' own CLIs; the campaign's

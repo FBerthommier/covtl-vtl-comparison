@@ -22,9 +22,9 @@
 \newcommand{\Fmax}{F_{2,\max}}
 \newcommand{\Fmin}{F_{2,\min}}
 
-\title{Öhman-75 mirror comparison:\\ VTL-pipeline versus COVTL-pipeline on the 75 VCV logatomes\\ of Öhman (1966), with an F2 trace and locus equations}
+\title{Öhman-75 mirror comparison:\\ VTL-pipeline versus COVTL-pipeline on the 75 VCV logatomes\\ of Öhman (1966), with an F2 trace}
 \author{COVTL project --- GIPSA-lab\\ Frédéric Berthommier and the covtl synthesis team}
-\date{November 30, 2026 --- US English edition (repository v2)}
+\date{November 30, 2026 --- US English edition (repository v2);\\ revised December 3, 2026: five-vowel locus computation retracted and replaced by the delivered nine-vowel linear study (Section~\ref{sec:le9})}
 
 \begin{document}
 \maketitle
@@ -38,17 +38,16 @@ model on VocalTractLab~2.4), with identical inputs and identical requested
 gesture durations (V1~175~ms, closure~75~ms, V2~175~ms). The repository
 delivers the two realization libraries, a coupled page (VTL left, COVTL
 right) with silence-masked spectrograms, F1--F3 LPC tracks and fitted F2
-S-curves, the per-item metrics, the 150 F2 S-fit summaries and the 60 locus
-equations (F2 and F3) traced after Berthommier's (2025) prescriptions. The
+S-curves, the per-item metrics and the 150 F2 S-fit summaries. The
 engines differ by a constant pace factor only ($\times$1.76, $+466$~ms per
 item, engine margins on identical gestures); the vowel F2 targets themselves
 are stable across the occlusion (V1/V2 anchor means agree within 40~Hz per
 vowel on both sides). The F2 trajectories display the S-shaped coarticulation
-documented by Öhman, the /d/ locus equation is the flattest at
-$\Delta t = 0$~ms with its locus near the alveolar reference
-($\approx$1700--1900~Hz), and the velar [gv] slope crosses unity at
-$\Delta t = +40$~ms --- the velar locus is then no longer defined, the
-composite determinism predicted by the polar controller.
+documented by Öhman. Locus equations are addressed in a dedicated companion
+study --- the extended nine-vowel corpus, Section~\ref{sec:le9} --- which
+supersedes the earlier five-vowel computation of this repository: that
+computation is retracted (its pooled-/g/ S-shaped ``locus equation'' does not
+exist) and has been removed from the repository.
 \end{abstract}
 
 \tableofcontents
@@ -77,7 +76,8 @@ $(\rho, \theta)$ in the vowel-space model of \cite{berthommier2025}
 \ref{tab:polar} gives the values used; they are recorded per item in
 \texttt{comparison75.json}. /g/ is planned with a \emph{double locus} ---
 a palatal target for front contexts and a velar target for back contexts ---
-which the locus-equation analysis of Section~\ref{sec:le} exposes directly.
+which the companion locus study of Section~\ref{sec:le9} examines on the
+extended nine-vowel corpus.
 
 \begin{table}[t]
 \centering
@@ -204,111 +204,47 @@ side: COVTL's transitions are markedly briefer.}
 \end{table}
 
 % ----------------------------------------------------------------------------
-\section{Locus equations in S: the double locus of /g/}
-\label{sec:le}
+\section{Locus equations: the linear nine-vowel study (retraction of the five-vowel computation)}
+\label{sec:le9}
 
-\subsection{Prescription and protocol}
+\subsection{Retraction}
 
-The locus equations (LEs) follow the prescription of \cite{berthommier2025},
-computed on synthetic data: regress the closure-adjacent F2 (the
-\emph{consonantal} value $F_{2c}$, measured at a fixed delay from the
-occlusion center) against the F2 of the stable vowel ($F_{2v}$):
-\begin{equation}
-F_{2c}(\Delta t) \;=\; a \cdot F_{2v} + b, \qquad
-\text{locus}\quad F_{2L} \;=\; b\,/\,(1-a).
-\end{equation}
-The prescribed measure points are $\Delta t = 0$~ms (occlusion center) and
-$\Delta t = +40$~ms; the VC mirror $\Delta t = -40$~ms is added, Öhman having
-measured both sides. The F2 at the exact center of the occlusion is not
-observable (inaudible closure or voicing bar): the $\Delta t = 0$ value is
-interpolated linearly between the two measured neighbors. Frames are taken at
-$\Delta t \pm 12$~ms around the prescribed points, outside the 75~ms closure.
-/g/ is vented into its palatal variant [gp] (anchor vowel in \{i, e\}) and
-velar variant [gv] (anchor in \{a, o, u\}); the pooled /g/ group serves as
-control. Regressions pool the 25 items of each consonant per engine, giving
-60 equations (30 F2 + 30 F3), delivered as
-\texttt{locus\_equations\_2x75.json/.csv} with their (F$_v$, F$_c$) points.
-The F2 cells reproduce the validated values of the project analysis note on
-the key cells (e.g.\ VTL /b/ at $\Delta t=-40$~ms: slope $0.45$, $R^2=0.98$,
-locus 1083~Hz, $n=21$; the note's Table~1 is embedded as a validation block
-run by \texttt{python scripts/locus\_equations\_2x75.py --check}).
+An earlier reporting stage of this repository computed locus equations on the
+five-vowel 75-item corpus and reported an S-shaped (sigmoidal) locus equation
+for the pooled /g/, whose asymptotes were read as the two velar loci.
+\textbf{That equation does not exist --- it was a reporting hallucination and
+is retracted in full.} The corresponding computation, its data files and its
+figures have been removed from the repository; its results must not be cited.
 
-\subsection{Results (F2)}
+\subsection{The linear result on the extended corpus}
 
-Table \ref{tab:le} gives the delivered F2 equations; Figure~\ref{fig:le}
-(fig6) traces the clouds and regressions and Figure~\ref{fig:loci} (fig9) the
-locus frequencies. Three readings hold.
+The locus analysis is now substantiated by a dedicated reproducibility
+package, \texttt{ohman75/locus9v\_linear\_reproducibility/}, built on the
+\emph{extended Öhman corpus}: the 9 oral vowels \{a, e, i, o, u, y, E, O, 2\}
+in SAMPA $\times$ 3 stops $\times$ 9 vowel contexts $=$ \textbf{243 V1CV2
+items per chain, $2\times243$ in total}, same protocol as Öhman-75 (speaker
+JD3, 175/75/175~ms, 50~ms flanking silences, both engines).
 
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{lc@{\quad}ccc@{\quad}ccc}
-\toprule
-& & \multicolumn{3}{c}{VTL side} & \multicolumn{3}{c}{COVTL side}\\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-Group & $\Delta t$ & $a$ & $R^2$ & $F_{2L}$ (Hz) & $a$ & $R^2$ & $F_{2L}$ (Hz)\\
-\midrule
-/b/  & $-40$ & 0.45 & 0.98 & 1082 & 0.75 & 0.70 & 739\\
-/b/  & $0$   & 0.11 & 0.12 & 1168 & 0.47 & 0.40 & 1412\\
-/b/  & $+40$ & 0.60 & 0.82 & 1210 & 0.54 & 0.43 & 1593\\
-\midrule
-/d/  & $-40$ & 0.39 & 0.91 & 1816 & 0.62 & 0.81 & 2098\\
-/d/  & $0$   & 0.18 & 0.29 & 1795 & 0.22 & 0.17 & 1705\\
-/d/  & $+40$ & 0.60 & 0.97 & 1971 & 0.72 & 0.88 & 2079\\
-\midrule
-{[gp]} & $-40$ & 0.18 & 0.03 & (2228) & \multicolumn{3}{c}{not estimable ($n{=}4$)}\\
-{[gp]} & $+40$ & 2.46 & 0.82 & 2097 & $-0.45$ & 0.02 & (1844)\\
-\midrule
-{[gv]} & $-40$ & 0.79 & 0.43 & 1896 & 1.45 & 0.78 & 806\\
-{[gv]} & $0$   & 0.25 & 0.02 & (1500) & 0.65 & 0.18 & 1473\\
-{[gv]} & $+40$ & 1.15 & 0.98 & ---$^{*}$ & 1.21 & 0.82 & 756\\
-\midrule
-/g/ pooled & $-40$ & 0.85 & 0.94 & 2334 & 0.75 & 0.67 & 1112\\
-/g/ pooled & $0$   & 0.40 & 0.36 & 1668 & 0.21 & 0.10 & 1166\\
-/g/ pooled & $+40$ & 0.99 & 0.99 & ---$^{*}$ & 0.76 & 0.82 & 1093\\
-\bottomrule
-\end{tabular}
-\caption{Delivered locus equations of F2, per engine, group and measure point
-(slope $a$, $R^2$, locus $F_{2L}=b/(1-a)$; values in parentheses have
-$R^2<0.3$ and are quoted for completeness). $^{*}$slope $\geq 1$: the locus
-$F_{2L}=b/(1-a)$ is no longer defined --- the reading given by
-\cite{berthommier2025} for the velar determinism. The validated values of the
-analysis note agree on the key cells (e.g.\ /b/ at $-40$~ms: $a=0.45\pm0.02$,
-$R^2=0.98$, $F_{2L}=1083$~Hz, $n=21$ on the VTL side; [gv] at $+40$~ms
-crossing unity on both sides).}
-\label{tab:le}
-\end{table}
+The locus relation is \textbf{linear} throughout this corpus, following
+\cite{berthommier2025}: regress the closure-adjacent F2 ($F_{2c}$, sampled at
+$\Delta t=\pm40$~ms around the closure center, center interpolated) against
+the stable-vowel F2 ($F_{2v}$), with the locus frequency $F_{2L}=b/(1-a)$.
+/g/ is modeled by \textbf{two half-lines}: the palatal \textbf{gp} (front
+vowels i, e, E, y, 2) and the velar \textbf{gv} (back vowels a, O, o, u) ---
+60 linear fits in total (2 chains $\times$ \{F2, F3\} $\times$ 3 $\Delta t$
+$\times$ 5 groups). Figure~1 of the package's methodology report
+(``Locus\_Equations\_Linear\_2026-12-03.pdf'') was corrected so that the two
+/g/ half-lines appear, with their points, in all six panels. A companion note
+(``Nine\_Vowels\_Advantages\_2026-12-03.pdf'') quantifies what extending the
+vowel inventory from five to nine vowels buys for locus analysis: coverage of
+the front-vowel region (needed to identify gp) and a better-conditioned gv.
 
-\textbf{(i) Canonical LEs on the VTL side at $\Delta t=-40$~ms.} The F2
-measured before the closure anticipates the consonantal locus: the /b/
-equation is quasi-deterministic ($a=0.45$, $R^2=0.98$, locus 1082~Hz) and the
-/d/ equation joins the dental zone ($a=0.39$, $R^2=0.91$, locus 1816~Hz),
-matching the loci Öhman reads off his spectrograms ($\approx$1000--1100~Hz
-labial, $\approx$1700~Hz alveolar).
-
-\textbf{(ii) The alveolar invariance of /d/ at the center.} At
-$\Delta t = 0$~ms the /d/ slope is the flattest of the stop groups on the
-COVTL side ($a=0.22$) and near-flat on the VTL side ($a=0.18$--$0.25$ in the
-delivered and validated tables), with the locus in the alveolar zone
-(1705--1795~Hz here; 1669--1779~Hz in the note) --- the anchor invariance of
-the alveolar closure, against steep velar slopes, as prescribed by
-\cite{berthommier2025}.
-
-\textbf{(iii) The double locus of /g/.} The venting exposes the palatal /
-velar split: at $\Delta t = +40$~ms the palatal [gp] group on the VTL side
-reaches $a=2.46$ ($R^2=0.82$, locus 2097~Hz) while the velar [gv] group
-crosses the unit slope ($a=1.15$--$1.21$ on both sides): beyond unity, the
-locus frequency is no longer defined --- the velar determinism is composite
-(a synergy of tongue-body and lip gestures), not an invariant place. The COVTL
-side shows the same crossing with steeper, more dispersed LEs overall
-(slopes 0.72--0.75 on /b/, /d/ toward V2; $R^2$ up to 0.88), the direct
-effect of its briefer transitions (median T10--90 of 54~ms versus 94~ms:
-the LPC frame falls inside the steepest part of the S).
-
-The F3 equations (fig8) are delivered but weakly structured: outside the
-/g/ groups on the VTL side, LPC noise at the closure dominates; they are
-reported for completeness since the prescription computes LEs for F2 and F3.
+Every fitted coefficient is reproducible from the primary data file
+\texttt{locus\_equations\_2x243\_points.csv}: the package's figure generators
+recompute the fits and cross-check them against the delivered JSON before
+drawing. The five-vowel locus files shipped in the package
+(``locus\_equations\_2x75.*'') are kept there as the before/after reference of
+the vowels report only.
 
 % ----------------------------------------------------------------------------
 \section{Comparing the two engines}
@@ -368,8 +304,9 @@ expressive prosody; on the Öhman-75 logatomes, with identical requested
 gesture durations, the residual engine margins still impose a constant
 $\times$1.76. The articulatory content, however, is governed on the COVTL
 side by the polar controller: stable vowel targets, structured coarticulation,
-S-shaped transitions with a composite velar determinism --- the properties
-Öhman (1966) measured and Berthommier (2025) modeled.
+S-shaped transitions --- the properties Öhman (1966) measured and
+Berthommier (2025) modeled. The locus-level reading is carried by the
+linear nine-vowel study of Section~\ref{sec:le9}.
 
 % ----------------------------------------------------------------------------
 \section{Figures}
@@ -393,28 +330,10 @@ $R^2$ and T10--90).}
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.95\textwidth]{../ohman75/figures/fig6_locus_F2_en.png}
-\caption{Locus equations of F2 at the three prescribed measure points
-($\Delta t = -40, 0, +40$~ms) for both engines; the dashed line is the
-diagonal $F_{2c}=F_{2v}$.}
-\label{fig:le}
-\end{figure}
-
-\begin{figure}[p]
-\centering
 \includegraphics[width=0.95\textwidth]{../ohman75/figures/fig7_f2_trajectories_en.png}
 \caption{The 75 F2 trajectories of each engine, aligned on the occlusion
 center (shaded 75~ms window); silence-masked gaps, six items highlighted.}
 \label{fig:trajectories}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=0.95\textwidth]{../ohman75/figures/fig9_locus_F2L_en.png}
-\caption{Locus frequencies $F_{2L}=b/(1-a)$ per stop, engine and measure
-point; the dotted line marks the alveolar reference $\approx$1700~Hz
-(Öhman 1966). Bars are omitted where the slope is $\geq 1$ (locus undefined).}
-\label{fig:loci}
 \end{figure}
 
 % ----------------------------------------------------------------------------
@@ -429,14 +348,19 @@ from the delivered data:
 \begin{quote}
 \texttt{python scripts/comparison75.py}\\
 \texttt{python scripts/f2\_s\_fits\_2x75.py}\\
-\texttt{python scripts/locus\_equations\_2x75.py -{}-check}\\
 \texttt{python scripts/make\_figures\_en.py}
+\end{quote}
+
+\begin{quote}
+Locus equations: run the delivered package's own chain (\texttt{code/} of
+\texttt{ohman75/locus9v\_linear\_reproducibility/}), which regenerates the
+libraries, the LE fits and the corrected figures from the points CSV.
 \end{quote}
 
 The coupled page \texttt{ohman75/comparison75\_en\_embedded.html} (v3,
 self-contained) is the primary deliverable: 75 cards, VTL on the left and
 COVTL on the right, silence-masked spectrograms with F1--F3 tracks, fitted F2
-S-curves, A/B audio and synchronized vocal-tract videos. Code is MIT-licensed,
+S-curves, A/B audio and synchronized vocal-tract videos. Code and documentation are GPL-3.0-or-later,
 data CC BY 4.0 (with the citation conditions of Öhman 1966); third-party
 engines are GPL-3.0 and credited in \texttt{NOTICE.md}.
 

@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=black,
+    urlcolor=blue!50!black,
+    bookmarks=true,
+    bookmarksnumbered=true,
+    unicode=true
+]{hyperref}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\setlength{\headheight}{14pt}
+\setstretch{1.13}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\definecolor{accent}{HTML}{1F4E79}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Linear Locus Equations --- \"Ohman VCV Corpus}
+\fancyhead[R]{\small VTL vs.\ COVTL mirror synthesis}
+\fancyfoot[C]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{
+    pdftitle={Linear Locus Equations for the Ohman VCV Corpus: US English Summary Edition},
+    pdfauthor={Mirror-synthesis campaign team},
+    pdfsubject={Linear locus equations, VTL vs COVTL mirror synthesis, Ohman 1966 corpus},
+    pdfkeywords={locus equations, coarticulation, VCV, VocalTractLab, COVTL, Ohman 1966}
+}
+
+\begin{document}
+
+\tableofcontents
+\clearpage
+
+\section{Purpose and Scope}
+\label{sec:purpose}
+
+This report is the US English summary edition of the \"Ohman-75 mirror-synthesis documentation. It condenses the campaign methodology without great detail and delivers the corrected locus analysis: every locus equation is a straight line, and the velar stop /g/ is modeled by \emph{two half-lines}, one for front-vowel contexts and one for back-vowel contexts. The results below come from the extended nine-vowel corpus (243 items per synthesis chain) and supersede the five-vowel locus-equation results. A companion note, issued separately as a second PDF, analyzes the advantages obtained by enlarging the vowel inventory from five to nine vowels.
+
+The measurements are unchanged with respect to the campaign protocol: same speaker, same segment durations, same LPC formant extraction, and same anti-artifact guards. What changes is the model class of the locus relation (strictly linear, in two regimes for /g/) and the explicit retraction of a previously reported S-shaped locus equation (Section~\ref{sec:retraction}).
+
+\section{Method in Brief}
+\label{sec:method}
+
+\subsection{Corpus and synthesis chains}
+\label{sec:corpus}
+
+The reference corpus is the set of VCV logatomes of \"Ohman (1966), originally 5 vowels $\times$ 3 stops $\times$ 5 vowels (75 items). For the locus analysis the vowel inventory was extended to nine SAMPA vowels --- a, e, i, o, u, y, E, O, 2 --- giving $9 \times 3 \times 9 = 243$ items per chain, synthesized under the same conditions as the original campaign: speaker JD3, segment durations V1 175\,ms, closure 75\,ms, V2 175\,ms, with 50\,ms flanking silences.
+
+Every item is synthesized twice, through two chains driven by the same speaker file (verified identical byte for byte):
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{VTL chain} (vtl-pipeline): VocalTractLab 2.3, symbolic gestural scores (.seg $\rightarrow$ .ges $\rightarrow$ .tract $\rightarrow$ .wav);
+\item \textbf{COVTL chain} (covtl-pipeline): COVTL polar targets $(\rho,\theta)$ with structured coarticulation, rendered through VocalTractLab 2.4 via covtl-synth 1.2.4.
+\end{itemize}
+
+On the mirror campaign, both chains held the same requested gestures; the measured mean F2 excursions were 725\,Hz (VTL) versus 604\,Hz (COVTL), with mean V1/V2 target deviations below 40\,Hz on both chains. The two nine-vowel libraries reuse the identical LPC analysis chain, so the VTL and COVTL locus results remain directly comparable.
+
+\subsection{Formant measurement}
+\label{sec:measurement}
+
+F1--F3 are extracted by LPC at 16\,kHz (25\,ms analysis window, 10\,ms step) from each item's waveform. Vowel targets F2v1/F2v2 are medians over stable windows; the consonantal frames F2c1/F2c2 are the frames nearest to $\Delta t = \pm 40$\,ms outside the closure (tolerance 12\,ms; the 75\,ms closure is centered at 0.535\,s for COVTL and 0.2625\,s for VTL); the mid-closure value is the linear interpolation between F2c1 and F2c2. A double anti-artifact guard is applied: a measured-side band (F2v $\pm$ 700\,Hz; F3v $\pm$ 900\,Hz) and V1/V2 anchor corridors ($\pm$450\,Hz; F3 $\pm$600\,Hz). In total, 137 guarded frames were rejected over the $2 \times 243$ corpus.
+
+\section{Linear Locus Equations}
+\label{sec:le}
+
+\subsection{Definition and measurement points}
+\label{sec:le-def}
+
+The locus equation relates the consonantal F2, sampled at an offset $\Delta t$ from the closure center, to the F2 target of the adjacent vowel:
+\begin{equation}
+\mathrm{F2c}(\Delta t) \;=\; m_C(\Delta t)\,\mathrm{F2v} \;+\; b_C(\Delta t),
+\label{eq:le}
+\end{equation}
+a straight line for every consonant group $C$. Three sampling points are used: $\Delta t = +40$\,ms (CV onset, adjacent vowel V2), $\Delta t = 0$ (closure center, adjacent vowel V2), and $\Delta t = -40$\,ms (VC mirror, adjacent vowel V1). The locus frequency is the abscissa of the intersection of the line with the identity:
+\begin{equation}
+F_L \;=\; \frac{b}{1-m},
+\label{eq:locus}
+\end{equation}
+the value of F2v for which F2c equals F2v; it is undefined when $m \ge 1$. No curved locus relation is used anywhere in this analysis.
+
+\subsection{The velar /g/: two half-lines}
+\label{sec:g-halflines}
+
+The velar stop has a dual articulatory target --- palatal before front vowels, velar otherwise --- so its locus is modeled by \emph{two half-lines} defined on complementary domains of the vowel space:
+\begin{equation}
+\mathrm{F2c} \;=\; m_{\mathrm{gp}}\,\mathrm{F2v} + b_{\mathrm{gp}} \quad (V \in \{i, e, E, y, 2\}), \qquad
+\mathrm{F2c} \;=\; m_{\mathrm{gv}}\,\mathrm{F2v} + b_{\mathrm{gv}} \quad (V \in \{a, O, o, u\}).
+\label{eq:g-two-lines}
+\end{equation}
+At $\Delta t = +40$\,ms and 0\,ms the conditioning vowel is V2; at $-40$\,ms it is V1. A pooled single line over all /g/ points is reported only for reference: it conflates two distinct lines and degrades the fit wherever the regimes differ.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{F2 locus equations}
+\label{sec:f2}
+
+Tables~\ref{tab:covtl} and \ref{tab:vtl} list the fitted coefficients for the two chains, and Figure~\ref{fig:grid} shows the data and the fitted half-lines. All coefficients are recomputed from the per-item measurement file \texttt{locus\_equations\_2x243\_points.csv} and agree with \texttt{locus\_equations\_2x243.json} to machine precision.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{COVTL chain --- linear locus equations for F2 (nine-vowel corpus, 243 items). $F_L$ from Eq.~\eqref{eq:locus}; n/a means undefined ($m \ge 1$).}
+\label{tab:covtl}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l r r r r r}
+\toprule
+$\Delta t$ (ms) & Group & $n$ & Slope $m$ & Intercept $b$ (Hz) & $R^2$ & $F_L$ (Hz) \\
+\midrule
+$+40$ & /b/  & 80 & 0.786 & 294 & 0.844 & 1373 \\
+$+40$ & /d/  & 81 & 0.834 & 374 & 0.974 & 2258 \\
+$+40$ & gp    & 38 & 0.968 & 89  & 0.701 & 2791 \\
+$+40$ & gv    & 36 & 1.135 & $-92$ & 0.975 & 678 \\
+\addlinespace[2pt]
+0     & /b/  & 58 & 0.436 & 764 & 0.578 & 1354 \\
+0     & /d/  & 62 & 0.401 & 1081 & 0.571 & 1805 \\
+0     & gp    & 32 & 0.425 & 954 & 0.073 & 1659 \\
+0     & gv    & 32 & 0.634 & 520 & 0.306 & 1419 \\
+\addlinespace[2pt]
+$-40$ & /b/  & 58 & 0.738 & 172 & 0.829 & 657 \\
+$-40$ & /d/  & 62 & 0.622 & 839 & 0.844 & 2219 \\
+$-40$ & gp    & 37 & 0.890 & 148 & 0.326 & 1352 \\
+$-40$ & gv    & 32 & 1.632 & $-538$ & 0.830 & 851 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{VTL chain --- linear locus equations for F2 (nine-vowel corpus, 243 items), same format as Table~\ref{tab:covtl}.}
+\label{tab:vtl}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l r r r r r}
+\toprule
+$\Delta t$ (ms) & Group & $n$ & Slope $m$ & Intercept $b$ (Hz) & $R^2$ & $F_L$ (Hz) \\
+\midrule
+$+40$ & /b/  & 77 & 0.610 & 466 & 0.877 & 1195 \\
+$+40$ & /d/  & 70 & 0.557 & 866 & 0.883 & 1953 \\
+$+40$ & gp    & 45 & 1.267 & $-442$ & 0.954 & 1655 \\
+$+40$ & gv    & 36 & 1.088 & 89  & 0.954 & n/a \\
+\addlinespace[2pt]
+0     & /b/  & 73 & 0.277 & 878 & 0.536 & 1214 \\
+0     & /d/  & 66 & 0.251 & 1326 & 0.519 & 1769 \\
+0     & gp    & 45 & 0.644 & 547 & 0.275 & 1537 \\
+0     & gv    & 35 & 0.513 & 861 & 0.174 & 1769 \\
+\addlinespace[2pt]
+$-40$ & /b/  & 77 & 0.427 & 617 & 0.970 & 1077 \\
+$-40$ & /d/  & 72 & 0.381 & 1102 & 0.906 & 1782 \\
+$-40$ & gp    & 45 & 1.104 & $-223$ & 0.955 & 2147 \\
+$-40$ & gv    & 35 & 0.858 & 390 & 0.476 & 2738 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[max width=\textwidth, max height=0.42\textheight]{fig1_le_grid.png}
+\caption{Linear locus equations for F2, nine-vowel corpus ($2 \times 243$ items). Each panel plots the measured consonantal F2 against the adjacent vowel-target F2, with the fitted straight lines per group: /b/, /d/, and the two /g/ half-lines gp (front vowels i, e, E, y, 2; green) and gv (back vowels a, O, o, u; red). The gray dashed line is the identity; the diamond on the identity marks each group's locus frequency $F_L = b/(1-m)$, omitted when $m \ge 1$ (VTL gv at $\Delta t = +40$\,ms). In the VTL center panel the /d/ and gv loci nearly coincide (both $\approx 1769$\,Hz); the gv marker is offset along the identity for visibility.}
+\label{fig:grid}
+\end{figure}
+
+On the COVTL chain, /d/ yields the tightest CV-onset equation, $m = 0.834 \pm 0.015$, $R^2 = 0.97$, locus $F_L = 2258$\,Hz, followed by /b/ with $m = 0.786 \pm 0.038$ and $F_L = 1373$\,Hz. The two /g/ half-lines at $\Delta t = +40$\,ms are both steep: the back half-line gv has $m = 1.135 \pm 0.031$, $R^2 = 0.975$, $F_L = 678$\,Hz, while the front half-line gp has $m = 0.968 \pm 0.105$, $R^2 = 0.70$, and a high extrapolated locus $F_L = 2791$\,Hz.
+
+On the VTL chain the slopes are systematically shallower for the coronal and labial groups (/b/: $m = 0.610$, $F_L = 1195$\,Hz; /d/: $m = 0.557$, $F_L = 1953$\,Hz), and the velar half-lines are steep on both sides (gp: $m = 1.267 \pm 0.042$, $R^2 = 0.954$, $F_L = 1655$\,Hz; gv: $m = 1.088 \pm 0.041$, $R^2 = 0.954$). For VTL gv the slope exceeds one, so Eq.~\eqref{eq:locus} has no finite solution: the consonantal F2 tracks the vowel target almost one-for-one, a ``following'' locus rather than a fixed one. The chain contrast is therefore structural: COVTL produces higher loci and steeper CV-onset slopes for /b/ and /d/, and its back-velar onset is anchored at a low fixed locus ($\approx 678$\,Hz), whereas the VTL back-velar onset essentially follows the vowel.
+
+At the closure center ($\Delta t = 0$) all slopes compress (0.25--0.69) and the fits weaken, as expected for a value interpolated between the two closure sides. On the VC mirror ($\Delta t = -40$\,ms) the COVTL back half-line becomes very steep ($m = 1.632$, $R^2 = 0.83$): the back /g/ onset strongly anticipates the preceding vowel V1, while the front half-line stays moderate ($m = 0.890$, $R^2 = 0.33$). On the VTL side the mirror front half-line is the strongest relation of that block ($m = 1.104$, $R^2 = 0.955$, $F_L = 2147$\,Hz).
+
+\subsection{F3 locus equations}
+\label{sec:f3}
+
+The F3 locus equations are weak overall (most $R^2$ below 0.4 on both chains), which is consistent with F3 carrying little place-of-articulation information in this corpus. The one notable exception is the back-velar half-line at $\Delta t = +40$\,ms, with slope $m \approx 1.2$ and $R^2 = 0.71$ (COVTL) and $0.85$ (VTL). The full F3 coefficient sets are stored in \texttt{locus\_equations\_2x243.json} alongside the F2 results.
+
+\section{Retraction: the S-Shaped Locus Equation}
+\label{sec:retraction}
+
+\begin{tcolorbox}[colback=accent!4!white, colframe=accent, boxrule=0.7pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+\textbf{Retraction.} An earlier version of this documentation reported an S-shaped (sigmoidal) locus equation for the pooled /g/, of the form
+$\mathrm{F2c} = L_{\mathrm{back}} + (L_{\mathrm{front}} - L_{\mathrm{back}})\,\sigma\!\bigl((\mathrm{F2v}-F_0)/w\bigr)$,
+whose two asymptotes were read as the two velar loci. \emph{That equation does not exist: it was a hallucination of the earlier reporting.} No sigmoidal locus relation is present in the measurements, and none is required by the analysis. It is retracted in full and must not be cited as a result of this campaign. The /g/ locus is modeled by the two half-lines of Eq.~\eqref{eq:g-two-lines}, whose intercepts and slopes are the quantities reported in Tables~\ref{tab:covtl} and \ref{tab:vtl}.
+\end{tcolorbox}
+
+A distinction is worth making explicit. The S-shaped F2 \emph{trajectories} observed in \"Ohman's time-domain spectrograms are a real, well-documented phenomenon, and modeling them is the subject of the referenced protocol paper. The retraction above concerns only the \emph{locus equation} (the F2c-versus-F2v relation), which is linear throughout this corpus, in two regimes for /g/.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Three points summarize the corrected analysis. First, every locus relation in the $2 \times 243$ corpus is a straight line; the linear coefficients of Tables~\ref{tab:covtl} and \ref{tab:vtl} replace all previously reported locus results, including the five-vowel fits. Second, the velar /g/ is modeled by two half-lines (front gp and back gv), consistent with its dual palatal/velar target; this two-regime structure, rather than any S-shaped curve, is the correct description of the velar locus. Third, the two chains differ structurally in their velar control: COVTL anchors a low fixed back-velar locus ($\approx 678$\,Hz), while the VTL back-velar onset follows the vowel target (slope $\ge 1$, no finite locus). The companion note quantifies the advantages that made these results possible, beginning with the extension of the vowel inventory from five to nine vowels.
+
+\begin{thebibliography}{9}
+\bibitem{ohman1966} S.\,E.\,G. \"Ohman, ``Coarticulation in VCV utterances: spectrographic measurements,'' \emph{Journal of the Acoustical Society of America}, vol.\ 39, no.\ 1, pp.\ 151--168, 1966.
+\bibitem{berthommier2025} F. Berthommier, ``Articulatory modeling of the S-shaped F2 trajectories observed in \"Ohman's spectrographic analysis of VCV syllables,'' Interspeech 2025 (arXiv:2505.22455).
+\end{thebibliography}
+
+\end{document}

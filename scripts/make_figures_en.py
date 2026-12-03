@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""English analysis figures of the Ohman-75 comparison (fig5 - fig9).
+"""English analysis figures of the Ohman-75 comparison (fig5, fig7).
 
 fig4_comparison_en.png is the original page figure (F2 summary) and is not
 regenerated; this script draws the remaining analysis figures from the
@@ -7,13 +7,13 @@ delivered data files:
 
   fig5_f2_s_fits_en.png      - guarded F2 measurements and delivered S-fit
                                summaries on six representative items
-  fig6_locus_F2_en.png       - locus equations F2v-F2c at dt = -40/0/+40 ms,
-                               both engines, with the F2L = b/(1-a) loci
   fig7_f2_trajectories_en.png- the 75 F2 trajectories per engine aligned on
                                the occlusion center (silence-masked gaps)
-  fig8_locus_F3_en.png       - locus equations of F3 at dt = +/-40 ms
-  fig9_locus_F2L_en.png      - locus frequencies F2L per occlusive, engine
-                               and measure point (alveolar reference line)
+
+The former five-vowel locus-equation figures (fig6/fig8/fig9) were removed:
+the five-vowel locus computation was superseded by the linear locus analysis
+of the delivered nine-vowel corpus — see ohman75/locus9v_linear_reproducibility/
+(and its retraction note). No figure is drawn from a five-vowel locus fit.
 
 Output: ohman75/figures/
 """
@@ -91,80 +91,6 @@ def fig5(fits):
     return out
 
 
-def _le_axes(cells, formant):
-    """3 measure points x 2 engines scatter panels with regressions."""
-    fig, axes = plt.subplots(2, 3, figsize=(12.5, 8.2))
-    for r, side in enumerate(("vtl", "covtl")):
-        for c, dt in enumerate((-40, 0, 40)):
-            ax = axes[r][c]
-            for grp, marker in zip(GROUPS4, ("o", "s", "^", "D")):
-                pts = [p for p in cells["points"]
-                       if p["side"] == side and p["formant"] == formant
-                       and p["group"] == grp and int(p["dt_ms"]) == dt]
-                if not pts:
-                    continue
-                xs = [p["Fv_hz"] for p in pts]
-                ys = [p["Fc_hz"] for p in pts]
-                ax.scatter(xs, ys, s=16, marker=marker, alpha=0.75,
-                           color=COLOR[side], label=grp)
-            reg = [g for g in cells["regressions"]
-                   if g["side"] == side and g["formant"] == formant
-                   and int(g["dt_ms"]) == dt and g["estimable"]]
-            for g in reg:
-                a, b = g["slope_a"], g["intercept_b_hz"]
-                x0, x1 = 500.0, 3000.0
-                ax.plot([x0, x1], [a * x0 + b, a * x1 + b], "-",
-                        color=COLOR[side], alpha=0.7, linewidth=1.4)
-                txt = "a=%.2f R2=%.2f" % (a, g["r2"])
-                if g["locus_hz"]:
-                    ax.scatter([x0], [x0], marker="D", s=0)  # keep legend off
-                    ax.annotate(txt + " - F2L=%d Hz" % round(g["locus_hz"]),
-                                xy=(0.03, 0.93 - 0.09 * reg.index(g)),
-                                xycoords="axes fraction", fontsize=7,
-                                color=COLOR[side])
-                else:
-                    ax.annotate(txt + " - locus undefined (slope > 1)",
-                                xy=(0.03, 0.93 - 0.09 * reg.index(g)),
-                                xycoords="axes fraction", fontsize=7,
-                                color=COLOR[side])
-            ax.plot([400, 3200], [400, 3200], "--", color="#9ca3af",
-                    linewidth=0.9)
-            ax.set_xlim(400, 3200)
-            ax.set_ylim(300, 3600)
-            ax.set_xlabel("F2v (Hz) - stable-vowel anchor", fontsize=8)
-            if c == 0:
-                ax.set_ylabel("%s\nF2c (Hz)" % LABEL[side], fontsize=8)
-            ax.set_title("dt = %+d ms" % dt, fontsize=9)
-            ax.grid(alpha=0.25)
-            ax.set_aspect("equal")
-    handles, labels_ = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels_, loc="lower center", ncol=4, fontsize=8)
-    fig.suptitle("Locus equations of F2 after Berthommier (2025) - "
-                 "F2c(dt) = a x F2v + b, diamonds give F2L = b/(1-a)",
-                 fontsize=12)
-    fig.tight_layout(rect=(0, 0.05, 1, 0.96))
-    return fig
-
-
-def fig6(le):
-    fig = _le_axes(le, "F2")
-    out = os.path.join(lib.FIGURES_DIR, "fig6_locus_F2_en.png")
-    fig.savefig(out, dpi=150)
-    plt.close(fig)
-    return out
-
-
-def fig8(le):
-    fig = _le_axes(le, "F3")
-    fig.suptitle("Locus equations of F3 at the prescribed measure points - "
-                 "weakly structured (LPC noise at the closure dominates)",
-                 fontsize=12)
-    out = os.path.join(lib.FIGURES_DIR, "fig8_locus_F3_en.png")
-    fig.savefig(out, dpi=150)
-    plt.close(fig)
-    return out
-
-
 def fig7():
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 6.0), sharey=True)
     for c, side in enumerate(("vtl", "covtl")):
@@ -195,59 +121,12 @@ def fig7():
     return out
 
 
-def fig9(le):
-    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.6), sharey=True)
-    width = 0.35
-    for c, dt in enumerate((-40, 0, 40)):
-        ax = axes[c]
-        for i, side in enumerate(("vtl", "covtl")):
-            xs, ys, offs = [], [], []
-            for j, grp in enumerate(GROUPS4 + ("/g/ pooled",)):
-                reg = [g for g in le["regressions"]
-                       if g["side"] == side and g["formant"] == "F2"
-                       and g["group"] == grp and int(g["dt_ms"]) == dt
-                       and g["estimable"] and g["locus_hz"]]
-                if reg and abs(reg[0]["slope_a"]) < 1.0:
-                    xs.append(j + (i - 0.5) * width)
-                    ys.append(reg[0]["locus_hz"])
-            ax.bar(xs, ys, width=width, color=COLOR[side],
-                   label=LABEL[side].split(" (")[0])
-        ax.axhline(1700, color="#6b7280", linestyle=":", linewidth=1.2)
-        ax.set_xticks(range(len(GROUPS4) + 1))
-        ax.set_xticklabels(GROUPS4 + ("/g/",), fontsize=8)
-        ax.set_title("dt = %+d ms" % dt, fontsize=9)
-        ax.grid(alpha=0.25, axis="y")
-        if c == 0:
-            ax.set_ylabel("locus frequency F2L (Hz)", fontsize=9)
-    axes[0].legend(fontsize=8)
-    axes[1].annotate("alveolar locus ~ 1700 Hz (Ohman 1966)",
-                     xy=(0.02, 1720), fontsize=8, color="#374151")
-    fig.suptitle("Locus frequencies F2L = b/(1-a) per occlusive, engine and "
-                 "measure point (bars omitted where the slope is not defined)",
-                 fontsize=11)
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
-    out = os.path.join(lib.FIGURES_DIR, "fig9_locus_F2L_en.png")
-    fig.savefig(out, dpi=150)
-    plt.close(fig)
-    return out
-
-
 def main() -> int:
     os.makedirs(lib.FIGURES_DIR, exist_ok=True)
     fits = load_json("f2_s_fits_2x75.json")
-    le = load_json("locus_equations_2x75.json")
-    points = []
-    with open(os.path.join(lib.DATA_DIR, "locus_equations_2x75_points.csv"),
-              encoding="utf-8") as fh:
-        import csv
-        points = list(csv.DictReader(fh))
-    le_all = {"regressions": le["regressions"], "points": points}
     for fn, out in ((fig5, "fig5_f2_s_fits_en.png"),
-                    (lambda _: fig6(le_all), "fig6_locus_F2_en.png"),
-                    (lambda _: fig7(), "fig7_f2_trajectories_en.png"),
-                    (lambda _: fig8(le_all), "fig8_locus_F3_en.png"),
-                    (lambda _: fig9(le_all), "fig9_locus_F2L_en.png")):
-        path = fn(fits)
+                    (fig7, "fig7_f2_trajectories_en.png")):
+        path = fn(fits) if fn is fig5 else fn()
         print("wrote %s" % path)
     return 0
 
