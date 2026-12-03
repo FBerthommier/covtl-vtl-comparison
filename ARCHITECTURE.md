@@ -63,13 +63,17 @@ vtl_vs_covtl_campaign/
                                          #   the five-vowel locus computation is retracted
                                          #   and removed from the repository scripts/data
 │
-└── timit25/                         # [TIMIT-25] the three-modality comparison campaign
+└── timit25/                         # [TIMIT-25] the four-modality comparison campaign
     ├── comparison.html              # binary matched-pair page (media in assets/)
     ├── comparison_embedded.html     # the same page, self-contained (~40 MB, 100 media)
     ├── comparison_ema.html          # EMA edition (relative paths: assets/ + ema_build/)
     ├── comparison_embedded_ema.html # the EMA edition, self-contained (~71 MB)
-    ├── comparison_usctimit.html     # the ternary page: VTL / COVTL / real per card
-    ├── comparison_embedded_usctimit.html  # the ternary page, self-contained (~87 MB)
+    ├── comparison_usctimit.html     # the four-modality page: VTL / COVTL / real /
+    │                                #   TT2-inverted per card (200 canvas traces)
+    ├── comparison_embedded_usctimit.html  # self-contained, THREE modalities (~87 MB);
+    │                                #   the four-modality edition (118 MB) exceeds
+    │                                #   GitHub's 100 MB file limit and is delivered
+    │                                #   outside the repository
     ├── campaign_data.json           # all TIMIT-25 measurements (durations, SAMPA,
     │                                #   breath pauses, F0 reports, 10 ms F2 traces)
     ├── README.md                    # campaign overview, reading rules, tooling references
@@ -79,18 +83,26 @@ vtl_vs_covtl_campaign/
     ├── tract/                       # the kept .tract dossier, source of the MP4s and
     │   │                            #   of the simulated EMA (ids 001-025)
     │   ├── vtl/    <id>_tract_sequence.txt   # VTL 2.3 tract sequences (engine output)
-    │   └── covtl/  <id>.tract                # COVTL 400 Hz tract files (30 params/frame)
+    │   ├── covtl/  <id>.tract                # COVTL 400 Hz tract files (30 params/frame)
+    │   └── tt2/    <id>.tract                # TT2-inverted tracts (441 Hz, 19
+    │                                         #   supra-glottal + 11 glottal params)
     ├── ema_build/                   # [EMA edition] additions (render-only, tracts untouched)
     │   ├── videos_ema/{vtl,covtl}/  # 50 coil-overlay MP4s (100 fps, USC-TIMIT labels)
     │   ├── ema_tracks/tdx.json      # 50 TDx tracks + corr(TDx, F2)
     │   └── report/                  # application report, pixel QC, speaker A/B,
     │                                #   coil diagnostics, render times, project memory
-    └── usctimit_build/              # [real modality] speaker F1, same 25 prompts
-        ├── videos_usctimit/         # 25 rtMRI + measured-coil MP4s (100 fps composite)
-        ├── audio/                   # 25 cut EMA-session WAVs (native real audio)
-        ├── ema_tracks/tdx_usctimit.json  # 25 real TDx tracks + corr(TDx, F2)
-        ├── segmentation.json        # the -32 dB gate segmentation (.trans-validated)
-        └── report/                  # campaign report, pixel QC, per-block render meta
+    ├── usctimit_build/              # [real modality] speaker F1, same 25 prompts
+    │   ├── videos_usctimit/         # 25 rtMRI + measured-coil MP4s (100 fps composite)
+    │   ├── audio/                   # 25 cut EMA-session WAVs (native real audio)
+    │   ├── ema_tracks/tdx_usctimit.json  # 25 real TDx tracks + corr(TDx, F2)
+    │   ├── segmentation.json        # the -32 dB gate segmentation (.trans-validated)
+    │   └── report/                  # campaign report, pixel QC, per-block render meta
+    └── tt2_build/                   # [fourth frame] TT2-inverted tracts re-synthesized
+        ├── audio/                   #   with VTL: 25 WAVs (44.1 kHz, 441 Hz frame clock)
+        ├── videos_tt2vtl/           # 25 coil-overlay MP4s (110 fps, patch-EMA dots)
+        ├── ema_tracks/tdx_tt2vtl.json    # F2 + TDx + corr + durations (25 sentences)
+        └── report/                  # pixel QC (21/25 strict, 4 documented anchor
+                                     #   coincidences) + campaign QC
 ```
 
 External tooling (not part of the tree, not redistributed): the EMA edition
@@ -288,7 +300,7 @@ rendered from these files.
 
 ---
 
-## 3bis. Processing flow — TIMIT-25 three-modality campaign (25 prompts)
+## 3bis. Processing flow — TIMIT-25 four-modality campaign (25 prompts)
 
 Two flows produced the two added modalities. Both use **external tooling
 cloned from GitHub and never vendored**; this repository holds only the
@@ -351,6 +363,33 @@ segmentation/CTW QC and the documented projection limits are delivered in
 `timit25/usctimit_build/report/report.md`. The USC-TIMIT corpus itself is not
 distributed with the tools nor by this repository: only the derived renders of
 the 25 processed sentences are kept, per the corpus terms.
+
+### (c) Fourth-frame flow — the TT2-inverted tract replayed through VTL
+
+```
+real USC-TIMIT audio (the 25 cut sentences of usctimit_build/audio/)
+──► TensorTract2 neural inversion: speech_to_motor(msrs_type='vtl')
+    (campaign tt2_inversion_usctimit25) ──► ONE 441 Hz .tract per sentence
+    (19 supra-glottal + 11 glottal parameters) ──► kept in timit25/tract/tt2/
+──► VTL re-synthesis in the patch-EMA conditions: vocaltractlab-cython
+    (VTL 2.4) + JD3 speaker, 44.1 kHz 16-bit PCM, at the tract's TRUE 441 Hz
+    frame clock (100 audio samples per tract frame; the engine's default
+    110-sample 400.9 Hz clock would stretch it by ×1.10)
+──► patch-EMA post-processing, campaign protocols: coil-overlay videos at
+    every 4th tract frame = 110 fps, three-pass dots; LPC F2; TDx on the
+    shared silence gate + smoothing
+──► comparison_usctimit.html fourth panel; results ──► timit25/tt2_build/
+    (audio/, videos_tt2vtl/, ema_tracks/tdx_tt2vtl.json, report/)
+```
+
+Durations 50.22 s vs 50.15 s real (mean ×1.001); corr(TDx, F2) +0.15 mean;
+pixel QC 21/25 strict (4 documented anchor-coincidence cases). The three
+non-real panels share the inversion's articulatory estimate, so differences
+between them are pure engine differences. The direct TT2-neural comparison
+was abandoned as not comparable; only the VTL-replayed tracts are shipped.
+The delivered four-modality self-contained page (118 MB) exceeds GitHub's
+100 MB per-file limit and stays outside the repository; the committed
+`comparison_embedded_usctimit.html` remains the three-modality edition.
 
 ---
 

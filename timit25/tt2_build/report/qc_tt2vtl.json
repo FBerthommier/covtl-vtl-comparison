@@ -1,0 +1,137 @@
+{
+ "n_sentences": 25,
+ "total_s": 50.216,
+ "mean_corr_tdx_f2": 0.151,
+ "n_abs_corr_ge_06": 3,
+ "tdx_cm_global": [
+  -0.63,
+  3.784
+ ],
+ "sentences": {
+  "1": {
+   "id": "001_this_was_easy_for_us",
+   "tract_frames": 546,
+   "duration_s": 1.2380952380952381
+  },
+  "2": {
+   "id": "002_jane_may_earn_more_money_by_working_hard",
+   "tract_frames": 987,
+   "duration_s": 2.238095238095238
+  },
+  "3": {
+   "id": "003_she_is_thinner_than_i_am",
+   "tract_frames": 661,
+   "duration_s": 1.4988662131519275
+  },
+  "4": {
+   "id": "004_bright_sunshine_shimmers_on_the_ocean",
+   "tract_frames": 961,
+   "duration_s": 2.179138321995465
+  },
+  "5": {
+   "id": "005_nothing_is_as_offensive_as_innocence",
+   "tract_frames": 943,
+   "duration_s": 2.1383219954648527
+  },
+  "6": {
+   "id": "006_why_yell_or_worry_over_silly_items",
+   "tract_frames": 996,
+   "duration_s": 2.258503401360544
+  },
+  "7": {
+   "id": "007_where_were_you_while_we_were_away",
+   "tract_frames": 749,
+   "duration_s": 1.6984126984126984
+  },
+  "8": {
+   "id": "008_are_your_grades_higher_or_lower_than_nancy_s",
+   "tract_frames": 1173,
+   "duration_s": 2.6598639455782314
+  },
+  "9": {
+   "id": "009_he_will_allow_a_rare_lie",
+   "tract_frames": 732,
+   "duration_s": 1.6598639455782314
+  },
+  "10": {
+   "id": "010_will_robin_wear_a_yellow_lily",
+   "tract_frames": 820,
+   "duration_s": 1.8594104308390023
+  },
+  "11": {
+   "id": "011_swing_your_arm_as_high_as_you_can",
+   "tract_frames": 811,
+   "duration_s": 1.8390022675736961
+  },
+  "12": {
+   "id": "012_before_thursday_s_exam_review_every_formula",
+   "tract_frames": 1208,
+   "duration_s": 2.7392290249433104
+  },
+  "13": {
+   "id": "013_the_museum_hires_musicians_every_evening",
+   "tract_frames": 1093,
+   "duration_s": 2.4784580498866213
+  },
+  "14": {
+   "id": "014_a_roll_of_wire_lay_near_the_wall",
+   "tract_frames": 837,
+   "duration_s": 1.8979591836734695
+  },
+  "15": {
+   "id": "015_carl_lives_in_a_lively_home",
+   "tract_frames": 776,
+   "duration_s": 1.7596371882086168
+  },
+  "16": {
+   "id": "016_alimony_harms_a_divorced_man_s_wealth",
+   "tract_frames": 1067,
+   "duration_s": 2.419501133786848
+  },
+  "17": {
+   "id": "017_she_wore_warm_fleecy_woolen_overalls",
+   "tract_frames": 979,
+   "duration_s": 2.2199546485260773
+  },
+  "18": {
+   "id": "018_alfalfa_is_healthy_for_you",
+   "tract_frames": 758,
+   "duration_s": 1.7188208616780045
+  },
+  "19": {
+   "id": "019_when_all_else_fails_use_force",
+   "tract_frames": 829,
+   "duration_s": 1.8798185941043084
+  },
+  "20": {
+   "id": "020_although_always_alone_we_survive",
+   "tract_frames": 917,
+   "duration_s": 2.0793650793650795
+  },
+  "21": {
+   "id": "021_only_lawyers_love_millionaires",
+   "tract_frames": 784,
+   "duration_s": 1.7777777777777777
+  },
+  "22": {
+   "id": "022_did_dad_do_academic_bidding",
+   "tract_frames": 820,
+   "duration_s": 1.8594104308390023
+  },
+  "23": {
+   "id": "023_help_greg_to_pick_a_peck_of_potatoes",
+   "tract_frames": 926,
+   "duration_s": 2.0997732426303855
+  },
+  "24": {
+   "id": "024_a_good_attitude_is_unbeatable",
+   "tract_frames": 793,
+   "duration_s": 1.7981859410430838
+  },
+  "25": {
+   "id": "025_coconut_cream_pie_makes_a_nice_dessert",
+   "tract_frames": 979,
+   "duration_s": 2.2199546485260773
+  }
+ }
+}

@@ -10,7 +10,7 @@ USC-TIMIT speaker F1** (rtMRI + measured EMA) speaking the same prompts:
 |---|---|---|---|
 | **v2 — natural pace + expressive prosody** | 20 US English sentences | `vtl-pipeline` (VocalTractLab **2.3**) vs `covtl-pipeline` (COVTL model, VocalTractLab **2.4**), each at its own natural pace | [`comparison.html`](comparison.html) — self-contained edition: [`comparison_embedded.html`](comparison_embedded.html) |
 | **Öhman-75 — mirror comparison with F2 trace** | 75 VCV logatomes (5 V1 × 3 stops /b, d, g/ × 5 V2) after Öhman (1966) | the same two engines on identical SAMPA inputs and identical requested gesture durations | [`ohman75/comparison75_en_embedded.html`](ohman75/comparison75_en_embedded.html) (self-contained) |
-| **TIMIT-25 — three-modality comparison** | 25 TIMIT prompts (matched pairs, natural pace + expressive prosody) | the same two engines and the **real USC-TIMIT speaker F1** (rtMRI + six **measured** EMA coils) speaking the same prompts — three panels per sentence, F2 and **TDx tracks** on all three modalities | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) — self-contained edition: [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) |
+| **TIMIT-25 — four-modality comparison** | 25 TIMIT prompts (matched pairs, natural pace + expressive prosody) | the same two engines, the **real USC-TIMIT speaker F1** (rtMRI + six **measured** EMA coils), and the **TT2-inverted tract re-synthesized with VTL** — four panels per sentence, F2 and **TDx tracks** on all modalities | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) — self-contained edition (three modalities): [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) |
 
 Every HTML page in the repository is the **US English edition** and opens
 offline in any browser — no server, no external dependency.
@@ -23,8 +23,8 @@ as-is).
 
 | # | Page | File (direct pointer) | Size |
 |---|---|---|---|
-| 1 | **TIMIT-25 ternary — VTL / COVTL / real USC-TIMIT** (entry page) | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) | 466 KB |
-| 2 | TIMIT-25 ternary, self-contained (all 150 media inline) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) | 87 MB |
+| 1 | **TIMIT-25 four-modality — VTL / COVTL / real USC-TIMIT / TT2-inverted** (entry page) | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) | 582 KB |
+| 2 | TIMIT-25 self-contained (three modalities, 150 media inline; the four-modality 118 MB edition exceeds GitHub's 100 MB file limit and is delivered outside the repository) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) | 87 MB |
 | 3 | TIMIT-25 EMA edition (coil overlays + TDx) | [`timit25/comparison_ema.html`](timit25/comparison_ema.html) | 380 KB |
 | 4 | TIMIT-25 EMA edition, self-contained | [`timit25/comparison_embedded_ema.html`](timit25/comparison_embedded_ema.html) | 71 MB |
 | 5 | TIMIT-25 binary edition (VTL vs COVTL) | [`timit25/comparison.html`](timit25/comparison.html) | 232 KB |
@@ -279,7 +279,7 @@ methods-and-results report, and [`LICENSES.md`](LICENSES.md) /
 
 ---
 
-## 3bis. TIMIT-25 — three-modality comparison: VTL / COVTL / real USC-TIMIT (25 prompts)
+## 3bis. TIMIT-25 — four-modality comparison: VTL / COVTL / real USC-TIMIT / TT2-inverted (25 prompts)
 
 The [`timit25/`](timit25/README.md) folder carries the **complete TIMIT-25
 campaign** (25 TIMIT prompts, matched pairs, natural pace + expressive
@@ -301,12 +301,16 @@ the same 25 sentences and the same measurements:
   either JD3 copy (max |Δ| = **0.0000 cm**); corr(TDx, F2) mean **+0.25**,
   up to **+0.84** (VTL on the /i/-fronted 001). Full report:
   [`timit25/ema_build/report/report.md`](timit25/ema_build/report/report.md).
-- **Real modality** — [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html)
-  and [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html)
-  (~87 MB, all 150 media inlined): the **ternary page**. Each of the 25 cards
-  shows **three panels** — **VTL (blue) / COVTL (orange) / real (green)** —
-  each with its video, audio, F2 strip and TDx track (150 canvas traces; real
-  and simulated videos load side by side).
+- **Real modality + fourth frame** —
+  [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html):
+  the **four-modality page**. Each of the 25 cards shows **four panels** —
+  **VTL (blue) / COVTL (orange) / real USC-TIMIT (green) / TT2-inverted tract
+  re-synthesized with VTL (tt2)** — each with its video, audio, F2 strip and
+  TDx track (200 canvas traces). The committed self-contained edition
+  [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html)
+  (~87 MB, 150 media) stays the **three-modality** one (December 2): the
+  four-modality self-contained edition (118 MB, 200 media) exceeds GitHub's
+  100 MB per-file limit and is delivered outside the repository.
 
 **The real modality.** Speaker **F1** of the **USC-TIMIT** corpus
 (Narayanan et al. 2014) — the corpus this campaign's sensor naming follows —
@@ -334,6 +338,18 @@ detection on 3 sampled frames each (projection verified against the tools'
 composite renderer: **all six coils within 1.1 px**). Full campaign report,
 segmentation/CTW QC and documented projection limits:
 [`timit25/usctimit_build/report/report.md`](timit25/usctimit_build/report/report.md).
+
+**The fourth frame (TT2-inverted).** The TensorTract2 neural inversion of the
+same real audio (`speech_to_motor(msrs_type='vtl')`) produced **one 441 Hz
+`.tract` per sentence** (kept in `timit25/tract/tt2/`), re-synthesized **with
+VTL (vocaltractlab-cython, VTL 2.4 + JD3) at the tract's true 441 Hz frame
+clock** — durations 50.22 s vs 50.15 s real (×1.001 mean); corr(TDx, F2)
+**+0.15** mean; pixel QC 21/25 strict 6/6-coil PASS (4 documented
+anchor-coincidence cases, `timit25/tt2_build/report/`). The three non-real
+panels share the inversion's articulatory estimate — every difference between
+them is an engine difference, never an inversion difference. The direct
+**TT2-neural comparison was abandoned as not comparable**; only the
+VTL-replayed tracts are shipped.
 
 ---
 
@@ -397,7 +413,7 @@ vtl_vs_covtl_campaign/
 │   ├── vtl/    <id>_tract_sequence.txt
 │   └── covtl/  <id>.tract
 ├── ohman75/                   # the Öhman-75 corpus (see section 3)
-└── timit25/                   # the TIMIT-25 campaign — three-modality comparison
+└── timit25/                   # the TIMIT-25 campaign — four-modality comparison
                                #   (see section 3bis): three pages + three self-contained
                                #   editions, campaign_data.json, assets/ (wav+mp4), tract/,
                                #   ema_build/ (EMA edition), usctimit_build/ (real USC-TIMIT);
@@ -466,6 +482,10 @@ frame). The MP4s were rendered **from these files** with each pipeline's own
   (commit `a0ce7ba` + realignment patch). Upstream: SPARC — Cho et al. (Berkeley
   Speech Group) + Microsoft WavLM-large; co-registration reference: Kim,
   Lammert, Ghosh & Narayanan (2014), JASA 135(2) EL115.
+- **TensorTract2 (TT2)** — Krug, Wagner, Birkholz & Sering (ESSV 2026): the
+  neural articulatory inversion (`speech_to_motor`) behind the fourth frame
+  of the TIMIT-25 page (`timit25/tract/tt2/`, re-synthesized with VTL 2.4 +
+  JD3).
 - **USC-TIMIT** — Narayanan et al. (2014), *Journal of the Acoustical Society
   of America*, 136(4), 1787–1801, doi:10.1121/1.4894181: the rtMRI + EMA
   corpus, speaker F1, 25 sentences = the campaign's prompts. The corpus is
@@ -490,7 +510,7 @@ the USC-TIMIT special notice for the derived real renders) and
 
 Generated November 29-30, 2026 — v2 natural pace + expressive prosody, and
 Öhman-75 mirror comparison with F2 trace (US English editions).
-TIMIT-25 extended to the three-modality comparison (real USC-TIMIT speaker
+TIMIT-25 extended to the four-modality comparison (real USC-TIMIT speaker
 F1) on December 2, 2026; EMA patch kit moved out of the repository to
 [`FBerthommier/vtl-patch-ema`](https://github.com/FBerthommier/vtl-patch-ema),
 pinned back as a git submodule under `dependencies/` (December 2, 2026,

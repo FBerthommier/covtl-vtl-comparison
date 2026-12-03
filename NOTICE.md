@@ -68,6 +68,13 @@ its comparison data is CC BY 4.0 (see [`LICENSES.md`](LICENSES.md)).
   TIMIT-25 EMA edition: material-point coil tracking (v3.2) on the kept
   `.tract` files, coil-overlay rendering at 100 fps, the TDx protocol and the
   `check_anchor_quality.py` anchor-quality tool.
+- **TensorTract2 (TT2)** — Paul Krug, Peter Wagner, Peter Birkholz &
+  Konstantin Sering (ESSV 2026, TensorTract2/3): the neural articulatory
+  inversion (`speech_to_motor(msrs_type='vtl')`) that produced the
+  TT2-inverted tract set of the TIMIT-25 fourth frame
+  (`timit25/tract/tt2/`); the tracts are re-synthesized with VocalTractLab
+  2.4 + JD3 (see the "fourth frame" flow in `ARCHITECTURE.md` § 3bis-c).
+  Cite Krug et al., TensorTract2/3 (ESSV 2026).
 - **FBerthommier/usctimit-articulatory-tools** — Frédéric Berthommier. MIT.
   **External tooling, pinned as the git submodule**
   [`dependencies/usctimit-articulatory-tools`](dependencies/README.md)

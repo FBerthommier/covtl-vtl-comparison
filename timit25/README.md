@@ -330,6 +330,11 @@ origin of the perceived voicing difference.
   reproduces; SPARC — Cho et al. (Berkeley Speech Group, MIT) + Microsoft's
   WavLM-large encoder; co-registration reference: Kim, Lammert, Ghosh &
   Narayanan (2014), JASA 135(2) EL115.
+- **TensorTract2 (TT2)** — Paul Krug et al.: the neural articulatory
+  inversion (`speech_to_motor`, msrs_type='vtl') that produced the fourth
+  frame's tract set from the real USC-TIMIT audio; the tracts are
+  re-synthesized with VocalTractLab 2.4 + JD3 in this folder. Cite Krug,
+  Wagner, Birkholz & Sering (TensorTract2/3, ESSV 2026).
 - Both pipelines are GPL-3.0-or-later; this comparison campaign is
   distributed under the same terms.
 
@@ -337,3 +342,49 @@ Generated December 1, 2026 (TIMIT-25, matched pairs, natural pace +
 expressive prosody, F2 trajectories). EMA edition added December 1, 2026
 (six USC-TIMIT coil overlays at 100 fps + F2-homogeneous TDx tracks —
 render-only, engines and kept tracts untouched). Third modality added December 2, 2026 (real USC-TIMIT F1: MRI + measured EMA, CTW realigned per block then cut with silences reduced, real F2/TDx — comparison_usctimit.html).
+
+## The fourth frame — the TT2-inverted tract through VTL (December 3, 2026)
+
+`comparison_usctimit.html` now carries **four panels per sentence**: the two
+text-driven engines (VTL 2.3, COVTL/VTL 2.4), the real USC-TIMIT reference,
+and a **fourth frame** built from the TensorTract2 inversion of the same real
+audio (`speech_to_motor(msrs_type='vtl')`, campaign *tt2_inversion_usctimit25*):
+the ONE 441 Hz `.tract` per sentence (19 supra-glottal + 11 glottal parameters,
+kept in `tract/tt2/`) is re-synthesized **with VTL in the same conditions as
+the campaign's previous simulations with the patch-EMA** — vocaltractlab-cython
+(VTL 2.4) + the JD3 speaker, 44.1 kHz 16-bit PCM — **at the tract's true
+441 Hz frame clock** (100 audio samples per tract frame; the engine's default
+110-sample state clock of 400.9 Hz would stretch it by ×1.10). The coil-overlay
+videos, F2 and TDx follow the exact campaign protocols (v2 material-point
+tracker, three-pass dots at every 4th tract frame = 110 fps; LPC F2; the shared
+silence gate and smoothing), so all four TDx strips of a sentence read on one
+shared cm scale. The three non-real panels share the inversion's articulatory
+estimate: every audible and visible difference between them is an engine
+difference, never an inversion difference.
+
+- **Durations**: 50.22 s over the 25 sentences vs 50.15 s of real speech after
+  silence reduction (mean ratio ×1.001, range ×0.998–×1.005 — the physical
+  rendering keeps the inversion's timing).
+- **corr(TDx, F2)**: mean +0.15 (|r| ≥ 0.6 on 3/25) — between the VTL (+0.44)
+  and COVTL (+0.06) text-driven sides.
+- **Pixel QC**: 21/25 videos strict 6/6-coil PASS × 3 sampled frames; 4 videos
+  with documented anchor-coincidence cases on the inverted tracts (adjacent
+  material-point anchors collapse onto the same contour point — on sentence 010
+  the TB/TD anchors coincide on 156/205 frames; each missing coil passes at its
+  other sampled frames) — `tt2_build/report/qc_pixels_tt2vtl.json`.
+- **Files**: `tt2_build/audio/` (25 WAVs), `tt2_build/videos_tt2vtl/` (25 MP4s),
+  `tt2_build/ema_tracks/tdx_tt2vtl.json` (F2 + TDx + corr + durations),
+  `tt2_build/report/` (pixel + campaign QC), `tract/tt2/` (the kept tract set).
+  The self-contained edition of the four-modality page (118 MB, 200 media
+  files inlined) exceeds GitHub's 100 MB per-file limit and is **not
+  committed**; it is delivered alongside the repository
+  (`integration-tt2-vtl/comparison_embedded_usctimit.html`). The committed
+  self-contained edition [`comparison_embedded_usctimit.html`](comparison_embedded_usctimit.html)
+  stays the three-modality one (December 2, ~87 MB).
+- **Browser QA (headless)**: 25 cards × 4 panels, 100 videos + 100 audios all
+  loading, 200/200 canvases painted, no horizontal overflow at 375 px, no
+  console errors.
+
+Fourth frame added December 3, 2026 (TT2-inverted tract set re-synthesized
+with VTL 2.4 + JD3 at the tract's true 441 Hz clock, patch-EMA coil videos,
+F2/TDx on the shared protocols — comparison_usctimit.html, four modalities).
