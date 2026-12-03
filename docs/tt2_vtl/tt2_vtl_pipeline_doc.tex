@@ -1,0 +1,720 @@
+\PassOptionsToPackage{hyphens}{url}   % allow line breaks at hyphens in \url
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{amsmath}          % Load before hyperref
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[export]{adjustbox}
+\usepackage{listings}
+\usepackage{tcolorbox}
+
+% hyperref - ALWAYS last among content packages
+\usepackage[
+    colorlinks=true,
+    linkcolor={violetlink},
+    citecolor={darkgray},
+    urlcolor={violetlink},
+    bookmarks=true,
+    bookmarksnumbered=true,
+    unicode=true
+]{hyperref}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+\definecolor{violetlink}{RGB}{91,75,138}
+\definecolor{inkline}{RGB}{90,102,115}
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\ttvtl}{TT2$\rightarrow$VTL}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% a restrained callout for the pedagogical takeaways
+\newtcolorbox{keyidea}{colback=violetkey!6, colframe=violetkey!70,
+  boxrule=0.6pt, arc=1.5pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  title={Key idea}, fonttitle=\small\sffamily\bfseries,
+  coltitle=violetkey}
+\definecolor{violetkey}{RGB}{91,75,138}
+
+\lstdefinestyle{shell}{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{inkline!50},
+  backgroundcolor=\color{black!3},
+  xleftmargin=4pt, xrightmargin=4pt,
+  aboveskip=8pt, belowskip=8pt
+}
+
+\begin{document}
+
+% Cover is generated separately (HTML/Playwright) and merged as page 0.
+
+\tableofcontents
+\newpage
+
+\section{What was built, and why you might care}\label{sec:intro}
+
+The \emph{vtl-vs-covtl} TIMIT-25 campaign compares speech synthesizers by
+making them speak the same 25 sentences and showing the results side by side.
+Before this build, each sentence card of the campaign's comparison page
+carried three panels: two simulated engines driven from text (VocalTractLab
+2.3 through the \code{vtl-pipeline}, and the COVTL model driving
+VocalTractLab 2.4 through \code{covtl-pipeline}), and one real human
+reference (speaker F1 of the USC-TIMIT corpus, real-time MRI plus measured
+electromagnetic articulography). This document describes the build of the
+\emph{fourth frame}: the articulatory tracts produced by the
+\href{https://github.com/FBerthommier/tt2-vtl-pipeline}{\code{tt2-vtl-pipeline}}
+(TensorTract2 acoustic-to-articulatory inversion of that same real F1 audio,
+campaign \code{tt2\_inversion\_usctimit25}), re-synthesized through the
+physical engine VocalTractLab~2.4 with the campaign's own speaker and
+protocols, and integrated as a fourth panel on every card of
+\code{comparison\_usctimit.html}.
+
+The document is deliberately pedagogical. It explains not only \emph{what}
+was executed but \emph{why each choice was made} and \emph{what can go wrong}
+if you skip it. Two lessons in particular generalize far beyond this
+campaign. First, a \emph{frame-clock mismatch} between a tract file and the
+synthesis engine silently stretches audio by 10\,\% unless you correct it
+(Section~\ref{sec:clock}); this class of bug hides in any pipeline where two
+tools exchange time-series with different nominal rates. Second, when you
+want to compare \emph{engines}, you must hold the \emph{articulatory input}
+constant; because the TensorTract2 inversion returns one single articulatory
+estimate per sentence, the three non-real panels of a card share that
+estimate, and every audible or visible difference between them becomes an
+engine difference by construction (Section~\ref{sec:results}).
+
+The walkthrough assumes only basic familiarity with digital signal
+processing (sampling rates, spectra). Every domain-specific concept ---
+articulatory synthesis, the \code{.tract} file format, articulography,
+formants --- is defined when it first appears, and every number quoted in
+the text is recomputed from the campaign's own measured data files, not
+hand-copied. Section~\ref{sec:repro} gives the exact commands to rebuild
+everything from the delivered dossiers.
+
+\section{Background: four ideas you need}\label{sec:bg}
+
+\subsection{Articulatory synthesis and the \code{.tract} format}\label{sec:tract}
+
+Most speech synthesizers map text (or phones) directly to sound.
+\emph{Articulatory} synthesizers instead model the physical vocal tract: at
+every instant, they know the shape of the tract and the state of the glottis,
+and they compute the sound that this configuration would produce.
+VocalTractLab (VTL)~\cite{birkholz2017} is such an engine, and its neutral
+data exchange format is the \code{.tract} file: a table in which each row is
+one \emph{frame} of the articulation, described by 30 scalar parameters ---
+19 \emph{supra-glottal} parameters (the geometry: hyoid, jaw, lips, velum and
+the tongue body/blade/tip control points) and 11 \emph{glottal} parameters
+(the geometric glottis model: fundamental frequency, pressures, contact
+quotient, and so on). A frame clock --- here 441~Hz --- tells how much time
+separates two consecutive rows.
+
+Table~\ref{tab:params} lists the two parameter groups. Reading a
+\code{.tract} file as a timeline, you get a complete ``phonetic skeleton''
+of an utterance: shapes and glottal states, but no engine-specific phonetic
+decisions. That is precisely what makes the format a good exchange currency
+between tools: the same file can feed a synthesizer, a video renderer, or a
+coil-tracking simulation without any of them knowing how the file was
+produced.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The 30 parameters of a \code{.tract} frame (VTL geometric
+parameterization), grouped as in the TT2 inversion output.}
+\label{tab:params}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Group & Parameters \\
+\midrule
+Supra-glottal (19) & \code{HX, HY} (hyoid), \code{JX, JA} (jaw),
+\code{LP, LD} (lips), \code{VS, VO} (velum), \code{TCX, TCY} (tongue
+center), \code{TTX, TTY} (tongue tip), \code{TBX, TBY} (tongue body),
+\code{TRX, TRY} (tongue root), \code{TS1, TS2, TS3} (tongue shape) \\
+Glottal (11) & \code{F0} (fundamental frequency), \code{PR} (pressure),
+\code{XB, XT} (glottal lower/upper angle), \code{CA} (contact quotient),
+\code{PL} (prephonatory), \code{RA} (rib area), \code{DP} (double
+pulsing), \code{PS} (flutter), \code{FL, AS} (flow, aspiration scaling) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Acoustic-to-articulatory inversion: TensorTract2}\label{sec:tt2}
+
+Producing sound from articulation is the \emph{forward} problem, and it is
+well posed: one vocal-tract shape yields one acoustic output. The reverse
+--- recovering the articulation that produced a given recording --- is the
+\emph{inversion} problem, and it is famously ill-posed: several different
+tract configurations can produce very similar acoustics, so a recording
+does not uniquely determine its articulation. \emph{TensorTract}
+(TT2)~\cite{krug2026,berthommier} is a neural inversion model that maps a
+speech signal to a \emph{motor series}: a time series of vocal-tract states
+sampled at a fixed frame rate. Called with
+\code{speech\_to\_motor(msrs\_type='vtl')}, it returns that estimate in the
+VTL parameterization, which the \code{tt2-vtl-pipeline} then converts to a
+\code{.tract} file with \code{motor\_series\_to\_tract()}.
+
+Two properties of this inversion matter for everything that follows.
+First, the model returns \emph{one} estimate per utterance, not a
+distribution over candidate articulations. Whatever the ``true'' articulation
+was, the pipeline keeps a single deterministic answer, frame by frame.
+Second, the inverted series is sampled at 441~Hz on this campaign's
+material --- not at the 400~Hz nominal rate of the engine's native files.
+That single number will drive the whole clock discussion of
+Section~\ref{sec:clock}.
+
+\subsection{Articulometry and the USC-TIMIT corpus}\label{sec:ema}
+
+Electromagnetic articulometry (EMA) measures real articulator motion
+directly: small transmitter coils glued to the tongue, lips and jaw induce
+voltages in sensors around the head, and the system returns the coils'
+2-D positions at a few hundred hertz. The USC-TIMIT corpus~\cite{narayanan2014}
+recorded speaker F1 with both EMA (six coils at 100.08~Hz) and real-time
+MRI, while she read the corpus's sentence lists --- which include the very
+25 TIMIT prompts~\cite{garofolo1993} used throughout this campaign. The
+campaign borrows USC-TIMIT's coil naming: \textbf{TD} (tongue dorsum),
+\textbf{TB} (blade), \textbf{TT} (tip), \textbf{UL} (upper lip),
+\textbf{LL} (lower lip), \textbf{JT} (jaw).
+
+The fourth frame is built \emph{from this same speaker's audio}: the 25
+real EMA-session recordings, cut sentence by sentence with the boundaries
+validated in the campaign's third-frame build (silences reduced to
+100/150~ms margins; 50.15~s of speech remain after the energy gate
+defined in Section~\ref{sec:measure}). The cuts are identical, within one
+sample, to the campaign's reference real-audio dossier.
+
+\subsection{F2 and TDx: a diagnostic pair}\label{sec:f2tdx}
+
+The second formant \textbf{F2} is an acoustic quantity: the second resonance
+of the vocal tract, measured from the recorded signal with a LPC
+(linear-predictive coding) tracker. It is strongly (though not exclusively)
+tied to the \emph{front cavity}: advanced tongue positions~--- front
+vowels such as /i/~--- raise F2; retracted positions~--- back vowels such
+as /u/~--- lower it. \textbf{TDx} is the articulatory counterpart: the
+x coordinate (in centimeters, +x anterior) of the simulated tongue-dorsum
+coil T3, read from the \code{.tract} file by the campaign's material-point
+tracker (Section~\ref{sec:measure}).
+
+If articulation and acoustics are consistent, F2 and TDx should covary
+within a sentence: when the dorsum advances, F2 rises. The campaign
+therefore reports \emph{corr(TDx, F2)} --- Pearson's $r$ between the two
+tracks on the frames where both are defined (silence removed on both):
+\begin{equation}\label{eq:pearson}
+r \;=\; \frac{\sum_i \bigl(x_i-\bar{x}\bigr)\bigl(y_i-\bar{y}\bigr)}
+{\sqrt{\sum_i \bigl(x_i-\bar{x}\bigr)^2 \, \sum_i \bigl(y_i-\bar{y}\bigr)^2}}
+\;.
+\end{equation}
+The correlation is a \emph{diagnostic}, not a score: a single dorsum
+coordinate cannot encode everything F2 encodes --- dorsum height and lip
+rounding also move F2 --- so legitimately small values are expected on
+sentences dominated by rounding or jaw-driven vowels. On the real speaker,
+for context, F2 follows dorsum x at $+0.36$ mean, and dorsum height and
+radial distance at least as well ($+0.44$ and $-0.51$)~\cite{campignreadme}.
+
+\section{The pipeline at a glance}\label{sec:overview}
+
+Figure~\ref{fig:flow} shows the four phases of the build; Table~\ref{tab:stages}
+maps them onto the scripts that were actually executed. Phase~1 is entirely
+\emph{given} by the \code{tt2-vtl-pipeline} campaign dossier (the inversion
+had already been run upstream, on the real F1 audio); phases 2--4 are the
+work described by this document. The design rule throughout: \emph{reuse
+the campaign's existing, previously validated code paths} --- same engine
+binding, same speaker file, same tracker, same F2 and TDx protocols, same
+renderer --- so that the new frame differs from the earlier simulated
+panels by its articulatory input and nothing else.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[max width=\textwidth, max height=0.86\textheight]{figures/fig_flow.png}
+\caption{The four phases of the \ttvtl{} build. Phase~1 is the provided
+TensorTract2 inversion campaign (\code{tt2\_inversion\_usctimit25});
+phases~2--4 are the physical re-synthesis, the shared-protocol measurement,
+and the four-panel integration described in this walkthrough.}
+\label{fig:flow}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Build stages, scripts and their guard conditions. All scripts live
+in the campaign's \code{scripts/} directory; every protocol function is
+imported from the previously validated campaign code, never rewritten.}
+\label{tab:stages}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stage & Script & Input $\rightarrow$ output, and the key condition \\
+\midrule
+1. Staging & \code{campaign\_tt2vtl.py} (step 1) &
+the 25 TT2 \code{.tract} files $\rightarrow$ \code{tract/tt2/}\,; campaign
+layout, next to \code{tract/vtl/} and \code{tract/covtl/} \\
+2. Synthesis & \code{campaign\_tt2vtl.py} (step 2) &
+each \code{.tract} $\rightarrow$ WAV through VTL 2.4 + JD3 at
+44.1~kHz, 16-bit PCM, with \code{state\_samples = 100} (the true 441~Hz
+clock --- Section~\ref{sec:clock}) \\
+3. F2 + TDx & \code{campaign\_tt2vtl.py} (steps 3--4, using
+\code{track\_f2.py} + \code{tdx\_build.py}) &
+each WAV + \code{.tract} $\rightarrow$ F2 and TDx on the shared 10~ms grid
+with the shared silence gate; corr(TDx, F2) per sentence \\
+4. Videos & \code{render\_tt2vtl\_videos.py} &
+each \code{.tract} + WAV $\rightarrow$ 110~fps coil-overlay MP4
+(three-pass dots, USC-TIMIT labels, audio muxed) \\
+5. QC + page & \code{qc\_tt2vtl\_pixels.py},
+\code{build\_html\_usctimit.py}, \code{embed\_html\_usctimit.py} &
+videos + tracks $\rightarrow$ pixel QC JSON, the four-panel page and its
+self-contained embedded edition \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Stage 1: the inversion dossier}\label{sec:inversion}
+
+The input dossier is the \code{tt2-vtl-pipeline} campaign
+\code{tt2\_inversion\_usctimit25}, delivered as a zip with a manifest of
+SHA-256 hashes. Its three relevant parts:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+\item \code{audio\_real/} --- the 25 real WAVs (22{,}050~Hz, mono) of
+speaker F1 that were inverted: the campaign's validated sentence cuts of
+the EMA-session recordings.
+\item \code{tract/} --- the 25 \code{.tract} files of the inversion:
+\code{speech\_to\_motor(msrs\_type='vtl')} returns a MotorSeries at
+441~Hz, and \code{motor\_series\_to\_tract()} converts it to the file ---
+one per sentence, 19 + 11 parameters per frame.
+\item \code{synth/tt2/} --- the \emph{neural} re-synthesis of each
+inverted tract (16~kHz), i.e. what the tract sounds like through TT2's own
+neural vocoder.
+\end{itemize}
+
+The dossier also documents one implementation note that matters for
+reproducibility: in the current pipeline version, \code{speech\_to\_motor}
+returns a \emph{list} containing one MotorSeries, and
+\code{motor\_series\_to\_tract} must be called on element \code{[0]}. The
+campaign driver does exactly that, and this documented workaround is the
+only deviation from the upstream protocol.
+
+A design decision is hidden in this inventory. The zip already contains
+audio for the inverted tracts --- the neural outputs of
+\code{synth/tt2/}. Why synthesize again? Because the comparison page
+compares \emph{engines}: the two existing simulated panels are physical
+VTL renderings (2.3 and 2.4), so the fourth frame must also be a physical
+VTL rendering, in exactly the conditions of the campaign's earlier
+\code{.tract} simulations --- VTL 2.4 through \code{vocaltractlab-cython}
+with the JD3 speaker, 44.1~kHz 16-bit PCM. Using TT2's neural output would
+have mixed a neural vocoder into an engine comparison; using the physical
+engine holds everything constant except the articulatory input, which is
+the point of the experiment.
+
+\begin{keyidea}
+The three non-real panels of a card share one articulatory estimate ---
+the TT2-inverted tract. Any audible or visible difference between them is
+therefore attributable to the engine chain (2.3 vs.\ 2.4, symbolic
+vs.\ numeric glottis coding), never to a different guess about the
+articulation.
+\end{keyidea}
+
+\section{Stage 2: physical re-synthesis at the true frame clock}\label{sec:clock}
+
+Each of the 25 \code{.tract} files is fed to VTL 2.4 (through the
+\code{vocaltractlab-cython} binding) with the JD3 speaker file, and the
+engine returns one WAV per sentence, 44.1~kHz 16-bit PCM, peak-normalized.
+The subtle --- and instructive --- part is the \emph{clock}.
+
+A \code{.tract} file does not carry its sampling rate as metadata; the
+synthesis binding only knows how many audio samples it should advance per
+tract frame, a parameter called \code{state\_samples}. Get this parameter
+wrong and the engine still runs happily --- it just renders each frame for
+the wrong duration, and the whole utterance is time-scaled by the ratio of
+the assumed clock to the true clock. The engine's default is 110 samples
+per frame:
+\begin{equation}\label{eq:defaultclock}
+f_{\text{frame}}^{\text{default}} \;=\; \frac{44\,100~\text{Hz}}{110}
+\;\approx\; 400.9~\text{Hz}, \qquad
+f_{\text{frame}}^{\text{TT2}} \;=\; 441~\text{Hz}.
+\end{equation}
+The TT2 files, however, are sampled at 441~Hz. Accepting the default would
+stretch every sentence by $110/100 = \times 1.10$: sentence 001 would come
+out at 1.362~s instead of its true 1.238~s~--- a 10\,\% slower voice, with
+the pitch intact, which makes the error acoustically plausible and easy to
+miss. The fix is one line: compute the state length from the clocks
+\emph{before} synthesizing,
+\begin{equation}\label{eq:trueclock}
+\texttt{state\_samples} \;=\; \frac{f_s}{f_{\text{frame}}}
+\;=\; \frac{44\,100}{441} \;=\; 100 \quad \text{(exact, no rounding)},
+\end{equation}
+and pass it explicitly. The division must come out exact --- it does
+here, 100 audio samples per 441~Hz frame --- because any rounding would
+itself drift the timing over a two-second utterance.
+
+Did the correction work? Measure, don't assume. Figure~\ref{fig:dur}
+compares each rendered WAV's duration with the duration of real speech in
+the corresponding real recording (after the energy gate of
+Section~\ref{sec:measure}, which is the honest comparison basis: the real
+cuts include lead-in and trail margins that the gate removes). Over the
+25 sentences the \ttvtl{} rendering totals 50.22~s against 50.15~s of real
+speech: a mean ratio of $\times 1.001$, sentence by sentence
+$\times 0.998$ to $\times 1.005$~--- and sentence 001 lands at exactly the
+predicted 1.238~s. The physical rendering keeps the inversion's timing;
+had the default clock been left in place, every point in
+Figure~\ref{fig:dur} would have migrated to the dashed $\times 1.10$
+line.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_dur.png}
+\caption{Timing fidelity of the physical rendering. Each dot is one
+sentence: real speech duration (after the $-45$~dB gate) on the x axis,
+\ttvtl{} WAV duration on the y axis. The dotted line is perfect timing;
+the dashed line is where the engine's default clock (110 samples per
+frame) would have put every sentence.}
+\label{fig:dur}
+\end{figure}
+
+\begin{keyidea}
+Whenever two tools exchange a time series, ask \emph{both} what its frame
+rate is --- the file's true rate and the reader's assumed rate. A mismatch
+produces clean, plausible audio at the wrong tempo, and only an explicit
+duration check (Figure~\ref{fig:dur}) catches it.
+\end{keyidea}
+
+\section{Stage 3: measurement on the shared protocols}\label{sec:measure}
+
+The campaign's comparison only means something if all four panels are
+measured \emph{the same way}. The fourth frame therefore reuses the
+campaign's two measurement protocols verbatim --- same code, imported from
+the validated campaign scripts, not re-implemented.
+
+\paragraph{F2.} The second formant is tracked from each synthesized WAV by
+the campaign's LPC tracker (\code{track\_f2.py}): audio resampled to
+16~kHz, pre-emphasis, 25~ms Hamming window, 10~ms hop, LPC of order 12,
+roots with bandwidth $\le 600$~Hz admitted as formant candidates, F1/F2
+pairing with a 500~Hz continuity constraint, a 5-frame median with a
+600~Hz deviation gate, 30~ms gap fill, and a final Savitzky--Golay pass
+(order 2, window 9). Every frame whose energy sits more than 45~dB below
+the sentence peak is \emph{removed}: in silence, a formant estimate is
+numerically unstable and physically meaningless, so those periods become
+gaps in the track rather than fake values.
+
+\paragraph{TDx.} The tongue-dorsum track is read from the same
+\code{.tract} file by the patch-EMA material-point tracker (v2): the coil
+positions are simulated by gluing the six USC-TIMIT coils to the
+articulator outlines and tracking the material points frame by frame
+(max step $0.14$~cm per 400~Hz-class frame; the tracker is render-only ---
+it never touches the synthesis engine). TDx keeps every 4th 441~Hz frame
+($110.25$~Hz), linearly interpolates onto the F2 10~ms grid, applies the
+identical silence gate (recomputed from the same WAV), then the identical
+cleanup: 5-frame centered median and Savitzky--Golay 9/2, gaps kept as
+gaps. corr(TDx, F2) is Pearson's $r$ on the frames where both tracks are
+defined.
+
+Figure~\ref{fig:f2tdx} shows sentence 001~--- the near-twin of the
+reference demo sentence shown in the README of both engines~--- where
+the two tracks covary visibly ($r = +0.80$). Note the shared gaps: leading and trailing
+silence are absent from \emph{both} tracks, which is exactly what
+makes the strips of the four panels comparable frame by frame across
+a card. Over the
+whole set, TDx spans $-0.63$ to $+3.78$~cm; all four panels of a card are
+drawn on one shared centimeter scale, so their TDx strips can be read
+against each other directly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_f2tdx.png}
+\caption{Sentence 001, \ttvtl{} panel: F2 (left axis) and TDx (right
+axis) on the shared 10~ms grid. Silence is a gap in both tracks; on the
+remaining frames the dorsum position and the second formant covary
+($r = +0.80$).}
+\label{fig:f2tdx}
+\end{figure}
+
+\section{Stage 4: the coil-overlay videos}\label{sec:videos}
+
+Each card's fourth panel is a 960$\times$840 MP4 showing the sagittal
+vocal tract with the six USC-TIMIT coils drawn on it, rendered from the
+same \code{.tract} file --- the campaign's standard coil-video format,
+regenerated here at the TT2 frame rate. Two rendering details are worth
+retelling because they solve real problems.
+
+\paragraph{One tract state per video frame.} The TT2 tracts run at
+441~Hz; the renderer keeps every 4th frame (nominal $110.25$~Hz, encoded
+at 110~fps) with no interpolation, so each video frame shows one true
+state of the articulation --- the same ``one state per frame'' condition
+as the campaign's earlier 100~fps videos on 400~Hz tracts. Interpolating
+between frames would have manufactured motion the articulation never
+contains; dropping to a lower frame rate would have made coil motion look
+choppy. The audio is muxed from the synthesized WAV, which shares the
+same true-clock timeline.
+
+\paragraph{Three-pass dot drawing.} Six coils are drawn per frame, each
+as a colored dot inside a white contrast ring. If the renderer drew each
+coil as a unit (ring then dot), a coil's opaque white ring could erase a
+neighboring coil's colored dot whenever the two overlap --- which, on
+inverted tracts, happens often (Section~\ref{sec:qc}). The renderer
+therefore draws in three passes: \emph{all} white rings first, then
+\emph{all} colored dots, then \emph{all} labels. No ring can erase
+another coil's dot, because every dot is painted after every ring.
+
+\section{Stage 5: integration, QC and the delivered page}\label{sec:qc}
+
+The page \code{comparison\_usctimit.html} is rebuilt by
+\code{build\_html\_usctimit.py}; each of the 25 cards now carries its
+four panels (VTL 2.3, COVTL, real USC-TIMIT, \ttvtl), four TDx strips on
+the shared scale, four F2 strips, and the transcripts. A self-contained
+edition is produced by \code{embed\_html\_usctimit.py}, inlining all 200
+media files as base64 (118~MB) so the page travels as one file.
+
+Quality control runs at three levels. First, a \emph{campaign QC}
+(\code{qc\_tt2vtl.json}) records every sentence's durations, F2/TDx
+statistics and correlations --- the numbers in Section~\ref{sec:results}.
+Second, a \emph{pixel QC} (\code{qc\_tt2vtl\_pixels.py}) inspects the
+rendered videos themselves: three frames per video (at 10\,\%, 50\,\% and
+90\,\% of the file) are extracted with ffmpeg, and a coil is declared
+present when at least 20 pixels sit within a color tolerance of 40
+($\sum|\Delta\text{RGB}|$) of that coil's exact drawn color; the detector
+also checks the label text block and that no coil moves more than 400~px
+between sampled frames. Third, a \emph{browser QA} loads the finished
+pages headlessly: 25 cards $\times$ 4 panels, 100 videos and 100 audio
+elements all loading, 200/200 canvases painted, no horizontal overflow at
+375~px width, no console errors --- in both the folder and the embedded
+editions.
+
+The pixel QC deserves its own paragraph, because it is where the build
+documents its own limits honestly. 21/25 videos pass strictly (6/6 coils
+on all three sampled frames). The four others are not silent failures:
+they are the heavy cases of a phenomenon the QC was extended to
+analyze --- \emph{anchor coincidence}. On inverted tracts, the contour
+segment between two adjacent material-point anchors can degenerate, and
+the two anchors then land on the same contour point; the drawn position
+is still the tracked position (single source of truth), but the
+later-drawn dot covers the earlier one at exact coincidence. Across the
+set, 23/25 videos have at least one coil pair closer than 0.35~cm at some
+point. Sentence 010 is the extreme: its TB/TD anchors collapse
+(\code{T2==T3}) on 156 of 205 frames, and at two of the three sampled
+picks the TB dot is covered. Table~\ref{tab:qc} lists the four cases;
+in each, the missing coil is detected at the video's other sampled
+frames, and the coincidence analysis is stored with the verdicts.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The four non-strict pixel-QC videos: documented anchor
+coincidences on the TT2-inverted tracts. Each missing coil is detected at
+the video's other sampled frames; all other sentences pass 6/6 on every
+sampled frame.}
+\label{tab:qc}
+\begin{tabularx}{\textwidth}{@{}p{0.55cm}>{\raggedright\arraybackslash}p{5.3cm}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ID & Sentence & Missing at pick & Diagnosis \\
+\midrule
+010 & Will robin wear a yellow lily & TB @ 2 of 3 picks &
+TB/TD anchor chain collapsed (T2==T3) on 156/205 frames \\
+011 & Swing your arm as high as you can & TT @ pick 2 &
+adjacent-anchor coincidence at that instant \\
+016 & Alimony harms a divorced man's wealth & TT @ pick 1 &
+adjacent-anchor coincidence at that instant \\
+017 & She wore warm fleecy woolen overalls & LL @ pick 2 &
+anchor near-coincidence with the jaw coil \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Results}\label{sec:results}
+
+\paragraph{Timing.} As established in Figure~\ref{fig:dur}: 50.22~s
+rendered over the 25 sentences against 50.15~s of real speech, mean
+ratio $\times 1.001$, range $\times 0.998$--$\times 1.005$. The physical
+engine reproduces the inversion's timing to a fraction of a percent per
+sentence; the residual is the tract-frame-to-audio rounding, not drift.
+
+\paragraph{corr(TDx, F2).} Figure~\ref{fig:corr}(a) shows the per-sentence
+correlations: mean $+0.15$, with 17 positive and 8 negative values, and
+three sentences at $|r| \ge 0.6$ (001 at $+0.80$, 008 at $+0.70$, 025 at
+$+0.83$). The extremes are themselves instructive. Sentence 001
+(``\emph{This was easy for us}'') and 025 (``\emph{Coconut cream pie makes
+a nice dessert}'') are front-vowel dominated, so dorsum position carries
+most of the F2 story and the correlation is high; sentence 020
+(``\emph{Although always alone we survive}'') mixes vowels with heavy lip
+rounding and jaw-driven segments where a single x coordinate cannot track
+F2, and lands at $-0.45$. Figure~\ref{fig:corr}(b) places the new panel
+among its three neighbors: $+0.44$ (VTL 2.3, text), $+0.06$ (COVTL,
+text), $+0.36$ (real) and $+0.15$ (\ttvtl). The inverted panel sits
+between the two text-driven engines, and its spread across sentences is
+wider --- which is what you expect of an estimate fitted to real,
+sentence-specific acoustics rather than to a text-driven canonical plan.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_corr.png}
+\caption{(a) Per-sentence corr(TDx, F2) on the \ttvtl{} panel; the dashed
+line is the mean ($+0.15$). (b) Mean correlation of the four panels of a
+card: two text-driven engines, the real reference, and the inverted
+tract rendered through the physical engine.}
+\label{fig:corr}
+\end{figure}
+
+\paragraph{The full table.} Table~\ref{tab:sentences} lists every sentence
+with its measured durations, timing ratio and correlation --- the complete
+falsifiable record behind the two figures above.
+
+\begin{longtable}{@{}p{0.62cm}>{\raggedright\arraybackslash}p{5.73cm}p{1.95cm}p{1.55cm}p{1.65cm}p{1.35cm}@{}}
+\caption{The 25 TIMIT sentences, all durations in seconds: the
+\ttvtl{} WAV duration, the real speech duration after the silence gate,
+the timing ratio, and corr(TDx, F2).}
+\label{tab:sentences}\\
+\toprule
+ID & Sentence & \ttvtl{} & real & ratio & corr \\
+\midrule
+\endfirsthead
+\toprule
+ID & Sentence & \ttvtl{} & real & ratio & corr \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{sentences.tex}
+\end{longtable}
+
+\paragraph{Deliverables.} Everything above is delivered in the campaign
+folder and in the edition zip \code{vtl\_vs\_covtl\_timit25\_tt2.zip}
+(108.8~MB, 87 files), whose layout is given in Table~\ref{tab:files}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The \ttvtl{} build deliverables.}
+\label{tab:files}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{7.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Path & Content \\
+\midrule
+\code{tract/tt2/} & the 25 kept TT2 \code{.tract} files (441~Hz, 19 + 11
+parameters) --- the articulatory estimate shared by the fourth frame \\
+\code{tt2\_build/audio/} & the 25 synthesized WAVs (VTL 2.4 + JD3,
+44.1~kHz 16-bit PCM, true 441~Hz clock) \\
+\code{tt2\_build/videos\_tt2vtl/} & the 25 coil-overlay MP4s (110~fps,
+three-pass dots, USC-TIMIT labels, muxed audio) \\
+\code{tt2\_build/ema\_tracks/tdx\_tt2vtl.json} & per-sentence F2 and TDx
+tracks (10~ms grid), min/max, silent fractions, corr(TDx, F2) \\
+\code{tt2\_build/report/} & \code{qc\_tt2vtl.json} (campaign QC) and
+\code{qc\_pixels\_tt2vtl.json} (pixel QC + anchor-coincidence analysis) \\
+\code{comparison\_usctimit.html} & the four-panel comparison page
+(folder edition) \\
+\code{comparison\_embedded\_usctimit.html} & the same page,
+self-contained (118~MB, 200 media files inlined) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{What the exercise teaches}\label{sec:lessons}
+
+\paragraph{Hold the input constant to compare engines.} The single most
+transferable idea of the build: the fourth frame's articulatory input is
+the TT2 estimate, and so is the COVTL panel's input once re-rendered
+through the same conditions. Differences between panels are then engine
+differences by construction, not inversion differences. In any A/B
+comparison of synthesis systems, ask what is held constant before
+interpreting what differs.
+
+\paragraph{Clocks before codecs.} The 10\,\% stretch of
+Equation~\eqref{eq:defaultclock} is the kind of bug that survives casual
+listening and a waveform glance --- both sides ``sound like speech.'' The
+discipline that caught it is cheap: an explicit duration table against a
+reference, sentence by sentence (Figure~\ref{fig:dur}), with the ratio
+printed. Any pipeline that resamples, re-frames or re-clocks time series
+between tools benefits from exactly this check, and so does any dataset
+built from such a pipeline.
+
+\paragraph{One protocol for all four panels.} F2, TDx, the gate, the
+smoothing, the frame grid, the centimeter scale --- every measurement is
+made once, on code shared across panels. Comparing measurements made by
+different recipes (different hop sizes, different gates, different
+smoothing) produces differences that belong to the recipes, not the
+speech. The pedagogical reading of Figure~\ref{fig:corr}(b) is exactly
+this: the four bars are comparable because they were measured
+identically~--- and the fact that the real speaker's F2 follows dorsum \emph{height}
+and \emph{radial distance} at least as well as its x ($+0.44$, $-0.51$
+vs.\ $+0.36$) is a reminder that even a clean protocol only measures the
+one coordinate you track.
+
+\paragraph{QC that documents its own exceptions.} The pixel QC did not
+stop at 21/25 strict: it classified the four failures (anchor
+coincidence, a property of the inverted tracts), measured them (23/25
+videos have at least one near-coincident pair; sentence 010's TB/TD
+collapse covers 156/205 frames), and stored the analysis next to the
+verdicts. A pass/fail bit would have hidden exactly the phenomenon that
+most distinguishes inverted tracts from text-driven ones.
+
+\section{Reproducing the build}\label{sec:repro}
+
+From the campaign folder (the scripts live in its \code{scripts/}
+directory; the TT2 inversion itself is upstream in the
+\code{tt2-vtl-pipeline} repository and its campaign zip):
+
+\begin{lstlisting}[style=shell]
+# 1-3. stage the tracts, synthesize at the TRUE 441 Hz clock,
+#      then F2 + TDx on the shared protocols  -> tt2_build/
+python3 scripts/campaign_tt2vtl.py
+
+# 4. the 25 coil-overlay videos (110 fps, three-pass dots)
+python3 scripts/render_tt2vtl_videos.py --workers 4
+
+# 5a. pixel QC of the videos (6/6 coils on 3 sampled frames each)
+python3 scripts/qc_tt2vtl_pixels.py
+
+# 5b. rebuild the four-panel page + the self-contained edition
+python3 scripts/build_html_usctimit.py
+python3 scripts/embed_html_usctimit.py
+\end{lstlisting}
+
+The duration check of Figure~\ref{fig:dur} is recomputed by
+\code{scripts/doc\_tt2\_stats.py} (against the real dossier's WAVs and
+the $-45$~dB gate); \code{scripts/doc\_tt2\_figs.py} regenerates the
+three charts of this document from the QC JSONs alone.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{birkholz2017} P.~Birkholz and the VocalTractLab team,
+``VocalTractLab 2.3'' (2017) and the VocalTractLab 2.4 user manual
+(2025), TU Dresden. \url{https://vocaltractlab.de}
+
+\bibitem{krug2026} P.~Krug, P.~Wagner, P.~Birkholz and K.~Sering,
+``TensorTract3'', ESSV 2026.
+
+\bibitem{berthommier} F.~Berthommier, ``A mathematical model of the vowel
+space,'' arXiv:2111.00868; arXiv:2307.02299; JEP 2024; Interspeech 2025
+(hal-05233039). Pipeline implementations:\\
+\url{https://github.com/FBerthommier/tt2-vtl-pipeline}\\
+plus the \code{vtl-pipeline} and \code{covtl-pipeline} repositories.
+
+\bibitem{narayanan2014} S.~Narayanan et al., ``A multimodal real-time
+MRI articulatory corpus for speech research,''
+JASA 136(4), 1787--1801 (2014). doi:10.1121/1.4894181. Co-registration
+reference: Y.-C.~Kim, A.~Lammert, P.~Ghosh and S.~Narayanan, JASA
+135(2), EL115 (2014).
+
+\bibitem{garofolo1993} Garofolo, Lamel, Fisher, Fiscus, Pallett, Dahlgren
+and Zue, ``TIMIT Acoustic-Phonetic Continuous Speech Corpus,''
+Linguistic Data Consortium, 1993.
+
+\bibitem{campignreadme} The TIMIT-25 campaign dossiers:
+\code{vtl\_vs\_covtl\_timit25/README.md} (all four editions) and the
+\code{tt2\_inversion\_usctimit25} manifest + \code{PROCESS.md}.
+
+\end{thebibliography}
+
+\hypersetup{
+  pdftitle={The Fourth Frame: Re-Synthesizing TensorTract2-Inverted Tracts Through VocalTractLab},
+  pdfauthor={Z.ai},
+  pdfsubject={Pedagogical documentation of the TT2-to-VTL pipeline (campaign tt2_inversion_usctimit25)},
+  pdfkeywords={articulatory synthesis, VocalTractLab, TensorTract2, acoustic-to-articulatory inversion, EMA, USC-TIMIT, TIMIT, formants}
+}
+
+\end{document}

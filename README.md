@@ -41,7 +41,9 @@ Campaign data: [`campaign_data.json`](campaign_data.json) (v2),
 Methods and results: [`ARCHITECTURE.md`](ARCHITECTURE.md),
 [`docs/ohman75_vtl_vs_covtl.pdf`](docs/ohman75_vtl_vs_covtl.pdf) (Öhman-75 report),
 [`docs/timit25_realignment/`](docs/timit25_realignment/) (TIMIT-25 real-modality
-methods, realignment annex and reproduction evidence).
+methods, realignment annex and reproduction evidence) and
+[`docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf`](docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf)
+(the fourth-frame TT2→VTL pipeline document).
 External tooling: [`dependencies/`](dependencies/README.md).
 
 ---
@@ -349,7 +351,9 @@ anchor-coincidence cases, `timit25/tt2_build/report/`). The three non-real
 panels share the inversion's articulatory estimate — every difference between
 them is an engine difference, never an inversion difference. The direct
 **TT2-neural comparison was abandoned as not comparable**; only the
-VTL-replayed tracts are shipped.
+VTL-replayed tracts are shipped. The full pipeline is documented in
+[`docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf`](docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf)
+(US English; LaTeX source and figures alongside).
 
 ---
 
@@ -400,9 +404,11 @@ vtl_vs_covtl_campaign/
 ├── README.md                  # this file
 ├── ARCHITECTURE.md            # final tree + end-to-end processing flow
 ├── LICENSE / LICENSES.md / NOTICE.md
-├── docs/                      # LaTeX + PDF methods-and-results report
-│   └── timit25_realignment/   # TIMIT-25 real modality: methods report, realignment
-│                              #   annex (PDF), reproduction evidence (JSON/txt)
+├── docs/                      # LaTeX + PDF methods-and-results reports
+│   ├── timit25_realignment/   # TIMIT-25 real modality: methods report, realignment
+│   │                          #   annex (PDF), reproduction evidence (JSON/txt)
+│   └── tt2_vtl/               # TIMIT-25 fourth frame: the TT2→VTL pipeline
+│                              #   document (PDF + LaTeX source + figures)
 ├── scripts/                   # analysis pipeline of the Öhman-75 corpus
 ├── dependencies/              # pinned external tooling (git submodules) + the
 │                              #   realignment patch (see section 3ter)

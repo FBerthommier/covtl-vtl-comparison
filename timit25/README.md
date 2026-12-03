@@ -386,6 +386,9 @@ difference, never an inversion difference.
 - **Browser QA (headless)**: 25 cards × 4 panels, 100 videos + 100 audios all
   loading, 200/200 canvases painted, no horizontal overflow at 375 px, no
   console errors.
+- **Pipeline document**: the whole TT2→VTL integration is documented in
+  [`../docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf`](../docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf)
+  (US English; LaTeX source and figures alongside).
 
 Fourth frame added December 3, 2026 (TT2-inverted tract set re-synthesized
 with VTL 2.4 + JD3 at the tract's true 441 Hz clock, patch-EMA coil videos,

@@ -28,7 +28,11 @@ vtl_vs_covtl_campaign/
 │
 ├── docs/
 │   ├── ohman75_vtl_vs_covtl.tex     # LaTeX source of the methods-and-results report
-│   └── ohman75_vtl_vs_covtl.pdf     # compiled report (US English)
+│   ├── ohman75_vtl_vs_covtl.pdf     # compiled report (US English)
+│   ├── timit25_realignment/         # TIMIT-25 real modality: methods report,
+│   │                                #   realignment annex, reproduction evidence
+│   └── tt2_vtl/                     # TIMIT-25 fourth frame: TT2→VTL pipeline
+│                                    #   document (PDF + LaTeX source + figures)
 │
 ├── scripts/                         # analysis pipeline of the Öhman-75 corpus
 │   ├── ohman75_library.py           # shared library: corpus, protocol constants,
@@ -388,6 +392,8 @@ pixel QC 21/25 strict (4 documented anchor-coincidence cases). The three
 non-real panels share the inversion's articulatory estimate, so differences
 between them are pure engine differences. The direct TT2-neural comparison
 was abandoned as not comparable; only the VTL-replayed tracts are shipped.
+The full TT2→VTL pipeline is documented in `docs/tt2_vtl/`
+(`tt2_vtl_pipeline_doc.pdf`, US English, with the LaTeX source and figures).
 The delivered four-modality self-contained page (118 MB) exceeds GitHub's
 100 MB per-file limit as raw HTML and is committed as the ZIP archive
 `timit25/comparison_embedded_usctimit_4modality.zip` (84 MB, the same page
