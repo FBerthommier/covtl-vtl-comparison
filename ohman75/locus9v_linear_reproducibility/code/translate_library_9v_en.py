@@ -4,8 +4,9 @@
 (extended library — 9 vowels, Öhman extended corpus).
 
 Applies to both mirror chains:
-  - download/ohman75/bibliotheque_ohman9v/index.html  (covtl-pipeline)
-  - download/ohman75/bibliotheque_vtl9v/index.html    (vtl-pipeline)
+  - extended_9v_libraries/covtl_library/index.html  (covtl-pipeline; French
+  originals are generated at the author's site and are not shipped)
+  - extended_9v_libraries/vtl_library/index.html    (vtl-pipeline)
 and writes index_en.html next to each French original (originals untouched).
 
 Only the fixed French strings are translated (title, header, corpus
@@ -17,8 +18,8 @@ relative assets (spectro/, wav/).
 from pathlib import Path
 
 LIBS = [
-    ("/home/z/my-project/download/ohman75/bibliotheque_ohman9v", "covtl-pipeline"),
-    ("/home/z/my-project/download/ohman75/bibliotheque_vtl9v", "vtl-pipeline"),
+    ("extended_9v_libraries/covtl_library", "covtl-pipeline"),
+    ("extended_9v_libraries/vtl_library", "vtl-pipeline"),
 ]
 
 HEADER_P_FR = (

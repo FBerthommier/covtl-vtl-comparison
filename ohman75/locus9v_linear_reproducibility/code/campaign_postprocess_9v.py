@@ -33,7 +33,7 @@ import matplotlib.pyplot as plt
 
 from vtl_synth.core.constants import VOWEL_TARGETS, CONSONANT_TARGETS
 
-BASE = Path("/home/z/my-project/download/ohman75")
+BASE = Path(__file__).resolve().parents[2] / "extended_9v_libraries"          # delivered 9-vowel libraries (this repository)
 STG = {"covtl": Path("/tmp/campagne9v"), "vtl": Path("/tmp/mirror9v")}
 LIB = {"covtl": BASE / "bibliotheque_ohman9v", "vtl": BASE / "bibliotheque_vtl9v"}
 VOY, CONS = "aeiouyEO2", "bdg"

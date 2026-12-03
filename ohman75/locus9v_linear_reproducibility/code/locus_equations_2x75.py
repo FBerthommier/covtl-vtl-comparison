@@ -23,11 +23,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = "/home/z/my-project/download/ohman75"
+from pathlib import Path
+BASE = str(Path(__file__).resolve().parents[2])
 LIBS = {
-    "covtl": {"dir": f"{BASE}/bibliotheque_ohman75", "tc": 0.535,
+    "covtl": {"dir": f"{BASE}/ohman75_library", "tc": 0.535,
               "w_v1": (0.31, 0.43), "w_v2": (0.65, 0.80)},
-    "vtl":   {"dir": f"{BASE}/bibliotheque_vtl75", "tc": 0.2625,
+    "vtl":   {"dir": f"{BASE}/vtl75_library", "tc": 0.2625,
               "w_v1": (0.10, 0.21), "w_v2": (0.35, 0.46)},
 }
 VOWELS = "aeiou"

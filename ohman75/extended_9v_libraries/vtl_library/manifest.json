@@ -1,0 +1,6828 @@
+{
+  "campagne": "Öhman étendu — 9 voyelles (243 items)",
+  "corpus": "V1CV2 étendu — extension du corpus d'Öhman (1966), JASA 39(1), 151-168 : 9 voyelles SAMPA a e i o u y E O 2 × 3 occlusives b d g × 9 voyelles = 243 items par chaîne (remplace les résultats à 5 voyelles pour les équations du locus)",
+  "protocole_superposition": "Berthommier (2025), Interspeech — Articulatory modeling of the S-shaped F2 trajectories (arXiv:2505.22455)",
+  "outil": "vtl-pipeline 0.1.0 (VocalTractLab 2.3, backend quantling, locuteur JD3) : .seg → .ges → .tract → .wav — campagne sans vidéo (analyse locus)",
+  "speaker": "JD3 (VocalTractLab)",
+  "durees_ms": {
+    "V1": 175,
+    "occlusion": 75,
+    "V2": 175,
+    "silences_init_fin": 50
+  },
+  "videos": "non générées — campagne d'analyse des équations du locus (restitution vidéo assurée par les bibliothèques Öhman-75)",
+  "date_creation": "2026-12-03",
+  "campagne_complete": {
+    "date": "2026-12-03",
+    "outil": "vtl-pipeline 0.1.0 (VocalTractLab 2.3, backend quantling, locuteur JD3) : .seg → .ges → .tract → .wav — campagne sans vidéo (analyse locus)",
+    "commande": "write_seg_file([V1, C, V2], [0.175, 0.075, 0.175]) → segment_to_gestural_score → gestural_to_tract → tract_to_audio",
+    "items_simules": 243,
+    "echecs": []
+  },
+  "items": [
+    {
+      "id": "a_b_a",
+      "V1": "a",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/a_b_a.wav",
+        "tract": "tract/a_b_a.tract",
+        "spectro_simulation": "spectro/a_b_a_sim.png",
+        "formants": "formants/a_b_a_F123.csv",
+        "seg": "seg/a_b_a.seg",
+        "ges": "seg/a_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 676.0,
+        "F2_V2_hz": 1155.0,
+        "F3_V2_hz": 2419.0,
+        "F2_min_hz": 959.0,
+        "F2_max_hz": 2337.0,
+        "delta_F2_hz": 24.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_b_e",
+      "V1": "a",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/a_b_e.wav",
+        "tract": "tract/a_b_e.tract",
+        "spectro_simulation": "spectro/a_b_e_sim.png",
+        "formants": "formants/a_b_e_F123.csv",
+        "seg": "seg/a_b_e.seg",
+        "ges": "seg/a_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 333.0,
+        "F2_V2_hz": 2235.0,
+        "F3_V2_hz": 2753.0,
+        "F2_min_hz": 1087.0,
+        "F2_max_hz": 2642.0,
+        "delta_F2_hz": 1104.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_b_i",
+      "V1": "a",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/a_b_i.wav",
+        "tract": "tract/a_b_i.tract",
+        "spectro_simulation": "spectro/a_b_i_sim.png",
+        "formants": "formants/a_b_i_F123.csv",
+        "seg": "seg/a_b_i.seg",
+        "ges": "seg/a_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 218.0,
+        "F2_V2_hz": 2152.0,
+        "F3_V2_hz": 3089.0,
+        "F2_min_hz": 1062.0,
+        "F2_max_hz": 2349.0,
+        "delta_F2_hz": 1021.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_b_o",
+      "V1": "a",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/a_b_o.wav",
+        "tract": "tract/a_b_o.tract",
+        "spectro_simulation": "spectro/a_b_o_sim.png",
+        "formants": "formants/a_b_o_F123.csv",
+        "seg": "seg/a_b_o.seg",
+        "ges": "seg/a_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 294.0,
+        "F2_V2_hz": 643.0,
+        "F3_V2_hz": 3010.0,
+        "F2_min_hz": 558.0,
+        "F2_max_hz": 2560.0,
+        "delta_F2_hz": 488.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_b_u",
+      "V1": "a",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/a_b_u.wav",
+        "tract": "tract/a_b_u.tract",
+        "spectro_simulation": "spectro/a_b_u_sim.png",
+        "formants": "formants/a_b_u_F123.csv",
+        "seg": "seg/a_b_u.seg",
+        "ges": "seg/a_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 200.0,
+        "F2_V2_hz": 804.0,
+        "F3_V2_hz": 2563.0,
+        "F2_min_hz": 713.0,
+        "F2_max_hz": 2362.0,
+        "delta_F2_hz": 327.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_b_y",
+      "V1": "a",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/a_b_y.wav",
+        "tract": "tract/a_b_y.tract",
+        "spectro_simulation": "spectro/a_b_y_sim.png",
+        "formants": "formants/a_b_y_F123.csv",
+        "seg": "seg/a_b_y.seg",
+        "ges": "seg/a_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 240.0,
+        "F2_V2_hz": 1687.0,
+        "F3_V2_hz": 2186.0,
+        "F2_min_hz": 704.0,
+        "F2_max_hz": 2005.0,
+        "delta_F2_hz": 556.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_b_E",
+      "V1": "a",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/a_b_E.wav",
+        "tract": "tract/a_b_E.tract",
+        "spectro_simulation": "spectro/a_b_E_sim.png",
+        "formants": "formants/a_b_E_F123.csv",
+        "seg": "seg/a_b_E.seg",
+        "ges": "seg/a_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 548.0,
+        "F2_V2_hz": 1726.0,
+        "F3_V2_hz": 2429.0,
+        "F2_min_hz": 1049.0,
+        "F2_max_hz": 2363.0,
+        "delta_F2_hz": 595.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_b_O",
+      "V1": "a",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/a_b_O.wav",
+        "tract": "tract/a_b_O.tract",
+        "spectro_simulation": "spectro/a_b_O_sim.png",
+        "formants": "formants/a_b_O_F123.csv",
+        "seg": "seg/a_b_O.seg",
+        "ges": "seg/a_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 552.0,
+        "F2_V2_hz": 960.0,
+        "F3_V2_hz": 2578.0,
+        "F2_min_hz": 757.0,
+        "F2_max_hz": 2677.0,
+        "delta_F2_hz": 171.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_b_2",
+      "V1": "a",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/a_b_2.wav",
+        "tract": "tract/a_b_2.tract",
+        "spectro_simulation": "spectro/a_b_2_sim.png",
+        "formants": "formants/a_b_2_F123.csv",
+        "seg": "seg/a_b_2.seg",
+        "ges": "seg/a_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 706.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2368.0,
+        "F1_V2_hz": 298.0,
+        "F2_V2_hz": 1691.0,
+        "F3_V2_hz": 2079.0,
+        "F2_min_hz": 1005.0,
+        "F2_max_hz": 2298.0,
+        "delta_F2_hz": 560.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_a",
+      "V1": "a",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/a_d_a.wav",
+        "tract": "tract/a_d_a.tract",
+        "spectro_simulation": "spectro/a_d_a_sim.png",
+        "formants": "formants/a_d_a_F123.csv",
+        "seg": "seg/a_d_a.seg",
+        "ges": "seg/a_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 685.0,
+        "F2_V2_hz": 1175.0,
+        "F3_V2_hz": 2398.0,
+        "F2_min_hz": 679.0,
+        "F2_max_hz": 2461.0,
+        "delta_F2_hz": 44.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_e",
+      "V1": "a",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/a_d_e.wav",
+        "tract": "tract/a_d_e.tract",
+        "spectro_simulation": "spectro/a_d_e_sim.png",
+        "formants": "formants/a_d_e_F123.csv",
+        "seg": "seg/a_d_e.seg",
+        "ges": "seg/a_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 330.0,
+        "F2_V2_hz": 2223.0,
+        "F3_V2_hz": 2779.0,
+        "F2_min_hz": 1118.0,
+        "F2_max_hz": 2595.0,
+        "delta_F2_hz": 1092.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_i",
+      "V1": "a",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/a_d_i.wav",
+        "tract": "tract/a_d_i.tract",
+        "spectro_simulation": "spectro/a_d_i_sim.png",
+        "formants": "formants/a_d_i_F123.csv",
+        "seg": "seg/a_d_i.seg",
+        "ges": "seg/a_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 222.0,
+        "F2_V2_hz": 2160.0,
+        "F3_V2_hz": 3155.0,
+        "F2_min_hz": 1118.0,
+        "F2_max_hz": 2276.0,
+        "delta_F2_hz": 1029.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_o",
+      "V1": "a",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/a_d_o.wav",
+        "tract": "tract/a_d_o.tract",
+        "spectro_simulation": "spectro/a_d_o_sim.png",
+        "formants": "formants/a_d_o_F123.csv",
+        "seg": "seg/a_d_o.seg",
+        "ges": "seg/a_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 293.0,
+        "F2_V2_hz": 696.0,
+        "F3_V2_hz": 2993.0,
+        "F2_min_hz": 559.0,
+        "F2_max_hz": 2665.0,
+        "delta_F2_hz": 436.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_u",
+      "V1": "a",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/a_d_u.wav",
+        "tract": "tract/a_d_u.tract",
+        "spectro_simulation": "spectro/a_d_u_sim.png",
+        "formants": "formants/a_d_u_F123.csv",
+        "seg": "seg/a_d_u.seg",
+        "ges": "seg/a_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 211.0,
+        "F2_V2_hz": 878.0,
+        "F3_V2_hz": 2556.0,
+        "F2_min_hz": 721.0,
+        "F2_max_hz": 2488.0,
+        "delta_F2_hz": 253.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_y",
+      "V1": "a",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/a_d_y.wav",
+        "tract": "tract/a_d_y.tract",
+        "spectro_simulation": "spectro/a_d_y_sim.png",
+        "formants": "formants/a_d_y_F123.csv",
+        "seg": "seg/a_d_y.seg",
+        "ges": "seg/a_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 249.0,
+        "F2_V2_hz": 1790.0,
+        "F3_V2_hz": 2308.0,
+        "F2_min_hz": 1118.0,
+        "F2_max_hz": 2067.0,
+        "delta_F2_hz": 659.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_E",
+      "V1": "a",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/a_d_E.wav",
+        "tract": "tract/a_d_E.tract",
+        "spectro_simulation": "spectro/a_d_E_sim.png",
+        "formants": "formants/a_d_E_F123.csv",
+        "seg": "seg/a_d_E.seg",
+        "ges": "seg/a_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 546.0,
+        "F2_V2_hz": 1732.0,
+        "F3_V2_hz": 2432.0,
+        "F2_min_hz": 194.0,
+        "F2_max_hz": 2371.0,
+        "delta_F2_hz": 601.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_O",
+      "V1": "a",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/a_d_O.wav",
+        "tract": "tract/a_d_O.tract",
+        "spectro_simulation": "spectro/a_d_O_sim.png",
+        "formants": "formants/a_d_O_F123.csv",
+        "seg": "seg/a_d_O.seg",
+        "ges": "seg/a_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 561.0,
+        "F2_V2_hz": 1005.0,
+        "F3_V2_hz": 2531.0,
+        "F2_min_hz": 500.0,
+        "F2_max_hz": 2729.0,
+        "delta_F2_hz": 126.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_d_2",
+      "V1": "a",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/a_d_2.wav",
+        "tract": "tract/a_d_2.tract",
+        "spectro_simulation": "spectro/a_d_2_sim.png",
+        "formants": "formants/a_d_2_F123.csv",
+        "seg": "seg/a_d_2.seg",
+        "ges": "seg/a_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1131.0,
+        "F3_V1_hz": 2367.0,
+        "F1_V2_hz": 289.0,
+        "F2_V2_hz": 1782.0,
+        "F3_V2_hz": 2058.0,
+        "F2_min_hz": 565.0,
+        "F2_max_hz": 2092.0,
+        "delta_F2_hz": 650.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_a",
+      "V1": "a",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/a_g_a.wav",
+        "tract": "tract/a_g_a.tract",
+        "spectro_simulation": "spectro/a_g_a_sim.png",
+        "formants": "formants/a_g_a_F123.csv",
+        "seg": "seg/a_g_a.seg",
+        "ges": "seg/a_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 687.0,
+        "F2_V2_hz": 1158.0,
+        "F3_V2_hz": 2361.0,
+        "F2_min_hz": 938.0,
+        "F2_max_hz": 2735.0,
+        "delta_F2_hz": 23.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_e",
+      "V1": "a",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/a_g_e.wav",
+        "tract": "tract/a_g_e.tract",
+        "spectro_simulation": "spectro/a_g_e_sim.png",
+        "formants": "formants/a_g_e_F123.csv",
+        "seg": "seg/a_g_e.seg",
+        "ges": "seg/a_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 330.0,
+        "F2_V2_hz": 2232.0,
+        "F3_V2_hz": 2777.0,
+        "F2_min_hz": 687.0,
+        "F2_max_hz": 2721.0,
+        "delta_F2_hz": 1097.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_i",
+      "V1": "a",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/a_g_i.wav",
+        "tract": "tract/a_g_i.tract",
+        "spectro_simulation": "spectro/a_g_i_sim.png",
+        "formants": "formants/a_g_i_F123.csv",
+        "seg": "seg/a_g_i.seg",
+        "ges": "seg/a_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 211.0,
+        "F2_V2_hz": 2163.0,
+        "F3_V2_hz": 3179.0,
+        "F2_min_hz": 1096.0,
+        "F2_max_hz": 2738.0,
+        "delta_F2_hz": 1028.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_o",
+      "V1": "a",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/a_g_o.wav",
+        "tract": "tract/a_g_o.tract",
+        "spectro_simulation": "spectro/a_g_o_sim.png",
+        "formants": "formants/a_g_o_F123.csv",
+        "seg": "seg/a_g_o.seg",
+        "ges": "seg/a_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 243.0,
+        "F2_V2_hz": 611.0,
+        "F3_V2_hz": 2880.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2659.0,
+        "delta_F2_hz": 524.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_u",
+      "V1": "a",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/a_g_u.wav",
+        "tract": "tract/a_g_u.tract",
+        "spectro_simulation": "spectro/a_g_u_sim.png",
+        "formants": "formants/a_g_u_F123.csv",
+        "seg": "seg/a_g_u.seg",
+        "ges": "seg/a_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 185.0,
+        "F2_V2_hz": 738.0,
+        "F3_V2_hz": 2568.0,
+        "F2_min_hz": 686.0,
+        "F2_max_hz": 2484.0,
+        "delta_F2_hz": 397.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_y",
+      "V1": "a",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/a_g_y.wav",
+        "tract": "tract/a_g_y.tract",
+        "spectro_simulation": "spectro/a_g_y_sim.png",
+        "formants": "formants/a_g_y_F123.csv",
+        "seg": "seg/a_g_y.seg",
+        "ges": "seg/a_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 226.0,
+        "F2_V2_hz": 1720.0,
+        "F3_V2_hz": 2167.0,
+        "F2_min_hz": 714.0,
+        "F2_max_hz": 2033.0,
+        "delta_F2_hz": 585.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_E",
+      "V1": "a",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/a_g_E.wav",
+        "tract": "tract/a_g_E.tract",
+        "spectro_simulation": "spectro/a_g_E_sim.png",
+        "formants": "formants/a_g_E_F123.csv",
+        "seg": "seg/a_g_E.seg",
+        "ges": "seg/a_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 549.0,
+        "F2_V2_hz": 1733.0,
+        "F3_V2_hz": 2432.0,
+        "F2_min_hz": 526.0,
+        "F2_max_hz": 2794.0,
+        "delta_F2_hz": 598.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_O",
+      "V1": "a",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/a_g_O.wav",
+        "tract": "tract/a_g_O.tract",
+        "spectro_simulation": "spectro/a_g_O_sim.png",
+        "formants": "formants/a_g_O_F123.csv",
+        "seg": "seg/a_g_O.seg",
+        "ges": "seg/a_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 557.0,
+        "F2_V2_hz": 960.0,
+        "F3_V2_hz": 2547.0,
+        "F2_min_hz": 896.0,
+        "F2_max_hz": 2754.0,
+        "delta_F2_hz": 175.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "a_g_2",
+      "V1": "a",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/a_g_2.wav",
+        "tract": "tract/a_g_2.tract",
+        "spectro_simulation": "spectro/a_g_2_sim.png",
+        "formants": "formants/a_g_2_F123.csv",
+        "seg": "seg/a_g_2.seg",
+        "ges": "seg/a_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 707.0,
+        "F2_V1_hz": 1135.0,
+        "F3_V1_hz": 2357.0,
+        "F1_V2_hz": 283.0,
+        "F2_V2_hz": 1760.0,
+        "F3_V2_hz": 2017.0,
+        "F2_min_hz": 1116.0,
+        "F2_max_hz": 2567.0,
+        "delta_F2_hz": 625.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_a",
+      "V1": "e",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/e_b_a.wav",
+        "tract": "tract/e_b_a.tract",
+        "spectro_simulation": "spectro/e_b_a_sim.png",
+        "formants": "formants/e_b_a_F123.csv",
+        "seg": "seg/e_b_a.seg",
+        "ges": "seg/e_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 335.0,
+        "F2_V1_hz": 2220.0,
+        "F3_V1_hz": 2788.0,
+        "F1_V2_hz": 677.0,
+        "F2_V2_hz": 1160.0,
+        "F3_V2_hz": 2413.0,
+        "F2_min_hz": 814.0,
+        "F2_max_hz": 2337.0,
+        "delta_F2_hz": 1060.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_e",
+      "V1": "e",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/e_b_e.wav",
+        "tract": "tract/e_b_e.tract",
+        "spectro_simulation": "spectro/e_b_e_sim.png",
+        "formants": "formants/e_b_e_F123.csv",
+        "seg": "seg/e_b_e.seg",
+        "ges": "seg/e_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 334.0,
+        "F2_V1_hz": 2223.0,
+        "F3_V1_hz": 2804.0,
+        "F1_V2_hz": 331.0,
+        "F2_V2_hz": 2237.0,
+        "F3_V2_hz": 2767.0,
+        "F2_min_hz": 984.0,
+        "F2_max_hz": 2616.0,
+        "delta_F2_hz": 14.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_i",
+      "V1": "e",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/e_b_i.wav",
+        "tract": "tract/e_b_i.tract",
+        "spectro_simulation": "spectro/e_b_i_sim.png",
+        "formants": "formants/e_b_i_F123.csv",
+        "seg": "seg/e_b_i.seg",
+        "ges": "seg/e_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 334.0,
+        "F2_V1_hz": 2223.0,
+        "F3_V1_hz": 2804.0,
+        "F1_V2_hz": 219.0,
+        "F2_V2_hz": 2145.0,
+        "F3_V2_hz": 3086.0,
+        "F2_min_hz": 1124.0,
+        "F2_max_hz": 2417.0,
+        "delta_F2_hz": 78.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_o",
+      "V1": "e",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/e_b_o.wav",
+        "tract": "tract/e_b_o.tract",
+        "spectro_simulation": "spectro/e_b_o_sim.png",
+        "formants": "formants/e_b_o_F123.csv",
+        "seg": "seg/e_b_o.seg",
+        "ges": "seg/e_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 334.0,
+        "F2_V1_hz": 2223.0,
+        "F3_V1_hz": 2804.0,
+        "F1_V2_hz": 302.0,
+        "F2_V2_hz": 650.0,
+        "F3_V2_hz": 2970.0,
+        "F2_min_hz": 557.0,
+        "F2_max_hz": 2532.0,
+        "delta_F2_hz": 1573.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_u",
+      "V1": "e",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/e_b_u.wav",
+        "tract": "tract/e_b_u.tract",
+        "spectro_simulation": "spectro/e_b_u_sim.png",
+        "formants": "formants/e_b_u_F123.csv",
+        "seg": "seg/e_b_u.seg",
+        "ges": "seg/e_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 335.0,
+        "F2_V1_hz": 2220.0,
+        "F3_V1_hz": 2788.0,
+        "F1_V2_hz": 194.0,
+        "F2_V2_hz": 778.0,
+        "F3_V2_hz": 2565.0,
+        "F2_min_hz": 712.0,
+        "F2_max_hz": 2457.0,
+        "delta_F2_hz": 1443.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_y",
+      "V1": "e",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/e_b_y.wav",
+        "tract": "tract/e_b_y.tract",
+        "spectro_simulation": "spectro/e_b_y_sim.png",
+        "formants": "formants/e_b_y_F123.csv",
+        "seg": "seg/e_b_y.seg",
+        "ges": "seg/e_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 334.0,
+        "F2_V1_hz": 2223.0,
+        "F3_V1_hz": 2804.0,
+        "F1_V2_hz": 240.0,
+        "F2_V2_hz": 1687.0,
+        "F3_V2_hz": 2184.0,
+        "F2_min_hz": 1021.0,
+        "F2_max_hz": 2275.0,
+        "delta_F2_hz": 536.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_E",
+      "V1": "e",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/e_b_E.wav",
+        "tract": "tract/e_b_E.tract",
+        "spectro_simulation": "spectro/e_b_E_sim.png",
+        "formants": "formants/e_b_E_F123.csv",
+        "seg": "seg/e_b_E.seg",
+        "ges": "seg/e_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 334.0,
+        "F2_V1_hz": 2223.0,
+        "F3_V1_hz": 2804.0,
+        "F1_V2_hz": 547.0,
+        "F2_V2_hz": 1727.0,
+        "F3_V2_hz": 2428.0,
+        "F2_min_hz": 1199.0,
+        "F2_max_hz": 2484.0,
+        "delta_F2_hz": 496.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_O",
+      "V1": "e",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/e_b_O.wav",
+        "tract": "tract/e_b_O.tract",
+        "spectro_simulation": "spectro/e_b_O_sim.png",
+        "formants": "formants/e_b_O_F123.csv",
+        "seg": "seg/e_b_O.seg",
+        "ges": "seg/e_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 334.0,
+        "F2_V1_hz": 2223.0,
+        "F3_V1_hz": 2804.0,
+        "F1_V2_hz": 551.0,
+        "F2_V2_hz": 962.0,
+        "F3_V2_hz": 2575.0,
+        "F2_min_hz": 900.0,
+        "F2_max_hz": 2650.0,
+        "delta_F2_hz": 1261.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_b_2",
+      "V1": "e",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/e_b_2.wav",
+        "tract": "tract/e_b_2.tract",
+        "spectro_simulation": "spectro/e_b_2_sim.png",
+        "formants": "formants/e_b_2_F123.csv",
+        "seg": "seg/e_b_2.seg",
+        "ges": "seg/e_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 334.0,
+        "F2_V1_hz": 2223.0,
+        "F3_V1_hz": 2804.0,
+        "F1_V2_hz": 298.0,
+        "F2_V2_hz": 1694.0,
+        "F3_V2_hz": 2072.0,
+        "F2_min_hz": 1155.0,
+        "F2_max_hz": 2275.0,
+        "delta_F2_hz": 529.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_a",
+      "V1": "e",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/e_d_a.wav",
+        "tract": "tract/e_d_a.tract",
+        "spectro_simulation": "spectro/e_d_a_sim.png",
+        "formants": "formants/e_d_a_F123.csv",
+        "seg": "seg/e_d_a.seg",
+        "ges": "seg/e_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 684.0,
+        "F2_V2_hz": 1182.0,
+        "F3_V2_hz": 2398.0,
+        "F2_min_hz": 943.0,
+        "F2_max_hz": 2394.0,
+        "delta_F2_hz": 1039.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_e",
+      "V1": "e",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/e_d_e.wav",
+        "tract": "tract/e_d_e.tract",
+        "spectro_simulation": "spectro/e_d_e_sim.png",
+        "formants": "formants/e_d_e_F123.csv",
+        "seg": "seg/e_d_e.seg",
+        "ges": "seg/e_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 323.0,
+        "F2_V2_hz": 2232.0,
+        "F3_V2_hz": 2788.0,
+        "F2_min_hz": 402.0,
+        "F2_max_hz": 2622.0,
+        "delta_F2_hz": 10.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_i",
+      "V1": "e",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/e_d_i.wav",
+        "tract": "tract/e_d_i.tract",
+        "spectro_simulation": "spectro/e_d_i_sim.png",
+        "formants": "formants/e_d_i_F123.csv",
+        "seg": "seg/e_d_i.seg",
+        "ges": "seg/e_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 217.0,
+        "F2_V2_hz": 2140.0,
+        "F3_V2_hz": 3148.0,
+        "F2_min_hz": 1244.0,
+        "F2_max_hz": 2446.0,
+        "delta_F2_hz": 81.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_o",
+      "V1": "e",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/e_d_o.wav",
+        "tract": "tract/e_d_o.tract",
+        "spectro_simulation": "spectro/e_d_o_sim.png",
+        "formants": "formants/e_d_o_F123.csv",
+        "seg": "seg/e_d_o.seg",
+        "ges": "seg/e_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 289.0,
+        "F2_V2_hz": 701.0,
+        "F3_V2_hz": 2989.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2627.0,
+        "delta_F2_hz": 1521.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_u",
+      "V1": "e",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/e_d_u.wav",
+        "tract": "tract/e_d_u.tract",
+        "spectro_simulation": "spectro/e_d_u_sim.png",
+        "formants": "formants/e_d_u_F123.csv",
+        "seg": "seg/e_d_u.seg",
+        "ges": "seg/e_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 213.0,
+        "F2_V2_hz": 901.0,
+        "F3_V2_hz": 2527.0,
+        "F2_min_hz": 715.0,
+        "F2_max_hz": 2435.0,
+        "delta_F2_hz": 1321.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_y",
+      "V1": "e",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/e_d_y.wav",
+        "tract": "tract/e_d_y.tract",
+        "spectro_simulation": "spectro/e_d_y_sim.png",
+        "formants": "formants/e_d_y_F123.csv",
+        "seg": "seg/e_d_y.seg",
+        "ges": "seg/e_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 246.0,
+        "F2_V2_hz": 1771.0,
+        "F3_V2_hz": 2231.0,
+        "F2_min_hz": 1233.0,
+        "F2_max_hz": 2275.0,
+        "delta_F2_hz": 451.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_E",
+      "V1": "e",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/e_d_E.wav",
+        "tract": "tract/e_d_E.tract",
+        "spectro_simulation": "spectro/e_d_E_sim.png",
+        "formants": "formants/e_d_E_F123.csv",
+        "seg": "seg/e_d_E.seg",
+        "ges": "seg/e_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 545.0,
+        "F2_V2_hz": 1732.0,
+        "F3_V2_hz": 2430.0,
+        "F2_min_hz": 210.0,
+        "F2_max_hz": 2318.0,
+        "delta_F2_hz": 490.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_O",
+      "V1": "e",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/e_d_O.wav",
+        "tract": "tract/e_d_O.tract",
+        "spectro_simulation": "spectro/e_d_O_sim.png",
+        "formants": "formants/e_d_O_F123.csv",
+        "seg": "seg/e_d_O.seg",
+        "ges": "seg/e_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 561.0,
+        "F2_V2_hz": 1013.0,
+        "F3_V2_hz": 2532.0,
+        "F2_min_hz": 900.0,
+        "F2_max_hz": 2774.0,
+        "delta_F2_hz": 1208.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_d_2",
+      "V1": "e",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/e_d_2.wav",
+        "tract": "tract/e_d_2.tract",
+        "spectro_simulation": "spectro/e_d_2_sim.png",
+        "formants": "formants/e_d_2_F123.csv",
+        "seg": "seg/e_d_2.seg",
+        "ges": "seg/e_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 295.0,
+        "F2_V2_hz": 1781.0,
+        "F3_V2_hz": 2101.0,
+        "F2_min_hz": 1491.0,
+        "F2_max_hz": 2275.0,
+        "delta_F2_hz": 441.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_a",
+      "V1": "e",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/e_g_a.wav",
+        "tract": "tract/e_g_a.tract",
+        "spectro_simulation": "spectro/e_g_a_sim.png",
+        "formants": "formants/e_g_a_F123.csv",
+        "seg": "seg/e_g_a.seg",
+        "ges": "seg/e_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 686.0,
+        "F2_V2_hz": 1161.0,
+        "F3_V2_hz": 2359.0,
+        "F2_min_hz": 958.0,
+        "F2_max_hz": 2696.0,
+        "delta_F2_hz": 1061.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_e",
+      "V1": "e",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/e_g_e.wav",
+        "tract": "tract/e_g_e.tract",
+        "spectro_simulation": "spectro/e_g_e_sim.png",
+        "formants": "formants/e_g_e_F123.csv",
+        "seg": "seg/e_g_e.seg",
+        "ges": "seg/e_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 327.0,
+        "F2_V2_hz": 2234.0,
+        "F3_V2_hz": 2780.0,
+        "F2_min_hz": 588.0,
+        "F2_max_hz": 2716.0,
+        "delta_F2_hz": 12.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_i",
+      "V1": "e",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/e_g_i.wav",
+        "tract": "tract/e_g_i.tract",
+        "spectro_simulation": "spectro/e_g_i_sim.png",
+        "formants": "formants/e_g_i_F123.csv",
+        "seg": "seg/e_g_i.seg",
+        "ges": "seg/e_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 208.0,
+        "F2_V2_hz": 2164.0,
+        "F3_V2_hz": 3195.0,
+        "F2_min_hz": 869.0,
+        "F2_max_hz": 2736.0,
+        "delta_F2_hz": 57.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_o",
+      "V1": "e",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/e_g_o.wav",
+        "tract": "tract/e_g_o.tract",
+        "spectro_simulation": "spectro/e_g_o_sim.png",
+        "formants": "formants/e_g_o_F123.csv",
+        "seg": "seg/e_g_o.seg",
+        "ges": "seg/e_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 260.0,
+        "F2_V2_hz": 619.0,
+        "F3_V2_hz": 2991.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2668.0,
+        "delta_F2_hz": 1602.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_u",
+      "V1": "e",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/e_g_u.wav",
+        "tract": "tract/e_g_u.tract",
+        "spectro_simulation": "spectro/e_g_u_sim.png",
+        "formants": "formants/e_g_u_F123.csv",
+        "seg": "seg/e_g_u.seg",
+        "ges": "seg/e_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 187.0,
+        "F2_V2_hz": 733.0,
+        "F3_V2_hz": 2593.0,
+        "F2_min_hz": 719.0,
+        "F2_max_hz": 2492.0,
+        "delta_F2_hz": 1488.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_y",
+      "V1": "e",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/e_g_y.wav",
+        "tract": "tract/e_g_y.tract",
+        "spectro_simulation": "spectro/e_g_y_sim.png",
+        "formants": "formants/e_g_y_F123.csv",
+        "seg": "seg/e_g_y.seg",
+        "ges": "seg/e_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 221.0,
+        "F2_V2_hz": 1728.0,
+        "F3_V2_hz": 2188.0,
+        "F2_min_hz": 887.0,
+        "F2_max_hz": 2333.0,
+        "delta_F2_hz": 493.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_E",
+      "V1": "e",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/e_g_E.wav",
+        "tract": "tract/e_g_E.tract",
+        "spectro_simulation": "spectro/e_g_E_sim.png",
+        "formants": "formants/e_g_E_F123.csv",
+        "seg": "seg/e_g_E.seg",
+        "ges": "seg/e_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 549.0,
+        "F2_V2_hz": 1733.0,
+        "F3_V2_hz": 2432.0,
+        "F2_min_hz": 739.0,
+        "F2_max_hz": 2807.0,
+        "delta_F2_hz": 488.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_O",
+      "V1": "e",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/e_g_O.wav",
+        "tract": "tract/e_g_O.tract",
+        "spectro_simulation": "spectro/e_g_O_sim.png",
+        "formants": "formants/e_g_O_F123.csv",
+        "seg": "seg/e_g_O.seg",
+        "ges": "seg/e_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 557.0,
+        "F2_V2_hz": 960.0,
+        "F3_V2_hz": 2559.0,
+        "F2_min_hz": 535.0,
+        "F2_max_hz": 2590.0,
+        "delta_F2_hz": 1261.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "e_g_2",
+      "V1": "e",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/e_g_2.wav",
+        "tract": "tract/e_g_2.tract",
+        "spectro_simulation": "spectro/e_g_2_sim.png",
+        "formants": "formants/e_g_2_F123.csv",
+        "seg": "seg/e_g_2.seg",
+        "ges": "seg/e_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 333.0,
+        "F2_V1_hz": 2222.0,
+        "F3_V1_hz": 2803.0,
+        "F1_V2_hz": 280.0,
+        "F2_V2_hz": 1767.0,
+        "F3_V2_hz": 2017.0,
+        "F2_min_hz": 817.0,
+        "F2_max_hz": 2334.0,
+        "delta_F2_hz": 455.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_a",
+      "V1": "i",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/i_b_a.wav",
+        "tract": "tract/i_b_a.tract",
+        "spectro_simulation": "spectro/i_b_a_sim.png",
+        "formants": "formants/i_b_a_F123.csv",
+        "seg": "seg/i_b_a.seg",
+        "ges": "seg/i_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 676.0,
+        "F2_V2_hz": 1161.0,
+        "F3_V2_hz": 2411.0,
+        "F2_min_hz": 741.0,
+        "F2_max_hz": 2333.0,
+        "delta_F2_hz": 1013.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_e",
+      "V1": "i",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/i_b_e.wav",
+        "tract": "tract/i_b_e.tract",
+        "spectro_simulation": "spectro/i_b_e_sim.png",
+        "formants": "formants/i_b_e_F123.csv",
+        "seg": "seg/i_b_e.seg",
+        "ges": "seg/i_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 330.0,
+        "F2_V2_hz": 2239.0,
+        "F3_V2_hz": 2771.0,
+        "F2_min_hz": 976.0,
+        "F2_max_hz": 2617.0,
+        "delta_F2_hz": 65.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_i",
+      "V1": "i",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/i_b_i.wav",
+        "tract": "tract/i_b_i.tract",
+        "spectro_simulation": "spectro/i_b_i_sim.png",
+        "formants": "formants/i_b_i_F123.csv",
+        "seg": "seg/i_b_i.seg",
+        "ges": "seg/i_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 219.0,
+        "F2_V2_hz": 2145.0,
+        "F3_V2_hz": 3088.0,
+        "F2_min_hz": 1217.0,
+        "F2_max_hz": 2455.0,
+        "delta_F2_hz": 29.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_o",
+      "V1": "i",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/i_b_o.wav",
+        "tract": "tract/i_b_o.tract",
+        "spectro_simulation": "spectro/i_b_o_sim.png",
+        "formants": "formants/i_b_o_F123.csv",
+        "seg": "seg/i_b_o.seg",
+        "ges": "seg/i_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 248.0,
+        "F2_V2_hz": 624.0,
+        "F3_V2_hz": 2866.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2549.0,
+        "delta_F2_hz": 1549.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_u",
+      "V1": "i",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/i_b_u.wav",
+        "tract": "tract/i_b_u.tract",
+        "spectro_simulation": "spectro/i_b_u_sim.png",
+        "formants": "formants/i_b_u_F123.csv",
+        "seg": "seg/i_b_u.seg",
+        "ges": "seg/i_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 193.0,
+        "F2_V2_hz": 761.0,
+        "F3_V2_hz": 2550.0,
+        "F2_min_hz": 715.0,
+        "F2_max_hz": 2354.0,
+        "delta_F2_hz": 1412.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_y",
+      "V1": "i",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/i_b_y.wav",
+        "tract": "tract/i_b_y.tract",
+        "spectro_simulation": "spectro/i_b_y_sim.png",
+        "formants": "formants/i_b_y_F123.csv",
+        "seg": "seg/i_b_y.seg",
+        "ges": "seg/i_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 234.0,
+        "F2_V2_hz": 1690.0,
+        "F3_V2_hz": 2171.0,
+        "F2_min_hz": 1232.0,
+        "F2_max_hz": 2207.0,
+        "delta_F2_hz": 484.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_E",
+      "V1": "i",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/i_b_E.wav",
+        "tract": "tract/i_b_E.tract",
+        "spectro_simulation": "spectro/i_b_E_sim.png",
+        "formants": "formants/i_b_E_F123.csv",
+        "seg": "seg/i_b_E.seg",
+        "ges": "seg/i_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 546.0,
+        "F2_V2_hz": 1728.0,
+        "F3_V2_hz": 2429.0,
+        "F2_min_hz": 1228.0,
+        "F2_max_hz": 2484.0,
+        "delta_F2_hz": 445.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_O",
+      "V1": "i",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/i_b_O.wav",
+        "tract": "tract/i_b_O.tract",
+        "spectro_simulation": "spectro/i_b_O_sim.png",
+        "formants": "formants/i_b_O_F123.csv",
+        "seg": "seg/i_b_O.seg",
+        "ges": "seg/i_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 552.0,
+        "F2_V2_hz": 962.0,
+        "F3_V2_hz": 2571.0,
+        "F2_min_hz": 903.0,
+        "F2_max_hz": 2659.0,
+        "delta_F2_hz": 1211.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_b_2",
+      "V1": "i",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/i_b_2.wav",
+        "tract": "tract/i_b_2.tract",
+        "spectro_simulation": "spectro/i_b_2_sim.png",
+        "formants": "formants/i_b_2_F123.csv",
+        "seg": "seg/i_b_2.seg",
+        "ges": "seg/i_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 205.0,
+        "F2_V1_hz": 2174.0,
+        "F3_V1_hz": 3198.0,
+        "F1_V2_hz": 266.0,
+        "F2_V2_hz": 1745.0,
+        "F3_V2_hz": 2159.0,
+        "F2_min_hz": 1210.0,
+        "F2_max_hz": 2207.0,
+        "delta_F2_hz": 428.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_a",
+      "V1": "i",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/i_d_a.wav",
+        "tract": "tract/i_d_a.tract",
+        "spectro_simulation": "spectro/i_d_a_sim.png",
+        "formants": "formants/i_d_a_F123.csv",
+        "seg": "seg/i_d_a.seg",
+        "ges": "seg/i_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 684.0,
+        "F2_V2_hz": 1182.0,
+        "F3_V2_hz": 2398.0,
+        "F2_min_hz": 944.0,
+        "F2_max_hz": 2343.0,
+        "delta_F2_hz": 991.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_e",
+      "V1": "i",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/i_d_e.wav",
+        "tract": "tract/i_d_e.tract",
+        "spectro_simulation": "spectro/i_d_e_sim.png",
+        "formants": "formants/i_d_e_F123.csv",
+        "seg": "seg/i_d_e.seg",
+        "ges": "seg/i_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 324.0,
+        "F2_V2_hz": 2232.0,
+        "F3_V2_hz": 2788.0,
+        "F2_min_hz": 848.0,
+        "F2_max_hz": 2626.0,
+        "delta_F2_hz": 59.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_i",
+      "V1": "i",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/i_d_i.wav",
+        "tract": "tract/i_d_i.tract",
+        "spectro_simulation": "spectro/i_d_i_sim.png",
+        "formants": "formants/i_d_i_F123.csv",
+        "seg": "seg/i_d_i.seg",
+        "ges": "seg/i_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 215.0,
+        "F2_V2_hz": 2146.0,
+        "F3_V2_hz": 3158.0,
+        "F2_min_hz": 1194.0,
+        "F2_max_hz": 2207.0,
+        "delta_F2_hz": 27.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_o",
+      "V1": "i",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/i_d_o.wav",
+        "tract": "tract/i_d_o.tract",
+        "spectro_simulation": "spectro/i_d_o_sim.png",
+        "formants": "formants/i_d_o_F123.csv",
+        "seg": "seg/i_d_o.seg",
+        "ges": "seg/i_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 294.0,
+        "F2_V2_hz": 702.0,
+        "F3_V2_hz": 2965.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2659.0,
+        "delta_F2_hz": 1471.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_u",
+      "V1": "i",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/i_d_u.wav",
+        "tract": "tract/i_d_u.tract",
+        "spectro_simulation": "spectro/i_d_u_sim.png",
+        "formants": "formants/i_d_u_F123.csv",
+        "seg": "seg/i_d_u.seg",
+        "ges": "seg/i_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 212.0,
+        "F2_V2_hz": 903.0,
+        "F3_V2_hz": 2532.0,
+        "F2_min_hz": 719.0,
+        "F2_max_hz": 2392.0,
+        "delta_F2_hz": 1271.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_y",
+      "V1": "i",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/i_d_y.wav",
+        "tract": "tract/i_d_y.tract",
+        "spectro_simulation": "spectro/i_d_y_sim.png",
+        "formants": "formants/i_d_y_F123.csv",
+        "seg": "seg/i_d_y.seg",
+        "ges": "seg/i_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 241.0,
+        "F2_V2_hz": 1775.0,
+        "F3_V2_hz": 2257.0,
+        "F2_min_hz": 1222.0,
+        "F2_max_hz": 2207.0,
+        "delta_F2_hz": 398.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_E",
+      "V1": "i",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/i_d_E.wav",
+        "tract": "tract/i_d_E.tract",
+        "spectro_simulation": "spectro/i_d_E_sim.png",
+        "formants": "formants/i_d_E_F123.csv",
+        "seg": "seg/i_d_E.seg",
+        "ges": "seg/i_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 545.0,
+        "F2_V2_hz": 1729.0,
+        "F3_V2_hz": 2426.0,
+        "F2_min_hz": 1215.0,
+        "F2_max_hz": 2318.0,
+        "delta_F2_hz": 444.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_O",
+      "V1": "i",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/i_d_O.wav",
+        "tract": "tract/i_d_O.tract",
+        "spectro_simulation": "spectro/i_d_O_sim.png",
+        "formants": "formants/i_d_O_F123.csv",
+        "seg": "seg/i_d_O.seg",
+        "ges": "seg/i_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 561.0,
+        "F2_V2_hz": 1013.0,
+        "F3_V2_hz": 2527.0,
+        "F2_min_hz": 900.0,
+        "F2_max_hz": 2651.0,
+        "delta_F2_hz": 1160.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_d_2",
+      "V1": "i",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/i_d_2.wav",
+        "tract": "tract/i_d_2.tract",
+        "spectro_simulation": "spectro/i_d_2_sim.png",
+        "formants": "formants/i_d_2_F123.csv",
+        "seg": "seg/i_d_2.seg",
+        "ges": "seg/i_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 294.0,
+        "F2_V2_hz": 1781.0,
+        "F3_V2_hz": 2108.0,
+        "F2_min_hz": 1345.0,
+        "F2_max_hz": 2207.0,
+        "delta_F2_hz": 392.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_a",
+      "V1": "i",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/i_g_a.wav",
+        "tract": "tract/i_g_a.tract",
+        "spectro_simulation": "spectro/i_g_a_sim.png",
+        "formants": "formants/i_g_a_F123.csv",
+        "seg": "seg/i_g_a.seg",
+        "ges": "seg/i_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 200.0,
+        "F2_V1_hz": 2197.0,
+        "F3_V1_hz": 3220.0,
+        "F1_V2_hz": 684.0,
+        "F2_V2_hz": 1161.0,
+        "F3_V2_hz": 2362.0,
+        "F2_min_hz": 952.0,
+        "F2_max_hz": 2382.0,
+        "delta_F2_hz": 1036.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_e",
+      "V1": "i",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/i_g_e.wav",
+        "tract": "tract/i_g_e.tract",
+        "spectro_simulation": "spectro/i_g_e_sim.png",
+        "formants": "formants/i_g_e_F123.csv",
+        "seg": "seg/i_g_e.seg",
+        "ges": "seg/i_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 318.0,
+        "F2_V2_hz": 2243.0,
+        "F3_V2_hz": 2804.0,
+        "F2_min_hz": 481.0,
+        "F2_max_hz": 2705.0,
+        "delta_F2_hz": 70.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_i",
+      "V1": "i",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/i_g_i.wav",
+        "tract": "tract/i_g_i.tract",
+        "spectro_simulation": "spectro/i_g_i_sim.png",
+        "formants": "formants/i_g_i_F123.csv",
+        "seg": "seg/i_g_i.seg",
+        "ges": "seg/i_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 209.0,
+        "F2_V2_hz": 2165.0,
+        "F3_V2_hz": 3194.0,
+        "F2_min_hz": 1213.0,
+        "F2_max_hz": 3073.0,
+        "delta_F2_hz": 8.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_o",
+      "V1": "i",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/i_g_o.wav",
+        "tract": "tract/i_g_o.tract",
+        "spectro_simulation": "spectro/i_g_o_sim.png",
+        "formants": "formants/i_g_o_F123.csv",
+        "seg": "seg/i_g_o.seg",
+        "ges": "seg/i_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 261.0,
+        "F2_V2_hz": 618.0,
+        "F3_V2_hz": 2974.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2680.0,
+        "delta_F2_hz": 1555.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_u",
+      "V1": "i",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/i_g_u.wav",
+        "tract": "tract/i_g_u.tract",
+        "spectro_simulation": "spectro/i_g_u_sim.png",
+        "formants": "formants/i_g_u_F123.csv",
+        "seg": "seg/i_g_u.seg",
+        "ges": "seg/i_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 188.0,
+        "F2_V2_hz": 749.0,
+        "F3_V2_hz": 2570.0,
+        "F2_min_hz": 718.0,
+        "F2_max_hz": 2543.0,
+        "delta_F2_hz": 1424.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_y",
+      "V1": "i",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/i_g_y.wav",
+        "tract": "tract/i_g_y.tract",
+        "spectro_simulation": "spectro/i_g_y_sim.png",
+        "formants": "formants/i_g_y_F123.csv",
+        "seg": "seg/i_g_y.seg",
+        "ges": "seg/i_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 229.0,
+        "F2_V2_hz": 1732.0,
+        "F3_V2_hz": 2147.0,
+        "F2_min_hz": 1181.0,
+        "F2_max_hz": 2261.0,
+        "delta_F2_hz": 442.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_E",
+      "V1": "i",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/i_g_E.wav",
+        "tract": "tract/i_g_E.tract",
+        "spectro_simulation": "spectro/i_g_E_sim.png",
+        "formants": "formants/i_g_E_F123.csv",
+        "seg": "seg/i_g_E.seg",
+        "ges": "seg/i_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 200.0,
+        "F2_V1_hz": 2197.0,
+        "F3_V1_hz": 3220.0,
+        "F1_V2_hz": 548.0,
+        "F2_V2_hz": 1734.0,
+        "F3_V2_hz": 2431.0,
+        "F2_min_hz": 1238.0,
+        "F2_max_hz": 2807.0,
+        "delta_F2_hz": 463.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_O",
+      "V1": "i",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/i_g_O.wav",
+        "tract": "tract/i_g_O.tract",
+        "spectro_simulation": "spectro/i_g_O_sim.png",
+        "formants": "formants/i_g_O_F123.csv",
+        "seg": "seg/i_g_O.seg",
+        "ges": "seg/i_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 200.0,
+        "F2_V1_hz": 2197.0,
+        "F3_V1_hz": 3220.0,
+        "F1_V2_hz": 557.0,
+        "F2_V2_hz": 960.0,
+        "F3_V2_hz": 2559.0,
+        "F2_min_hz": 899.0,
+        "F2_max_hz": 2579.0,
+        "delta_F2_hz": 1237.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "i_g_2",
+      "V1": "i",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/i_g_2.wav",
+        "tract": "tract/i_g_2.tract",
+        "spectro_simulation": "spectro/i_g_2_sim.png",
+        "formants": "formants/i_g_2_F123.csv",
+        "seg": "seg/i_g_2.seg",
+        "ges": "seg/i_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 204.0,
+        "F2_V1_hz": 2173.0,
+        "F3_V1_hz": 3211.0,
+        "F1_V2_hz": 279.0,
+        "F2_V2_hz": 1767.0,
+        "F3_V2_hz": 2017.0,
+        "F2_min_hz": 502.0,
+        "F2_max_hz": 3039.0,
+        "delta_F2_hz": 406.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_a",
+      "V1": "o",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/o_b_a.wav",
+        "tract": "tract/o_b_a.tract",
+        "spectro_simulation": "spectro/o_b_a_sim.png",
+        "formants": "formants/o_b_a_F123.csv",
+        "seg": "seg/o_b_a.seg",
+        "ges": "seg/o_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 676.0,
+        "F2_V2_hz": 1158.0,
+        "F3_V2_hz": 2415.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2337.0,
+        "delta_F2_hz": 517.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_e",
+      "V1": "o",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/o_b_e.wav",
+        "tract": "tract/o_b_e.tract",
+        "spectro_simulation": "spectro/o_b_e_sim.png",
+        "formants": "formants/o_b_e_F123.csv",
+        "seg": "seg/o_b_e.seg",
+        "ges": "seg/o_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 331.0,
+        "F2_V2_hz": 2243.0,
+        "F3_V2_hz": 2769.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2656.0,
+        "delta_F2_hz": 1602.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_i",
+      "V1": "o",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/o_b_i.wav",
+        "tract": "tract/o_b_i.tract",
+        "spectro_simulation": "spectro/o_b_i_sim.png",
+        "formants": "formants/o_b_i_F123.csv",
+        "seg": "seg/o_b_i.seg",
+        "ges": "seg/o_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 218.0,
+        "F2_V2_hz": 2150.0,
+        "F3_V2_hz": 3079.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2349.0,
+        "delta_F2_hz": 1509.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_o",
+      "V1": "o",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/o_b_o.wav",
+        "tract": "tract/o_b_o.tract",
+        "spectro_simulation": "spectro/o_b_o_sim.png",
+        "formants": "formants/o_b_o_F123.csv",
+        "seg": "seg/o_b_o.seg",
+        "ges": "seg/o_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 247.0,
+        "F2_V2_hz": 621.0,
+        "F3_V2_hz": 2845.0,
+        "F2_min_hz": 557.0,
+        "F2_max_hz": 2530.0,
+        "delta_F2_hz": 20.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_u",
+      "V1": "o",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/o_b_u.wav",
+        "tract": "tract/o_b_u.tract",
+        "spectro_simulation": "spectro/o_b_u_sim.png",
+        "formants": "formants/o_b_u_F123.csv",
+        "seg": "seg/o_b_u.seg",
+        "ges": "seg/o_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 192.0,
+        "F2_V2_hz": 748.0,
+        "F3_V2_hz": 2582.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2373.0,
+        "delta_F2_hz": 107.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_y",
+      "V1": "o",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/o_b_y.wav",
+        "tract": "tract/o_b_y.tract",
+        "spectro_simulation": "spectro/o_b_y_sim.png",
+        "formants": "formants/o_b_y_F123.csv",
+        "seg": "seg/o_b_y.seg",
+        "ges": "seg/o_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 240.0,
+        "F2_V2_hz": 1683.0,
+        "F3_V2_hz": 2190.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2047.0,
+        "delta_F2_hz": 1042.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_E",
+      "V1": "o",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/o_b_E.wav",
+        "tract": "tract/o_b_E.tract",
+        "spectro_simulation": "spectro/o_b_E_sim.png",
+        "formants": "formants/o_b_E_F123.csv",
+        "seg": "seg/o_b_E.seg",
+        "ges": "seg/o_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 547.0,
+        "F2_V2_hz": 1726.0,
+        "F3_V2_hz": 2427.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2484.0,
+        "delta_F2_hz": 1085.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_O",
+      "V1": "o",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/o_b_O.wav",
+        "tract": "tract/o_b_O.tract",
+        "spectro_simulation": "spectro/o_b_O_sim.png",
+        "formants": "formants/o_b_O_F123.csv",
+        "seg": "seg/o_b_O.seg",
+        "ges": "seg/o_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 552.0,
+        "F2_V2_hz": 960.0,
+        "F3_V2_hz": 2576.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2652.0,
+        "delta_F2_hz": 319.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_b_2",
+      "V1": "o",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/o_b_2.wav",
+        "tract": "tract/o_b_2.tract",
+        "spectro_simulation": "spectro/o_b_2_sim.png",
+        "formants": "formants/o_b_2_F123.csv",
+        "seg": "seg/o_b_2.seg",
+        "ges": "seg/o_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 266.0,
+        "F2_V2_hz": 1741.0,
+        "F3_V2_hz": 2199.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2287.0,
+        "delta_F2_hz": 1100.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_a",
+      "V1": "o",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/o_d_a.wav",
+        "tract": "tract/o_d_a.tract",
+        "spectro_simulation": "spectro/o_d_a_sim.png",
+        "formants": "formants/o_d_a_F123.csv",
+        "seg": "seg/o_d_a.seg",
+        "ges": "seg/o_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 346.0,
+        "F2_V1_hz": 704.0,
+        "F3_V1_hz": 2829.0,
+        "F1_V2_hz": 684.0,
+        "F2_V2_hz": 1180.0,
+        "F3_V2_hz": 2401.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2343.0,
+        "delta_F2_hz": 476.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_e",
+      "V1": "o",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/o_d_e.wav",
+        "tract": "tract/o_d_e.tract",
+        "spectro_simulation": "spectro/o_d_e_sim.png",
+        "formants": "formants/o_d_e_F123.csv",
+        "seg": "seg/o_d_e.seg",
+        "ges": "seg/o_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 365.0,
+        "F2_V1_hz": 734.0,
+        "F3_V1_hz": 2789.0,
+        "F1_V2_hz": 330.0,
+        "F2_V2_hz": 2220.0,
+        "F3_V2_hz": 2767.0,
+        "F2_min_hz": 96.0,
+        "F2_max_hz": 2759.0,
+        "delta_F2_hz": 1486.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_i",
+      "V1": "o",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/o_d_i.wav",
+        "tract": "tract/o_d_i.tract",
+        "spectro_simulation": "spectro/o_d_i_sim.png",
+        "formants": "formants/o_d_i_F123.csv",
+        "seg": "seg/o_d_i.seg",
+        "ges": "seg/o_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 365.0,
+        "F2_V1_hz": 734.0,
+        "F3_V1_hz": 2789.0,
+        "F1_V2_hz": 216.0,
+        "F2_V2_hz": 2145.0,
+        "F3_V2_hz": 3140.0,
+        "F2_min_hz": 414.0,
+        "F2_max_hz": 2207.0,
+        "delta_F2_hz": 1412.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_o",
+      "V1": "o",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/o_d_o.wav",
+        "tract": "tract/o_d_o.tract",
+        "spectro_simulation": "spectro/o_d_o_sim.png",
+        "formants": "formants/o_d_o_F123.csv",
+        "seg": "seg/o_d_o.seg",
+        "ges": "seg/o_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 346.0,
+        "F2_V1_hz": 704.0,
+        "F3_V1_hz": 2829.0,
+        "F1_V2_hz": 288.0,
+        "F2_V2_hz": 700.0,
+        "F3_V2_hz": 2994.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2662.0,
+        "delta_F2_hz": 3.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_u",
+      "V1": "o",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/o_d_u.wav",
+        "tract": "tract/o_d_u.tract",
+        "spectro_simulation": "spectro/o_d_u_sim.png",
+        "formants": "formants/o_d_u_F123.csv",
+        "seg": "seg/o_d_u.seg",
+        "ges": "seg/o_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 346.0,
+        "F2_V1_hz": 704.0,
+        "F3_V1_hz": 2829.0,
+        "F1_V2_hz": 212.0,
+        "F2_V2_hz": 892.0,
+        "F3_V2_hz": 2549.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2456.0,
+        "delta_F2_hz": 188.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_y",
+      "V1": "o",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/o_d_y.wav",
+        "tract": "tract/o_d_y.tract",
+        "spectro_simulation": "spectro/o_d_y_sim.png",
+        "formants": "formants/o_d_y_F123.csv",
+        "seg": "seg/o_d_y.seg",
+        "ges": "seg/o_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 365.0,
+        "F2_V1_hz": 734.0,
+        "F3_V1_hz": 2789.0,
+        "F1_V2_hz": 248.0,
+        "F2_V2_hz": 1772.0,
+        "F3_V2_hz": 2218.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2047.0,
+        "delta_F2_hz": 1038.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_E",
+      "V1": "o",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/o_d_E.wav",
+        "tract": "tract/o_d_E.tract",
+        "spectro_simulation": "spectro/o_d_E_sim.png",
+        "formants": "formants/o_d_E_F123.csv",
+        "seg": "seg/o_d_E.seg",
+        "ges": "seg/o_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 346.0,
+        "F2_V1_hz": 704.0,
+        "F3_V1_hz": 2829.0,
+        "F1_V2_hz": 545.0,
+        "F2_V2_hz": 1732.0,
+        "F3_V2_hz": 2430.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2371.0,
+        "delta_F2_hz": 1029.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_O",
+      "V1": "o",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/o_d_O.wav",
+        "tract": "tract/o_d_O.tract",
+        "spectro_simulation": "spectro/o_d_O_sim.png",
+        "formants": "formants/o_d_O_F123.csv",
+        "seg": "seg/o_d_O.seg",
+        "ges": "seg/o_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 346.0,
+        "F2_V1_hz": 704.0,
+        "F3_V1_hz": 2829.0,
+        "F1_V2_hz": 561.0,
+        "F2_V2_hz": 1011.0,
+        "F3_V2_hz": 2536.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2650.0,
+        "delta_F2_hz": 307.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_d_2",
+      "V1": "o",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/o_d_2.wav",
+        "tract": "tract/o_d_2.tract",
+        "spectro_simulation": "spectro/o_d_2_sim.png",
+        "formants": "formants/o_d_2_F123.csv",
+        "seg": "seg/o_d_2.seg",
+        "ges": "seg/o_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 365.0,
+        "F2_V1_hz": 734.0,
+        "F3_V1_hz": 2789.0,
+        "F1_V2_hz": 289.0,
+        "F2_V2_hz": 1782.0,
+        "F3_V2_hz": 2065.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2092.0,
+        "delta_F2_hz": 1048.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_a",
+      "V1": "o",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/o_g_a.wav",
+        "tract": "tract/o_g_a.tract",
+        "spectro_simulation": "spectro/o_g_a_sim.png",
+        "formants": "formants/o_g_a_F123.csv",
+        "seg": "seg/o_g_a.seg",
+        "ges": "seg/o_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 288.0,
+        "F2_V1_hz": 635.0,
+        "F3_V1_hz": 2810.0,
+        "F1_V2_hz": 687.0,
+        "F2_V2_hz": 1161.0,
+        "F3_V2_hz": 2360.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2759.0,
+        "delta_F2_hz": 526.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_e",
+      "V1": "o",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/o_g_e.wav",
+        "tract": "tract/o_g_e.tract",
+        "spectro_simulation": "spectro/o_g_e_sim.png",
+        "formants": "formants/o_g_e_F123.csv",
+        "seg": "seg/o_g_e.seg",
+        "ges": "seg/o_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 326.0,
+        "F2_V2_hz": 2232.0,
+        "F3_V2_hz": 2785.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2845.0,
+        "delta_F2_hz": 1591.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_i",
+      "V1": "o",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/o_g_i.wav",
+        "tract": "tract/o_g_i.tract",
+        "spectro_simulation": "spectro/o_g_i_sim.png",
+        "formants": "formants/o_g_i_F123.csv",
+        "seg": "seg/o_g_i.seg",
+        "ges": "seg/o_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 326.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 211.0,
+        "F2_V2_hz": 2160.0,
+        "F3_V2_hz": 3182.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2208.0,
+        "delta_F2_hz": 1519.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_o",
+      "V1": "o",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/o_g_o.wav",
+        "tract": "tract/o_g_o.tract",
+        "spectro_simulation": "spectro/o_g_o_sim.png",
+        "formants": "formants/o_g_o_F123.csv",
+        "seg": "seg/o_g_o.seg",
+        "ges": "seg/o_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 327.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 261.0,
+        "F2_V2_hz": 622.0,
+        "F3_V2_hz": 3032.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2655.0,
+        "delta_F2_hz": 19.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_u",
+      "V1": "o",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/o_g_u.wav",
+        "tract": "tract/o_g_u.tract",
+        "spectro_simulation": "spectro/o_g_u_sim.png",
+        "formants": "formants/o_g_u_F123.csv",
+        "seg": "seg/o_g_u.seg",
+        "ges": "seg/o_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 327.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 194.0,
+        "F2_V2_hz": 769.0,
+        "F3_V2_hz": 2593.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2426.0,
+        "delta_F2_hz": 128.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_y",
+      "V1": "o",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/o_g_y.wav",
+        "tract": "tract/o_g_y.tract",
+        "spectro_simulation": "spectro/o_g_y_sim.png",
+        "formants": "formants/o_g_y_F123.csv",
+        "seg": "seg/o_g_y.seg",
+        "ges": "seg/o_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 327.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 229.0,
+        "F2_V2_hz": 1711.0,
+        "F3_V2_hz": 2146.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2047.0,
+        "delta_F2_hz": 1070.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_E",
+      "V1": "o",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/o_g_E.wav",
+        "tract": "tract/o_g_E.tract",
+        "spectro_simulation": "spectro/o_g_E_sim.png",
+        "formants": "formants/o_g_E_F123.csv",
+        "seg": "seg/o_g_E.seg",
+        "ges": "seg/o_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 288.0,
+        "F2_V1_hz": 635.0,
+        "F3_V1_hz": 2810.0,
+        "F1_V2_hz": 548.0,
+        "F2_V2_hz": 1733.0,
+        "F3_V2_hz": 2431.0,
+        "F2_min_hz": 526.0,
+        "F2_max_hz": 2812.0,
+        "delta_F2_hz": 1098.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_O",
+      "V1": "o",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/o_g_O.wav",
+        "tract": "tract/o_g_O.tract",
+        "spectro_simulation": "spectro/o_g_O_sim.png",
+        "formants": "formants/o_g_O_F123.csv",
+        "seg": "seg/o_g_O.seg",
+        "ges": "seg/o_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 327.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 556.0,
+        "F2_V2_hz": 961.0,
+        "F3_V2_hz": 2544.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2577.0,
+        "delta_F2_hz": 320.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "o_g_2",
+      "V1": "o",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/o_g_2.wav",
+        "tract": "tract/o_g_2.tract",
+        "spectro_simulation": "spectro/o_g_2_sim.png",
+        "formants": "formants/o_g_2_F123.csv",
+        "seg": "seg/o_g_2.seg",
+        "ges": "seg/o_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 327.0,
+        "F2_V1_hz": 641.0,
+        "F3_V1_hz": 2858.0,
+        "F1_V2_hz": 281.0,
+        "F2_V2_hz": 1758.0,
+        "F3_V2_hz": 2023.0,
+        "F2_min_hz": 584.0,
+        "F2_max_hz": 2195.0,
+        "delta_F2_hz": 1117.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_a",
+      "V1": "u",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/u_b_a.wav",
+        "tract": "tract/u_b_a.tract",
+        "spectro_simulation": "spectro/u_b_a_sim.png",
+        "formants": "formants/u_b_a_F123.csv",
+        "seg": "seg/u_b_a.seg",
+        "ges": "seg/u_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 677.0,
+        "F2_V2_hz": 1159.0,
+        "F3_V2_hz": 2417.0,
+        "F2_min_hz": 686.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 347.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_e",
+      "V1": "u",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/u_b_e.wav",
+        "tract": "tract/u_b_e.tract",
+        "spectro_simulation": "spectro/u_b_e_sim.png",
+        "formants": "formants/u_b_e_F123.csv",
+        "seg": "seg/u_b_e.seg",
+        "ges": "seg/u_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 332.0,
+        "F2_V2_hz": 2238.0,
+        "F3_V2_hz": 2759.0,
+        "F2_min_hz": 758.0,
+        "F2_max_hz": 2641.0,
+        "delta_F2_hz": 1426.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_i",
+      "V1": "u",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/u_b_i.wav",
+        "tract": "tract/u_b_i.tract",
+        "spectro_simulation": "spectro/u_b_i_sim.png",
+        "formants": "formants/u_b_i_F123.csv",
+        "seg": "seg/u_b_i.seg",
+        "ges": "seg/u_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 209.0,
+        "F2_V2_hz": 2167.0,
+        "F3_V2_hz": 3160.0,
+        "F2_min_hz": 758.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 1356.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_o",
+      "V1": "u",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/u_b_o.wav",
+        "tract": "tract/u_b_o.tract",
+        "spectro_simulation": "spectro/u_b_o_sim.png",
+        "formants": "formants/u_b_o_F123.csv",
+        "seg": "seg/u_b_o.seg",
+        "ges": "seg/u_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 246.0,
+        "F2_V2_hz": 620.0,
+        "F3_V2_hz": 2858.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 192.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_u",
+      "V1": "u",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/u_b_u.wav",
+        "tract": "tract/u_b_u.tract",
+        "spectro_simulation": "spectro/u_b_u_sim.png",
+        "formants": "formants/u_b_u_F123.csv",
+        "seg": "seg/u_b_u.seg",
+        "ges": "seg/u_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 188.0,
+        "F2_V2_hz": 724.0,
+        "F3_V2_hz": 2548.0,
+        "F2_min_hz": 717.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 88.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_y",
+      "V1": "u",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/u_b_y.wav",
+        "tract": "tract/u_b_y.tract",
+        "spectro_simulation": "spectro/u_b_y_sim.png",
+        "formants": "formants/u_b_y_F123.csv",
+        "seg": "seg/u_b_y.seg",
+        "ges": "seg/u_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 221.0,
+        "F2_V2_hz": 1708.0,
+        "F3_V2_hz": 2294.0,
+        "F2_min_hz": 758.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 896.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_E",
+      "V1": "u",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/u_b_E.wav",
+        "tract": "tract/u_b_E.tract",
+        "spectro_simulation": "spectro/u_b_E_sim.png",
+        "formants": "formants/u_b_E_F123.csv",
+        "seg": "seg/u_b_E.seg",
+        "ges": "seg/u_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 547.0,
+        "F2_V2_hz": 1726.0,
+        "F3_V2_hz": 2427.0,
+        "F2_min_hz": 758.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 914.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_O",
+      "V1": "u",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/u_b_O.wav",
+        "tract": "tract/u_b_O.tract",
+        "spectro_simulation": "spectro/u_b_O_sim.png",
+        "formants": "formants/u_b_O_F123.csv",
+        "seg": "seg/u_b_O.seg",
+        "ges": "seg/u_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 552.0,
+        "F2_V2_hz": 960.0,
+        "F3_V2_hz": 2570.0,
+        "F2_min_hz": 312.0,
+        "F2_max_hz": 2663.0,
+        "delta_F2_hz": 148.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_b_2",
+      "V1": "u",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/u_b_2.wav",
+        "tract": "tract/u_b_2.tract",
+        "spectro_simulation": "spectro/u_b_2_sim.png",
+        "formants": "formants/u_b_2_F123.csv",
+        "seg": "seg/u_b_2.seg",
+        "ges": "seg/u_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 264.0,
+        "F2_V2_hz": 1740.0,
+        "F3_V2_hz": 2239.0,
+        "F2_min_hz": 758.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 929.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_a",
+      "V1": "u",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/u_d_a.wav",
+        "tract": "tract/u_d_a.tract",
+        "spectro_simulation": "spectro/u_d_a_sim.png",
+        "formants": "formants/u_d_a_F123.csv",
+        "seg": "seg/u_d_a.seg",
+        "ges": "seg/u_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 218.0,
+        "F2_V1_hz": 831.0,
+        "F3_V1_hz": 2584.0,
+        "F1_V2_hz": 683.0,
+        "F2_V2_hz": 1179.0,
+        "F3_V2_hz": 2398.0,
+        "F2_min_hz": 764.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 349.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_e",
+      "V1": "u",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/u_d_e.wav",
+        "tract": "tract/u_d_e.tract",
+        "spectro_simulation": "spectro/u_d_e_sim.png",
+        "formants": "formants/u_d_e_F123.csv",
+        "seg": "seg/u_d_e.seg",
+        "ges": "seg/u_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 225.0,
+        "F2_V1_hz": 846.0,
+        "F3_V1_hz": 2579.0,
+        "F1_V2_hz": 327.0,
+        "F2_V2_hz": 2230.0,
+        "F3_V2_hz": 2781.0,
+        "F2_min_hz": 228.0,
+        "F2_max_hz": 2758.0,
+        "delta_F2_hz": 1384.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_i",
+      "V1": "u",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/u_d_i.wav",
+        "tract": "tract/u_d_i.tract",
+        "spectro_simulation": "spectro/u_d_i_sim.png",
+        "formants": "formants/u_d_i_F123.csv",
+        "seg": "seg/u_d_i.seg",
+        "ges": "seg/u_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 225.0,
+        "F2_V1_hz": 846.0,
+        "F3_V1_hz": 2579.0,
+        "F1_V2_hz": 216.0,
+        "F2_V2_hz": 2145.0,
+        "F3_V2_hz": 3133.0,
+        "F2_min_hz": 341.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 1299.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_o",
+      "V1": "u",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/u_d_o.wav",
+        "tract": "tract/u_d_o.tract",
+        "spectro_simulation": "spectro/u_d_o_sim.png",
+        "formants": "formants/u_d_o_F123.csv",
+        "seg": "seg/u_d_o.seg",
+        "ges": "seg/u_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 225.0,
+        "F2_V1_hz": 846.0,
+        "F3_V1_hz": 2579.0,
+        "F1_V2_hz": 292.0,
+        "F2_V2_hz": 698.0,
+        "F3_V2_hz": 2977.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2659.0,
+        "delta_F2_hz": 148.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_u",
+      "V1": "u",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/u_d_u.wav",
+        "tract": "tract/u_d_u.tract",
+        "spectro_simulation": "spectro/u_d_u_sim.png",
+        "formants": "formants/u_d_u_F123.csv",
+        "seg": "seg/u_d_u.seg",
+        "ges": "seg/u_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 225.0,
+        "F2_V1_hz": 846.0,
+        "F3_V1_hz": 2579.0,
+        "F1_V2_hz": 211.0,
+        "F2_V2_hz": 890.0,
+        "F3_V2_hz": 2528.0,
+        "F2_min_hz": 739.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 44.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_y",
+      "V1": "u",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/u_d_y.wav",
+        "tract": "tract/u_d_y.tract",
+        "spectro_simulation": "spectro/u_d_y_sim.png",
+        "formants": "formants/u_d_y_F123.csv",
+        "seg": "seg/u_d_y.seg",
+        "ges": "seg/u_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 225.0,
+        "F2_V1_hz": 846.0,
+        "F3_V1_hz": 2579.0,
+        "F1_V2_hz": 243.0,
+        "F2_V2_hz": 1771.0,
+        "F3_V2_hz": 2223.0,
+        "F2_min_hz": 764.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 925.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_E",
+      "V1": "u",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/u_d_E.wav",
+        "tract": "tract/u_d_E.tract",
+        "spectro_simulation": "spectro/u_d_E_sim.png",
+        "formants": "formants/u_d_E_F123.csv",
+        "seg": "seg/u_d_E.seg",
+        "ges": "seg/u_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 225.0,
+        "F2_V1_hz": 846.0,
+        "F3_V1_hz": 2579.0,
+        "F1_V2_hz": 545.0,
+        "F2_V2_hz": 1735.0,
+        "F3_V2_hz": 2436.0,
+        "F2_min_hz": 764.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 889.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_O",
+      "V1": "u",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/u_d_O.wav",
+        "tract": "tract/u_d_O.tract",
+        "spectro_simulation": "spectro/u_d_O_sim.png",
+        "formants": "formants/u_d_O_F123.csv",
+        "seg": "seg/u_d_O.seg",
+        "ges": "seg/u_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 218.0,
+        "F2_V1_hz": 831.0,
+        "F3_V1_hz": 2584.0,
+        "F1_V2_hz": 560.0,
+        "F2_V2_hz": 1009.0,
+        "F3_V2_hz": 2537.0,
+        "F2_min_hz": 764.0,
+        "F2_max_hz": 2656.0,
+        "delta_F2_hz": 179.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_d_2",
+      "V1": "u",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/u_d_2.wav",
+        "tract": "tract/u_d_2.tract",
+        "spectro_simulation": "spectro/u_d_2_sim.png",
+        "formants": "formants/u_d_2_F123.csv",
+        "seg": "seg/u_d_2.seg",
+        "ges": "seg/u_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 225.0,
+        "F2_V1_hz": 846.0,
+        "F3_V1_hz": 2579.0,
+        "F1_V2_hz": 291.0,
+        "F2_V2_hz": 1780.0,
+        "F3_V2_hz": 2055.0,
+        "F2_min_hz": 764.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 934.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_a",
+      "V1": "u",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/u_g_a.wav",
+        "tract": "tract/u_g_a.tract",
+        "spectro_simulation": "spectro/u_g_a_sim.png",
+        "formants": "formants/u_g_a_F123.csv",
+        "seg": "seg/u_g_a.seg",
+        "ges": "seg/u_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 687.0,
+        "F2_V2_hz": 1162.0,
+        "F3_V2_hz": 2359.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 350.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_e",
+      "V1": "u",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/u_g_e.wav",
+        "tract": "tract/u_g_e.tract",
+        "spectro_simulation": "spectro/u_g_e_sim.png",
+        "formants": "formants/u_g_e_F123.csv",
+        "seg": "seg/u_g_e.seg",
+        "ges": "seg/u_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 325.0,
+        "F2_V2_hz": 2238.0,
+        "F3_V2_hz": 2792.0,
+        "F2_min_hz": 746.0,
+        "F2_max_hz": 2822.0,
+        "delta_F2_hz": 1426.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_i",
+      "V1": "u",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/u_g_i.wav",
+        "tract": "tract/u_g_i.tract",
+        "spectro_simulation": "spectro/u_g_i_sim.png",
+        "formants": "formants/u_g_i_F123.csv",
+        "seg": "seg/u_g_i.seg",
+        "ges": "seg/u_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 211.0,
+        "F2_V2_hz": 2160.0,
+        "F3_V2_hz": 3179.0,
+        "F2_min_hz": 744.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 1349.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_o",
+      "V1": "u",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/u_g_o.wav",
+        "tract": "tract/u_g_o.tract",
+        "spectro_simulation": "spectro/u_g_o_sim.png",
+        "formants": "formants/u_g_o_F123.csv",
+        "seg": "seg/u_g_o.seg",
+        "ges": "seg/u_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 255.0,
+        "F2_V2_hz": 619.0,
+        "F3_V2_hz": 3018.0,
+        "F2_min_hz": 557.0,
+        "F2_max_hz": 2662.0,
+        "delta_F2_hz": 192.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_u",
+      "V1": "u",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/u_g_u.wav",
+        "tract": "tract/u_g_u.tract",
+        "spectro_simulation": "spectro/u_g_u_sim.png",
+        "formants": "formants/u_g_u_F123.csv",
+        "seg": "seg/u_g_u.seg",
+        "ges": "seg/u_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 187.0,
+        "F2_V2_hz": 740.0,
+        "F3_V2_hz": 2562.0,
+        "F2_min_hz": 724.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 72.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_y",
+      "V1": "u",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/u_g_y.wav",
+        "tract": "tract/u_g_y.tract",
+        "spectro_simulation": "spectro/u_g_y_sim.png",
+        "formants": "formants/u_g_y_F123.csv",
+        "seg": "seg/u_g_y.seg",
+        "ges": "seg/u_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 228.0,
+        "F2_V2_hz": 1710.0,
+        "F3_V2_hz": 2177.0,
+        "F2_min_hz": 746.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 898.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_E",
+      "V1": "u",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/u_g_E.wav",
+        "tract": "tract/u_g_E.tract",
+        "spectro_simulation": "spectro/u_g_E_sim.png",
+        "formants": "formants/u_g_E_F123.csv",
+        "seg": "seg/u_g_E.seg",
+        "ges": "seg/u_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 196.0,
+        "F2_V1_hz": 799.0,
+        "F3_V1_hz": 2583.0,
+        "F1_V2_hz": 549.0,
+        "F2_V2_hz": 1731.0,
+        "F3_V2_hz": 2426.0,
+        "F2_min_hz": 682.0,
+        "F2_max_hz": 2807.0,
+        "delta_F2_hz": 932.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_O",
+      "V1": "u",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/u_g_O.wav",
+        "tract": "tract/u_g_O.tract",
+        "spectro_simulation": "spectro/u_g_O_sim.png",
+        "formants": "formants/u_g_O_F123.csv",
+        "seg": "seg/u_g_O.seg",
+        "ges": "seg/u_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 196.0,
+        "F2_V1_hz": 799.0,
+        "F3_V1_hz": 2583.0,
+        "F1_V2_hz": 556.0,
+        "F2_V2_hz": 961.0,
+        "F3_V2_hz": 2545.0,
+        "F2_min_hz": 746.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 162.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "u_g_2",
+      "V1": "u",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/u_g_2.wav",
+        "tract": "tract/u_g_2.tract",
+        "spectro_simulation": "spectro/u_g_2_sim.png",
+        "formants": "formants/u_g_2_F123.csv",
+        "seg": "seg/u_g_2.seg",
+        "ges": "seg/u_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 213.0,
+        "F2_V1_hz": 812.0,
+        "F3_V1_hz": 2589.0,
+        "F1_V2_hz": 283.0,
+        "F2_V2_hz": 1754.0,
+        "F3_V2_hz": 2015.0,
+        "F2_min_hz": 746.0,
+        "F2_max_hz": 2625.0,
+        "delta_F2_hz": 943.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_a",
+      "V1": "y",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/y_b_a.wav",
+        "tract": "tract/y_b_a.tract",
+        "spectro_simulation": "spectro/y_b_a_sim.png",
+        "formants": "formants/y_b_a_F123.csv",
+        "seg": "seg/y_b_a.seg",
+        "ges": "seg/y_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 677.0,
+        "F2_V2_hz": 1159.0,
+        "F3_V2_hz": 2415.0,
+        "F2_min_hz": 897.0,
+        "F2_max_hz": 2602.0,
+        "delta_F2_hz": 554.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_e",
+      "V1": "y",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/y_b_e.wav",
+        "tract": "tract/y_b_e.tract",
+        "spectro_simulation": "spectro/y_b_e_sim.png",
+        "formants": "formants/y_b_e_F123.csv",
+        "seg": "seg/y_b_e.seg",
+        "ges": "seg/y_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 330.0,
+        "F2_V2_hz": 2242.0,
+        "F3_V2_hz": 2771.0,
+        "F2_min_hz": 851.0,
+        "F2_max_hz": 2649.0,
+        "delta_F2_hz": 528.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_i",
+      "V1": "y",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/y_b_i.wav",
+        "tract": "tract/y_b_i.tract",
+        "spectro_simulation": "spectro/y_b_i_sim.png",
+        "formants": "formants/y_b_i_F123.csv",
+        "seg": "seg/y_b_i.seg",
+        "ges": "seg/y_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 210.0,
+        "F2_V2_hz": 2164.0,
+        "F3_V2_hz": 3162.0,
+        "F2_min_hz": 760.0,
+        "F2_max_hz": 2349.0,
+        "delta_F2_hz": 451.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_o",
+      "V1": "y",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/y_b_o.wav",
+        "tract": "tract/y_b_o.tract",
+        "spectro_simulation": "spectro/y_b_o_sim.png",
+        "formants": "formants/y_b_o_F123.csv",
+        "seg": "seg/y_b_o.seg",
+        "ges": "seg/y_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 250.0,
+        "F2_V2_hz": 625.0,
+        "F3_V2_hz": 2878.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2539.0,
+        "delta_F2_hz": 1088.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_u",
+      "V1": "y",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/y_b_u.wav",
+        "tract": "tract/y_b_u.tract",
+        "spectro_simulation": "spectro/y_b_u_sim.png",
+        "formants": "formants/y_b_u_F123.csv",
+        "seg": "seg/y_b_u.seg",
+        "ges": "seg/y_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 192.0,
+        "F2_V2_hz": 755.0,
+        "F3_V2_hz": 2544.0,
+        "F2_min_hz": 720.0,
+        "F2_max_hz": 2422.0,
+        "delta_F2_hz": 958.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_y",
+      "V1": "y",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/y_b_y.wav",
+        "tract": "tract/y_b_y.tract",
+        "spectro_simulation": "spectro/y_b_y_sim.png",
+        "formants": "formants/y_b_y_F123.csv",
+        "seg": "seg/y_b_y.seg",
+        "ges": "seg/y_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 223.0,
+        "F2_V2_hz": 1712.0,
+        "F3_V2_hz": 2281.0,
+        "F2_min_hz": 1237.0,
+        "F2_max_hz": 2020.0,
+        "delta_F2_hz": 1.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_E",
+      "V1": "y",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/y_b_E.wav",
+        "tract": "tract/y_b_E.tract",
+        "spectro_simulation": "spectro/y_b_E_sim.png",
+        "formants": "formants/y_b_E_F123.csv",
+        "seg": "seg/y_b_E.seg",
+        "ges": "seg/y_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 547.0,
+        "F2_V2_hz": 1724.0,
+        "F3_V2_hz": 2422.0,
+        "F2_min_hz": 1258.0,
+        "F2_max_hz": 2248.0,
+        "delta_F2_hz": 11.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_O",
+      "V1": "y",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/y_b_O.wav",
+        "tract": "tract/y_b_O.tract",
+        "spectro_simulation": "spectro/y_b_O_sim.png",
+        "formants": "formants/y_b_O_F123.csv",
+        "seg": "seg/y_b_O.seg",
+        "ges": "seg/y_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 552.0,
+        "F2_V2_hz": 961.0,
+        "F3_V2_hz": 2571.0,
+        "F2_min_hz": 382.0,
+        "F2_max_hz": 2668.0,
+        "delta_F2_hz": 752.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_b_2",
+      "V1": "y",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/y_b_2.wav",
+        "tract": "tract/y_b_2.tract",
+        "spectro_simulation": "spectro/y_b_2_sim.png",
+        "formants": "formants/y_b_2_F123.csv",
+        "seg": "seg/y_b_2.seg",
+        "ges": "seg/y_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 264.0,
+        "F2_V2_hz": 1744.0,
+        "F3_V2_hz": 2209.0,
+        "F2_min_hz": 1212.0,
+        "F2_max_hz": 2896.0,
+        "delta_F2_hz": 31.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_a",
+      "V1": "y",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/y_d_a.wav",
+        "tract": "tract/y_d_a.tract",
+        "spectro_simulation": "spectro/y_d_a_sim.png",
+        "formants": "formants/y_d_a_F123.csv",
+        "seg": "seg/y_d_a.seg",
+        "ges": "seg/y_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 683.0,
+        "F2_V2_hz": 1181.0,
+        "F3_V2_hz": 2396.0,
+        "F2_min_hz": 946.0,
+        "F2_max_hz": 2330.0,
+        "delta_F2_hz": 532.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_e",
+      "V1": "y",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/y_d_e.wav",
+        "tract": "tract/y_d_e.tract",
+        "spectro_simulation": "spectro/y_d_e_sim.png",
+        "formants": "formants/y_d_e_F123.csv",
+        "seg": "seg/y_d_e.seg",
+        "ges": "seg/y_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 323.0,
+        "F2_V2_hz": 2232.0,
+        "F3_V2_hz": 2791.0,
+        "F2_min_hz": 1215.0,
+        "F2_max_hz": 2739.0,
+        "delta_F2_hz": 519.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_i",
+      "V1": "y",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/y_d_i.wav",
+        "tract": "tract/y_d_i.tract",
+        "spectro_simulation": "spectro/y_d_i_sim.png",
+        "formants": "formants/y_d_i_F123.csv",
+        "seg": "seg/y_d_i.seg",
+        "ges": "seg/y_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 214.0,
+        "F2_V2_hz": 2148.0,
+        "F3_V2_hz": 3156.0,
+        "F2_min_hz": 562.0,
+        "F2_max_hz": 2274.0,
+        "delta_F2_hz": 435.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_o",
+      "V1": "y",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/y_d_o.wav",
+        "tract": "tract/y_d_o.tract",
+        "spectro_simulation": "spectro/y_d_o_sim.png",
+        "formants": "formants/y_d_o_F123.csv",
+        "seg": "seg/y_d_o.seg",
+        "ges": "seg/y_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 283.0,
+        "F2_V2_hz": 699.0,
+        "F3_V2_hz": 2991.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2659.0,
+        "delta_F2_hz": 1014.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_u",
+      "V1": "y",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/y_d_u.wav",
+        "tract": "tract/y_d_u.tract",
+        "spectro_simulation": "spectro/y_d_u_sim.png",
+        "formants": "formants/y_d_u_F123.csv",
+        "seg": "seg/y_d_u.seg",
+        "ges": "seg/y_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 214.0,
+        "F2_V2_hz": 885.0,
+        "F3_V2_hz": 2548.0,
+        "F2_min_hz": 710.0,
+        "F2_max_hz": 2399.0,
+        "delta_F2_hz": 828.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_y",
+      "V1": "y",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/y_d_y.wav",
+        "tract": "tract/y_d_y.tract",
+        "spectro_simulation": "spectro/y_d_y_sim.png",
+        "formants": "formants/y_d_y_F123.csv",
+        "seg": "seg/y_d_y.seg",
+        "ges": "seg/y_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 246.0,
+        "F2_V2_hz": 1773.0,
+        "F3_V2_hz": 2241.0,
+        "F2_min_hz": 386.0,
+        "F2_max_hz": 2046.0,
+        "delta_F2_hz": 60.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_E",
+      "V1": "y",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/y_d_E.wav",
+        "tract": "tract/y_d_E.tract",
+        "spectro_simulation": "spectro/y_d_E_sim.png",
+        "formants": "formants/y_d_E_F123.csv",
+        "seg": "seg/y_d_E.seg",
+        "ges": "seg/y_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 545.0,
+        "F2_V2_hz": 1734.0,
+        "F3_V2_hz": 2435.0,
+        "F2_min_hz": 1560.0,
+        "F2_max_hz": 3276.0,
+        "delta_F2_hz": 21.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_O",
+      "V1": "y",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/y_d_O.wav",
+        "tract": "tract/y_d_O.tract",
+        "spectro_simulation": "spectro/y_d_O_sim.png",
+        "formants": "formants/y_d_O_F123.csv",
+        "seg": "seg/y_d_O.seg",
+        "ges": "seg/y_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 560.0,
+        "F2_V2_hz": 1012.0,
+        "F3_V2_hz": 2533.0,
+        "F2_min_hz": 894.0,
+        "F2_max_hz": 2673.0,
+        "delta_F2_hz": 701.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_d_2",
+      "V1": "y",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/y_d_2.wav",
+        "tract": "tract/y_d_2.tract",
+        "spectro_simulation": "spectro/y_d_2_sim.png",
+        "formants": "formants/y_d_2_F123.csv",
+        "seg": "seg/y_d_2.seg",
+        "ges": "seg/y_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 296.0,
+        "F2_V2_hz": 1782.0,
+        "F3_V2_hz": 2094.0,
+        "F2_min_hz": 1491.0,
+        "F2_max_hz": 2901.0,
+        "delta_F2_hz": 68.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_a",
+      "V1": "y",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/y_g_a.wav",
+        "tract": "tract/y_g_a.tract",
+        "spectro_simulation": "spectro/y_g_a_sim.png",
+        "formants": "formants/y_g_a_F123.csv",
+        "seg": "seg/y_g_a.seg",
+        "ges": "seg/y_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 687.0,
+        "F2_V2_hz": 1161.0,
+        "F3_V2_hz": 2358.0,
+        "F2_min_hz": 951.0,
+        "F2_max_hz": 2733.0,
+        "delta_F2_hz": 552.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_e",
+      "V1": "y",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/y_g_e.wav",
+        "tract": "tract/y_g_e.tract",
+        "spectro_simulation": "spectro/y_g_e_sim.png",
+        "formants": "formants/y_g_e_F123.csv",
+        "seg": "seg/y_g_e.seg",
+        "ges": "seg/y_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 319.0,
+        "F2_V2_hz": 2246.0,
+        "F3_V2_hz": 2802.0,
+        "F2_min_hz": 380.0,
+        "F2_max_hz": 2712.0,
+        "delta_F2_hz": 533.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_i",
+      "V1": "y",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/y_g_i.wav",
+        "tract": "tract/y_g_i.tract",
+        "spectro_simulation": "spectro/y_g_i_sim.png",
+        "formants": "formants/y_g_i_F123.csv",
+        "seg": "seg/y_g_i.seg",
+        "ges": "seg/y_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 211.0,
+        "F2_V2_hz": 2162.0,
+        "F3_V2_hz": 3189.0,
+        "F2_min_hz": 1112.0,
+        "F2_max_hz": 2726.0,
+        "delta_F2_hz": 449.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_o",
+      "V1": "y",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/y_g_o.wav",
+        "tract": "tract/y_g_o.tract",
+        "spectro_simulation": "spectro/y_g_o_sim.png",
+        "formants": "formants/y_g_o_F123.csv",
+        "seg": "seg/y_g_o.seg",
+        "ges": "seg/y_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 257.0,
+        "F2_V2_hz": 618.0,
+        "F3_V2_hz": 3043.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2673.0,
+        "delta_F2_hz": 1095.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_u",
+      "V1": "y",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/y_g_u.wav",
+        "tract": "tract/y_g_u.tract",
+        "spectro_simulation": "spectro/y_g_u_sim.png",
+        "formants": "formants/y_g_u_F123.csv",
+        "seg": "seg/y_g_u.seg",
+        "ges": "seg/y_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 185.0,
+        "F2_V2_hz": 720.0,
+        "F3_V2_hz": 2570.0,
+        "F2_min_hz": 720.0,
+        "F2_max_hz": 2432.0,
+        "delta_F2_hz": 993.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_y",
+      "V1": "y",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/y_g_y.wav",
+        "tract": "tract/y_g_y.tract",
+        "spectro_simulation": "spectro/y_g_y_sim.png",
+        "formants": "formants/y_g_y_F123.csv",
+        "seg": "seg/y_g_y.seg",
+        "ges": "seg/y_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 230.0,
+        "F2_V2_hz": 1721.0,
+        "F3_V2_hz": 2157.0,
+        "F2_min_hz": 1437.0,
+        "F2_max_hz": 2024.0,
+        "delta_F2_hz": 8.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_E",
+      "V1": "y",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/y_g_E.wav",
+        "tract": "tract/y_g_E.tract",
+        "spectro_simulation": "spectro/y_g_E_sim.png",
+        "formants": "formants/y_g_E_F123.csv",
+        "seg": "seg/y_g_E.seg",
+        "ges": "seg/y_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 223.0,
+        "F2_V1_hz": 1708.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 549.0,
+        "F2_V2_hz": 1733.0,
+        "F3_V2_hz": 2432.0,
+        "F2_min_hz": 989.0,
+        "F2_max_hz": 2807.0,
+        "delta_F2_hz": 26.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_O",
+      "V1": "y",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/y_g_O.wav",
+        "tract": "tract/y_g_O.tract",
+        "spectro_simulation": "spectro/y_g_O_sim.png",
+        "formants": "formants/y_g_O_F123.csv",
+        "seg": "seg/y_g_O.seg",
+        "ges": "seg/y_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 223.0,
+        "F2_V1_hz": 1708.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 556.0,
+        "F2_V2_hz": 961.0,
+        "F3_V2_hz": 2554.0,
+        "F2_min_hz": 897.0,
+        "F2_max_hz": 2574.0,
+        "delta_F2_hz": 747.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "y_g_2",
+      "V1": "y",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/y_g_2.wav",
+        "tract": "tract/y_g_2.tract",
+        "spectro_simulation": "spectro/y_g_2_sim.png",
+        "formants": "formants/y_g_2_F123.csv",
+        "seg": "seg/y_g_2.seg",
+        "ges": "seg/y_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 220.0,
+        "F2_V1_hz": 1713.0,
+        "F3_V1_hz": 2290.0,
+        "F1_V2_hz": 280.0,
+        "F2_V2_hz": 1763.0,
+        "F3_V2_hz": 2024.0,
+        "F2_min_hz": 1390.0,
+        "F2_max_hz": 2195.0,
+        "delta_F2_hz": 50.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_a",
+      "V1": "E",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/E_b_a.wav",
+        "tract": "tract/E_b_a.tract",
+        "spectro_simulation": "spectro/E_b_a_sim.png",
+        "formants": "formants/E_b_a_F123.csv",
+        "seg": "seg/E_b_a.seg",
+        "ges": "seg/E_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 677.0,
+        "F2_V2_hz": 1158.0,
+        "F3_V2_hz": 2416.0,
+        "F2_min_hz": 948.0,
+        "F2_max_hz": 2536.0,
+        "delta_F2_hz": 576.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_e",
+      "V1": "E",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/E_b_e.wav",
+        "tract": "tract/E_b_e.tract",
+        "spectro_simulation": "spectro/E_b_e_sim.png",
+        "formants": "formants/E_b_e_F123.csv",
+        "seg": "seg/E_b_e.seg",
+        "ges": "seg/E_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 333.0,
+        "F2_V2_hz": 2230.0,
+        "F3_V2_hz": 2757.0,
+        "F2_min_hz": 579.0,
+        "F2_max_hz": 2653.0,
+        "delta_F2_hz": 496.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_i",
+      "V1": "E",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/E_b_i.wav",
+        "tract": "tract/E_b_i.tract",
+        "spectro_simulation": "spectro/E_b_i_sim.png",
+        "formants": "formants/E_b_i_F123.csv",
+        "seg": "seg/E_b_i.seg",
+        "ges": "seg/E_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 218.0,
+        "F2_V2_hz": 2150.0,
+        "F3_V2_hz": 3080.0,
+        "F2_min_hz": 1219.0,
+        "F2_max_hz": 2349.0,
+        "delta_F2_hz": 416.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_o",
+      "V1": "E",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/E_b_o.wav",
+        "tract": "tract/E_b_o.tract",
+        "spectro_simulation": "spectro/E_b_o_sim.png",
+        "formants": "formants/E_b_o_F123.csv",
+        "seg": "seg/E_b_o.seg",
+        "ges": "seg/E_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 260.0,
+        "F2_V2_hz": 639.0,
+        "F3_V2_hz": 2996.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2571.0,
+        "delta_F2_hz": 1095.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_u",
+      "V1": "E",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/E_b_u.wav",
+        "tract": "tract/E_b_u.tract",
+        "spectro_simulation": "spectro/E_b_u_sim.png",
+        "formants": "formants/E_b_u_F123.csv",
+        "seg": "seg/E_b_u.seg",
+        "ges": "seg/E_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 198.0,
+        "F2_V2_hz": 790.0,
+        "F3_V2_hz": 2580.0,
+        "F2_min_hz": 728.0,
+        "F2_max_hz": 2371.0,
+        "delta_F2_hz": 944.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_y",
+      "V1": "E",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/E_b_y.wav",
+        "tract": "tract/E_b_y.tract",
+        "spectro_simulation": "spectro/E_b_y_sim.png",
+        "formants": "formants/E_b_y_F123.csv",
+        "seg": "seg/E_b_y.seg",
+        "ges": "seg/E_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 233.0,
+        "F2_V2_hz": 1695.0,
+        "F3_V2_hz": 2201.0,
+        "F2_min_hz": 1247.0,
+        "F2_max_hz": 2041.0,
+        "delta_F2_hz": 39.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_E",
+      "V1": "E",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/E_b_E.wav",
+        "tract": "tract/E_b_E.tract",
+        "spectro_simulation": "spectro/E_b_E_sim.png",
+        "formants": "formants/E_b_E_F123.csv",
+        "seg": "seg/E_b_E.seg",
+        "ges": "seg/E_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 547.0,
+        "F2_V2_hz": 1727.0,
+        "F3_V2_hz": 2428.0,
+        "F2_min_hz": 1224.0,
+        "F2_max_hz": 2484.0,
+        "delta_F2_hz": 7.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_O",
+      "V1": "E",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/E_b_O.wav",
+        "tract": "tract/E_b_O.tract",
+        "spectro_simulation": "spectro/E_b_O_sim.png",
+        "formants": "formants/E_b_O_F123.csv",
+        "seg": "seg/E_b_O.seg",
+        "ges": "seg/E_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 552.0,
+        "F2_V2_hz": 961.0,
+        "F3_V2_hz": 2586.0,
+        "F2_min_hz": 125.0,
+        "F2_max_hz": 2664.0,
+        "delta_F2_hz": 773.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_b_2",
+      "V1": "E",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/E_b_2.wav",
+        "tract": "tract/E_b_2.tract",
+        "spectro_simulation": "spectro/E_b_2_sim.png",
+        "formants": "formants/E_b_2_F123.csv",
+        "seg": "seg/E_b_2.seg",
+        "ges": "seg/E_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1734.0,
+        "F3_V1_hz": 2411.0,
+        "F1_V2_hz": 296.0,
+        "F2_V2_hz": 1695.0,
+        "F3_V2_hz": 2075.0,
+        "F2_min_hz": 1252.0,
+        "F2_max_hz": 2257.0,
+        "delta_F2_hz": 39.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_a",
+      "V1": "E",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/E_d_a.wav",
+        "tract": "tract/E_d_a.tract",
+        "spectro_simulation": "spectro/E_d_a_sim.png",
+        "formants": "formants/E_d_a_F123.csv",
+        "seg": "seg/E_d_a.seg",
+        "ges": "seg/E_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 683.0,
+        "F2_V2_hz": 1179.0,
+        "F3_V2_hz": 2397.0,
+        "F2_min_hz": 948.0,
+        "F2_max_hz": 2342.0,
+        "delta_F2_hz": 562.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_e",
+      "V1": "E",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/E_d_e.wav",
+        "tract": "tract/E_d_e.tract",
+        "spectro_simulation": "spectro/E_d_e_sim.png",
+        "formants": "formants/E_d_e_F123.csv",
+        "seg": "seg/E_d_e.seg",
+        "ges": "seg/E_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 326.0,
+        "F2_V2_hz": 2234.0,
+        "F3_V2_hz": 2790.0,
+        "F2_min_hz": 116.0,
+        "F2_max_hz": 2626.0,
+        "delta_F2_hz": 494.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_i",
+      "V1": "E",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/E_d_i.wav",
+        "tract": "tract/E_d_i.tract",
+        "spectro_simulation": "spectro/E_d_i_sim.png",
+        "formants": "formants/E_d_i_F123.csv",
+        "seg": "seg/E_d_i.seg",
+        "ges": "seg/E_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 222.0,
+        "F2_V2_hz": 2160.0,
+        "F3_V2_hz": 3157.0,
+        "F2_min_hz": 514.0,
+        "F2_max_hz": 2257.0,
+        "delta_F2_hz": 420.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_o",
+      "V1": "E",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/E_d_o.wav",
+        "tract": "tract/E_d_o.tract",
+        "spectro_simulation": "spectro/E_d_o_sim.png",
+        "formants": "formants/E_d_o_F123.csv",
+        "seg": "seg/E_d_o.seg",
+        "ges": "seg/E_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 290.0,
+        "F2_V2_hz": 702.0,
+        "F3_V2_hz": 2997.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2651.0,
+        "delta_F2_hz": 1038.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_u",
+      "V1": "E",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/E_d_u.wav",
+        "tract": "tract/E_d_u.tract",
+        "spectro_simulation": "spectro/E_d_u_sim.png",
+        "formants": "formants/E_d_u_F123.csv",
+        "seg": "seg/E_d_u.seg",
+        "ges": "seg/E_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 219.0,
+        "F2_V2_hz": 920.0,
+        "F3_V2_hz": 2553.0,
+        "F2_min_hz": 718.0,
+        "F2_max_hz": 2435.0,
+        "delta_F2_hz": 821.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_y",
+      "V1": "E",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/E_d_y.wav",
+        "tract": "tract/E_d_y.tract",
+        "spectro_simulation": "spectro/E_d_y_sim.png",
+        "formants": "formants/E_d_y_F123.csv",
+        "seg": "seg/E_d_y.seg",
+        "ges": "seg/E_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 250.0,
+        "F2_V2_hz": 1770.0,
+        "F3_V2_hz": 2221.0,
+        "F2_min_hz": 1415.0,
+        "F2_max_hz": 2039.0,
+        "delta_F2_hz": 30.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_E",
+      "V1": "E",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/E_d_E.wav",
+        "tract": "tract/E_d_E.tract",
+        "spectro_simulation": "spectro/E_d_E_sim.png",
+        "formants": "formants/E_d_E_F123.csv",
+        "seg": "seg/E_d_E.seg",
+        "ges": "seg/E_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 546.0,
+        "F2_V2_hz": 1733.0,
+        "F3_V2_hz": 2434.0,
+        "F2_min_hz": 518.0,
+        "F2_max_hz": 2318.0,
+        "delta_F2_hz": 7.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_O",
+      "V1": "E",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/E_d_O.wav",
+        "tract": "tract/E_d_O.tract",
+        "spectro_simulation": "spectro/E_d_O_sim.png",
+        "formants": "formants/E_d_O_F123.csv",
+        "seg": "seg/E_d_O.seg",
+        "ges": "seg/E_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 561.0,
+        "F2_V2_hz": 1005.0,
+        "F3_V2_hz": 2532.0,
+        "F2_min_hz": 897.0,
+        "F2_max_hz": 2728.0,
+        "delta_F2_hz": 735.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_d_2",
+      "V1": "E",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/E_d_2.wav",
+        "tract": "tract/E_d_2.tract",
+        "spectro_simulation": "spectro/E_d_2_sim.png",
+        "formants": "formants/E_d_2_F123.csv",
+        "seg": "seg/E_d_2.seg",
+        "ges": "seg/E_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2415.0,
+        "F1_V2_hz": 294.0,
+        "F2_V2_hz": 1780.0,
+        "F3_V2_hz": 2057.0,
+        "F2_min_hz": 1466.0,
+        "F2_max_hz": 2152.0,
+        "delta_F2_hz": 40.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_a",
+      "V1": "E",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/E_g_a.wav",
+        "tract": "tract/E_g_a.tract",
+        "spectro_simulation": "spectro/E_g_a_sim.png",
+        "formants": "formants/E_g_a_F123.csv",
+        "seg": "seg/E_g_a.seg",
+        "ges": "seg/E_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1786.0,
+        "F3_V1_hz": 2504.0,
+        "F1_V2_hz": 687.0,
+        "F2_V2_hz": 1160.0,
+        "F3_V2_hz": 2360.0,
+        "F2_min_hz": 948.0,
+        "F2_max_hz": 3119.0,
+        "delta_F2_hz": 625.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_e",
+      "V1": "E",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/E_g_e.wav",
+        "tract": "tract/E_g_e.tract",
+        "spectro_simulation": "spectro/E_g_e_sim.png",
+        "formants": "formants/E_g_e_F123.csv",
+        "seg": "seg/E_g_e.seg",
+        "ges": "seg/E_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2413.0,
+        "F1_V2_hz": 327.0,
+        "F2_V2_hz": 2234.0,
+        "F3_V2_hz": 2786.0,
+        "F2_min_hz": 265.0,
+        "F2_max_hz": 2933.0,
+        "delta_F2_hz": 493.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_i",
+      "V1": "E",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/E_g_i.wav",
+        "tract": "tract/E_g_i.tract",
+        "spectro_simulation": "spectro/E_g_i_sim.png",
+        "formants": "formants/E_g_i_F123.csv",
+        "seg": "seg/E_g_i.seg",
+        "ges": "seg/E_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2413.0,
+        "F1_V2_hz": 210.0,
+        "F2_V2_hz": 2163.0,
+        "F3_V2_hz": 3186.0,
+        "F2_min_hz": 939.0,
+        "F2_max_hz": 2270.0,
+        "delta_F2_hz": 423.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_o",
+      "V1": "E",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/E_g_o.wav",
+        "tract": "tract/E_g_o.tract",
+        "spectro_simulation": "spectro/E_g_o_sim.png",
+        "formants": "formants/E_g_o_F123.csv",
+        "seg": "seg/E_g_o.seg",
+        "ges": "seg/E_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1786.0,
+        "F3_V1_hz": 2504.0,
+        "F1_V2_hz": 250.0,
+        "F2_V2_hz": 618.0,
+        "F3_V2_hz": 3039.0,
+        "F2_min_hz": 557.0,
+        "F2_max_hz": 2668.0,
+        "delta_F2_hz": 1168.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_u",
+      "V1": "E",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/E_g_u.wav",
+        "tract": "tract/E_g_u.tract",
+        "spectro_simulation": "spectro/E_g_u_sim.png",
+        "formants": "formants/E_g_u_F123.csv",
+        "seg": "seg/E_g_u.seg",
+        "ges": "seg/E_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2413.0,
+        "F1_V2_hz": 190.0,
+        "F2_V2_hz": 761.0,
+        "F3_V2_hz": 2590.0,
+        "F2_min_hz": 734.0,
+        "F2_max_hz": 2692.0,
+        "delta_F2_hz": 979.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_y",
+      "V1": "E",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/E_g_y.wav",
+        "tract": "tract/E_g_y.tract",
+        "spectro_simulation": "spectro/E_g_y_sim.png",
+        "formants": "formants/E_g_y_F123.csv",
+        "seg": "seg/E_g_y.seg",
+        "ges": "seg/E_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2413.0,
+        "F1_V2_hz": 228.0,
+        "F2_V2_hz": 1733.0,
+        "F3_V2_hz": 2163.0,
+        "F2_min_hz": 885.0,
+        "F2_max_hz": 2024.0,
+        "delta_F2_hz": 7.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_E",
+      "V1": "E",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/E_g_E.wav",
+        "tract": "tract/E_g_E.tract",
+        "spectro_simulation": "spectro/E_g_E_sim.png",
+        "formants": "formants/E_g_E_F123.csv",
+        "seg": "seg/E_g_E.seg",
+        "ges": "seg/E_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2413.0,
+        "F1_V2_hz": 549.0,
+        "F2_V2_hz": 1735.0,
+        "F3_V2_hz": 2433.0,
+        "F2_min_hz": 474.0,
+        "F2_max_hz": 2807.0,
+        "delta_F2_hz": 6.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_O",
+      "V1": "E",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/E_g_O.wav",
+        "tract": "tract/E_g_O.tract",
+        "spectro_simulation": "spectro/E_g_O_sim.png",
+        "formants": "formants/E_g_O_F123.csv",
+        "seg": "seg/E_g_O.seg",
+        "ges": "seg/E_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1786.0,
+        "F3_V1_hz": 2504.0,
+        "F1_V2_hz": 557.0,
+        "F2_V2_hz": 962.0,
+        "F3_V2_hz": 2537.0,
+        "F2_min_hz": 620.0,
+        "F2_max_hz": 2589.0,
+        "delta_F2_hz": 824.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "E_g_2",
+      "V1": "E",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/E_g_2.wav",
+        "tract": "tract/E_g_2.tract",
+        "spectro_simulation": "spectro/E_g_2_sim.png",
+        "formants": "formants/E_g_2_F123.csv",
+        "seg": "seg/E_g_2.seg",
+        "ges": "seg/E_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 533.0,
+        "F2_V1_hz": 1740.0,
+        "F3_V1_hz": 2413.0,
+        "F1_V2_hz": 280.0,
+        "F2_V2_hz": 1765.0,
+        "F3_V2_hz": 2016.0,
+        "F2_min_hz": 923.0,
+        "F2_max_hz": 2195.0,
+        "delta_F2_hz": 24.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_a",
+      "V1": "O",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/O_b_a.wav",
+        "tract": "tract/O_b_a.tract",
+        "spectro_simulation": "spectro/O_b_a_sim.png",
+        "formants": "formants/O_b_a_F123.csv",
+        "seg": "seg/O_b_a.seg",
+        "ges": "seg/O_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 676.0,
+        "F2_V2_hz": 1157.0,
+        "F3_V2_hz": 2415.0,
+        "F2_min_hz": 707.0,
+        "F2_max_hz": 2337.0,
+        "delta_F2_hz": 211.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_e",
+      "V1": "O",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/O_b_e.wav",
+        "tract": "tract/O_b_e.tract",
+        "spectro_simulation": "spectro/O_b_e_sim.png",
+        "formants": "formants/O_b_e_F123.csv",
+        "seg": "seg/O_b_e.seg",
+        "ges": "seg/O_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 332.0,
+        "F2_V2_hz": 2240.0,
+        "F3_V2_hz": 2764.0,
+        "F2_min_hz": 395.0,
+        "F2_max_hz": 2656.0,
+        "delta_F2_hz": 1294.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_i",
+      "V1": "O",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/O_b_i.wav",
+        "tract": "tract/O_b_i.tract",
+        "spectro_simulation": "spectro/O_b_i_sim.png",
+        "formants": "formants/O_b_i_F123.csv",
+        "seg": "seg/O_b_i.seg",
+        "ges": "seg/O_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 219.0,
+        "F2_V2_hz": 2150.0,
+        "F3_V2_hz": 3072.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2349.0,
+        "delta_F2_hz": 1204.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_o",
+      "V1": "O",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/O_b_o.wav",
+        "tract": "tract/O_b_o.tract",
+        "spectro_simulation": "spectro/O_b_o_sim.png",
+        "formants": "formants/O_b_o_F123.csv",
+        "seg": "seg/O_b_o.seg",
+        "ges": "seg/O_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 273.0,
+        "F2_V2_hz": 643.0,
+        "F3_V2_hz": 2998.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2540.0,
+        "delta_F2_hz": 303.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_u",
+      "V1": "O",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/O_b_u.wav",
+        "tract": "tract/O_b_u.tract",
+        "spectro_simulation": "spectro/O_b_u_sim.png",
+        "formants": "formants/O_b_u_F123.csv",
+        "seg": "seg/O_b_u.seg",
+        "ges": "seg/O_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 195.0,
+        "F2_V2_hz": 756.0,
+        "F3_V2_hz": 2588.0,
+        "F2_min_hz": 723.0,
+        "F2_max_hz": 2474.0,
+        "delta_F2_hz": 190.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_y",
+      "V1": "O",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/O_b_y.wav",
+        "tract": "tract/O_b_y.tract",
+        "spectro_simulation": "spectro/O_b_y_sim.png",
+        "formants": "formants/O_b_y_F123.csv",
+        "seg": "seg/O_b_y.seg",
+        "ges": "seg/O_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 245.0,
+        "F2_V2_hz": 1680.0,
+        "F3_V2_hz": 2182.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2005.0,
+        "delta_F2_hz": 734.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_E",
+      "V1": "O",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/O_b_E.wav",
+        "tract": "tract/O_b_E.tract",
+        "spectro_simulation": "spectro/O_b_E_sim.png",
+        "formants": "formants/O_b_E_F123.csv",
+        "seg": "seg/O_b_E.seg",
+        "ges": "seg/O_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 547.0,
+        "F2_V2_hz": 1727.0,
+        "F3_V2_hz": 2429.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2484.0,
+        "delta_F2_hz": 781.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_O",
+      "V1": "O",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/O_b_O.wav",
+        "tract": "tract/O_b_O.tract",
+        "spectro_simulation": "spectro/O_b_O_sim.png",
+        "formants": "formants/O_b_O_F123.csv",
+        "seg": "seg/O_b_O.seg",
+        "ges": "seg/O_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 551.0,
+        "F2_V2_hz": 960.0,
+        "F3_V2_hz": 2594.0,
+        "F2_min_hz": 703.0,
+        "F2_max_hz": 2656.0,
+        "delta_F2_hz": 14.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_b_2",
+      "V1": "O",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/O_b_2.wav",
+        "tract": "tract/O_b_2.tract",
+        "spectro_simulation": "spectro/O_b_2_sim.png",
+        "formants": "formants/O_b_2_F123.csv",
+        "seg": "seg/O_b_2.seg",
+        "ges": "seg/O_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 299.0,
+        "F2_V2_hz": 1692.0,
+        "F3_V2_hz": 2076.0,
+        "F2_min_hz": 252.0,
+        "F2_max_hz": 2287.0,
+        "delta_F2_hz": 746.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_a",
+      "V1": "O",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/O_d_a.wav",
+        "tract": "tract/O_d_a.tract",
+        "spectro_simulation": "spectro/O_d_a_sim.png",
+        "formants": "formants/O_d_a_F123.csv",
+        "seg": "seg/O_d_a.seg",
+        "ges": "seg/O_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 683.0,
+        "F2_V2_hz": 1179.0,
+        "F3_V2_hz": 2398.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2341.0,
+        "delta_F2_hz": 232.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_e",
+      "V1": "O",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/O_d_e.wav",
+        "tract": "tract/O_d_e.tract",
+        "spectro_simulation": "spectro/O_d_e_sim.png",
+        "formants": "formants/O_d_e_F123.csv",
+        "seg": "seg/O_d_e.seg",
+        "ges": "seg/O_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 330.0,
+        "F2_V2_hz": 2226.0,
+        "F3_V2_hz": 2777.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2564.0,
+        "delta_F2_hz": 1280.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_i",
+      "V1": "O",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/O_d_i.wav",
+        "tract": "tract/O_d_i.tract",
+        "spectro_simulation": "spectro/O_d_i_sim.png",
+        "formants": "formants/O_d_i_F123.csv",
+        "seg": "seg/O_d_i.seg",
+        "ges": "seg/O_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 222.0,
+        "F2_V2_hz": 2160.0,
+        "F3_V2_hz": 3151.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2214.0,
+        "delta_F2_hz": 1214.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_o",
+      "V1": "O",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/O_d_o.wav",
+        "tract": "tract/O_d_o.tract",
+        "spectro_simulation": "spectro/O_d_o_sim.png",
+        "formants": "formants/O_d_o_F123.csv",
+        "seg": "seg/O_d_o.seg",
+        "ges": "seg/O_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 297.0,
+        "F2_V2_hz": 701.0,
+        "F3_V2_hz": 3000.0,
+        "F2_min_hz": 556.0,
+        "F2_max_hz": 2658.0,
+        "delta_F2_hz": 245.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_u",
+      "V1": "O",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/O_d_u.wav",
+        "tract": "tract/O_d_u.tract",
+        "spectro_simulation": "spectro/O_d_u_sim.png",
+        "formants": "formants/O_d_u_F123.csv",
+        "seg": "seg/O_d_u.seg",
+        "ges": "seg/O_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 216.0,
+        "F2_V2_hz": 898.0,
+        "F3_V2_hz": 2534.0,
+        "F2_min_hz": 721.0,
+        "F2_max_hz": 2435.0,
+        "delta_F2_hz": 48.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_y",
+      "V1": "O",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/O_d_y.wav",
+        "tract": "tract/O_d_y.tract",
+        "spectro_simulation": "spectro/O_d_y_sim.png",
+        "formants": "formants/O_d_y_F123.csv",
+        "seg": "seg/O_d_y.seg",
+        "ges": "seg/O_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 256.0,
+        "F2_V2_hz": 1767.0,
+        "F3_V2_hz": 2203.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2042.0,
+        "delta_F2_hz": 821.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_E",
+      "V1": "O",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/O_d_E.wav",
+        "tract": "tract/O_d_E.tract",
+        "spectro_simulation": "spectro/O_d_E_sim.png",
+        "formants": "formants/O_d_E_F123.csv",
+        "seg": "seg/O_d_E.seg",
+        "ges": "seg/O_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 546.0,
+        "F2_V2_hz": 1731.0,
+        "F3_V2_hz": 2429.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2314.0,
+        "delta_F2_hz": 785.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_O",
+      "V1": "O",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/O_d_O.wav",
+        "tract": "tract/O_d_O.tract",
+        "spectro_simulation": "spectro/O_d_O_sim.png",
+        "formants": "formants/O_d_O_F123.csv",
+        "seg": "seg/O_d_O.seg",
+        "ges": "seg/O_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 561.0,
+        "F2_V2_hz": 1004.0,
+        "F3_V2_hz": 2544.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2796.0,
+        "delta_F2_hz": 58.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_d_2",
+      "V1": "O",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/O_d_2.wav",
+        "tract": "tract/O_d_2.tract",
+        "spectro_simulation": "spectro/O_d_2_sim.png",
+        "formants": "formants/O_d_2_F123.csv",
+        "seg": "seg/O_d_2.seg",
+        "ges": "seg/O_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 534.0,
+        "F2_V1_hz": 946.0,
+        "F3_V1_hz": 2696.0,
+        "F1_V2_hz": 302.0,
+        "F2_V2_hz": 1773.0,
+        "F3_V2_hz": 2050.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2152.0,
+        "delta_F2_hz": 827.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_a",
+      "V1": "O",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/O_g_a.wav",
+        "tract": "tract/O_g_a.tract",
+        "spectro_simulation": "spectro/O_g_a_sim.png",
+        "formants": "formants/O_g_a_F123.csv",
+        "seg": "seg/O_g_a.seg",
+        "ges": "seg/O_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2615.0,
+        "F1_V2_hz": 688.0,
+        "F2_V2_hz": 1159.0,
+        "F3_V2_hz": 2360.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2732.0,
+        "delta_F2_hz": 215.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_e",
+      "V1": "O",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/O_g_e.wav",
+        "tract": "tract/O_g_e.tract",
+        "spectro_simulation": "spectro/O_g_e_sim.png",
+        "formants": "formants/O_g_e_F123.csv",
+        "seg": "seg/O_g_e.seg",
+        "ges": "seg/O_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2614.0,
+        "F1_V2_hz": 321.0,
+        "F2_V2_hz": 2246.0,
+        "F3_V2_hz": 2798.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2915.0,
+        "delta_F2_hz": 1301.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_i",
+      "V1": "O",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/O_g_i.wav",
+        "tract": "tract/O_g_i.tract",
+        "spectro_simulation": "spectro/O_g_i_sim.png",
+        "formants": "formants/O_g_i_F123.csv",
+        "seg": "seg/O_g_i.seg",
+        "ges": "seg/O_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2614.0,
+        "F1_V2_hz": 210.0,
+        "F2_V2_hz": 2167.0,
+        "F3_V2_hz": 3186.0,
+        "F2_min_hz": 704.0,
+        "F2_max_hz": 2546.0,
+        "delta_F2_hz": 1222.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_o",
+      "V1": "O",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/O_g_o.wav",
+        "tract": "tract/O_g_o.tract",
+        "spectro_simulation": "spectro/O_g_o_sim.png",
+        "formants": "formants/O_g_o_F123.csv",
+        "seg": "seg/O_g_o.seg",
+        "ges": "seg/O_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2614.0,
+        "F1_V2_hz": 240.0,
+        "F2_V2_hz": 609.0,
+        "F3_V2_hz": 2867.0,
+        "F2_min_hz": 555.0,
+        "F2_max_hz": 2659.0,
+        "delta_F2_hz": 335.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_u",
+      "V1": "O",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/O_g_u.wav",
+        "tract": "tract/O_g_u.tract",
+        "spectro_simulation": "spectro/O_g_u_sim.png",
+        "formants": "formants/O_g_u_F123.csv",
+        "seg": "seg/O_g_u.seg",
+        "ges": "seg/O_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2614.0,
+        "F1_V2_hz": 185.0,
+        "F2_V2_hz": 719.0,
+        "F3_V2_hz": 2563.0,
+        "F2_min_hz": 708.0,
+        "F2_max_hz": 2479.0,
+        "delta_F2_hz": 226.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_y",
+      "V1": "O",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/O_g_y.wav",
+        "tract": "tract/O_g_y.tract",
+        "spectro_simulation": "spectro/O_g_y_sim.png",
+        "formants": "formants/O_g_y_F123.csv",
+        "seg": "seg/O_g_y.seg",
+        "ges": "seg/O_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2614.0,
+        "F1_V2_hz": 222.0,
+        "F2_V2_hz": 1716.0,
+        "F3_V2_hz": 2189.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2739.0,
+        "delta_F2_hz": 771.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_E",
+      "V1": "O",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/O_g_E.wav",
+        "tract": "tract/O_g_E.tract",
+        "spectro_simulation": "spectro/O_g_E_sim.png",
+        "formants": "formants/O_g_E_F123.csv",
+        "seg": "seg/O_g_E.seg",
+        "ges": "seg/O_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2614.0,
+        "F1_V2_hz": 549.0,
+        "F2_V2_hz": 1733.0,
+        "F3_V2_hz": 2433.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2843.0,
+        "delta_F2_hz": 789.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_O",
+      "V1": "O",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/O_g_O.wav",
+        "tract": "tract/O_g_O.tract",
+        "spectro_simulation": "spectro/O_g_O_sim.png",
+        "formants": "formants/O_g_O_F123.csv",
+        "seg": "seg/O_g_O.seg",
+        "ges": "seg/O_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2614.0,
+        "F1_V2_hz": 557.0,
+        "F2_V2_hz": 961.0,
+        "F3_V2_hz": 2541.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2589.0,
+        "delta_F2_hz": 16.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "O_g_2",
+      "V1": "O",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/O_g_2.wav",
+        "tract": "tract/O_g_2.tract",
+        "spectro_simulation": "spectro/O_g_2_sim.png",
+        "formants": "formants/O_g_2_F123.csv",
+        "seg": "seg/O_g_2.seg",
+        "ges": "seg/O_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 537.0,
+        "F2_V1_hz": 945.0,
+        "F3_V1_hz": 2614.0,
+        "F1_V2_hz": 284.0,
+        "F2_V2_hz": 1757.0,
+        "F3_V2_hz": 2020.0,
+        "F2_min_hz": 864.0,
+        "F2_max_hz": 2183.0,
+        "delta_F2_hz": 813.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_a",
+      "V1": "2",
+      "C": "b",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/2_b_a.wav",
+        "tract": "tract/2_b_a.tract",
+        "spectro_simulation": "spectro/2_b_a_sim.png",
+        "formants": "formants/2_b_a_F123.csv",
+        "seg": "seg/2_b_a.seg",
+        "ges": "seg/2_b_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 676.0,
+        "F2_V2_hz": 1158.0,
+        "F3_V2_hz": 2412.0,
+        "F2_min_hz": 597.0,
+        "F2_max_hz": 2317.0,
+        "delta_F2_hz": 579.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_e",
+      "V1": "2",
+      "C": "b",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/2_b_e.wav",
+        "tract": "tract/2_b_e.tract",
+        "spectro_simulation": "spectro/2_b_e_sim.png",
+        "formants": "formants/2_b_e_F123.csv",
+        "seg": "seg/2_b_e.seg",
+        "ges": "seg/2_b_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 331.0,
+        "F2_V2_hz": 2240.0,
+        "F3_V2_hz": 2765.0,
+        "F2_min_hz": 1198.0,
+        "F2_max_hz": 2641.0,
+        "delta_F2_hz": 503.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_i",
+      "V1": "2",
+      "C": "b",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/2_b_i.wav",
+        "tract": "tract/2_b_i.tract",
+        "spectro_simulation": "spectro/2_b_i_sim.png",
+        "formants": "formants/2_b_i_F123.csv",
+        "seg": "seg/2_b_i.seg",
+        "ges": "seg/2_b_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 210.0,
+        "F2_V2_hz": 2166.0,
+        "F3_V2_hz": 3159.0,
+        "F2_min_hz": 1239.0,
+        "F2_max_hz": 2349.0,
+        "delta_F2_hz": 429.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_o",
+      "V1": "2",
+      "C": "b",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/2_b_o.wav",
+        "tract": "tract/2_b_o.tract",
+        "spectro_simulation": "spectro/2_b_o_sim.png",
+        "formants": "formants/2_b_o_F123.csv",
+        "seg": "seg/2_b_o.seg",
+        "ges": "seg/2_b_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 249.0,
+        "F2_V2_hz": 625.0,
+        "F3_V2_hz": 2871.0,
+        "F2_min_hz": 557.0,
+        "F2_max_hz": 2550.0,
+        "delta_F2_hz": 1112.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_u",
+      "V1": "2",
+      "C": "b",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/2_b_u.wav",
+        "tract": "tract/2_b_u.tract",
+        "spectro_simulation": "spectro/2_b_u_sim.png",
+        "formants": "formants/2_b_u_F123.csv",
+        "seg": "seg/2_b_u.seg",
+        "ges": "seg/2_b_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 192.0,
+        "F2_V2_hz": 764.0,
+        "F3_V2_hz": 2550.0,
+        "F2_min_hz": 717.0,
+        "F2_max_hz": 2354.0,
+        "delta_F2_hz": 973.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_y",
+      "V1": "2",
+      "C": "b",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/2_b_y.wav",
+        "tract": "tract/2_b_y.tract",
+        "spectro_simulation": "spectro/2_b_y_sim.png",
+        "formants": "formants/2_b_y_F123.csv",
+        "seg": "seg/2_b_y.seg",
+        "ges": "seg/2_b_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 223.0,
+        "F2_V2_hz": 1717.0,
+        "F3_V2_hz": 2296.0,
+        "F2_min_hz": 1235.0,
+        "F2_max_hz": 2017.0,
+        "delta_F2_hz": 20.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_E",
+      "V1": "2",
+      "C": "b",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/2_b_E.wav",
+        "tract": "tract/2_b_E.tract",
+        "spectro_simulation": "spectro/2_b_E_sim.png",
+        "formants": "formants/2_b_E_F123.csv",
+        "seg": "seg/2_b_E.seg",
+        "ges": "seg/2_b_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 547.0,
+        "F2_V2_hz": 1726.0,
+        "F3_V2_hz": 2427.0,
+        "F2_min_hz": 1231.0,
+        "F2_max_hz": 2363.0,
+        "delta_F2_hz": 11.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_O",
+      "V1": "2",
+      "C": "b",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/2_b_O.wav",
+        "tract": "tract/2_b_O.tract",
+        "spectro_simulation": "spectro/2_b_O_sim.png",
+        "formants": "formants/2_b_O_F123.csv",
+        "seg": "seg/2_b_O.seg",
+        "ges": "seg/2_b_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 552.0,
+        "F2_V2_hz": 962.0,
+        "F3_V2_hz": 2566.0,
+        "F2_min_hz": 900.0,
+        "F2_max_hz": 2676.0,
+        "delta_F2_hz": 775.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_b_2",
+      "V1": "2",
+      "C": "b",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/2_b_2.wav",
+        "tract": "tract/2_b_2.tract",
+        "spectro_simulation": "spectro/2_b_2_sim.png",
+        "formants": "formants/2_b_2_F123.csv",
+        "seg": "seg/2_b_2.seg",
+        "ges": "seg/2_b_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 263.0,
+        "F2_V2_hz": 1743.0,
+        "F3_V2_hz": 2239.0,
+        "F2_min_hz": 1264.0,
+        "F2_max_hz": 2882.0,
+        "delta_F2_hz": 6.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_a",
+      "V1": "2",
+      "C": "d",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/2_d_a.wav",
+        "tract": "tract/2_d_a.tract",
+        "spectro_simulation": "spectro/2_d_a_sim.png",
+        "formants": "formants/2_d_a_F123.csv",
+        "seg": "seg/2_d_a.seg",
+        "ges": "seg/2_d_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 683.0,
+        "F2_V2_hz": 1180.0,
+        "F3_V2_hz": 2396.0,
+        "F2_min_hz": 945.0,
+        "F2_max_hz": 2334.0,
+        "delta_F2_hz": 557.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_e",
+      "V1": "2",
+      "C": "d",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/2_d_e.wav",
+        "tract": "tract/2_d_e.tract",
+        "spectro_simulation": "spectro/2_d_e_sim.png",
+        "formants": "formants/2_d_e_F123.csv",
+        "seg": "seg/2_d_e.seg",
+        "ges": "seg/2_d_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 325.0,
+        "F2_V2_hz": 2231.0,
+        "F3_V2_hz": 2793.0,
+        "F2_min_hz": 1280.0,
+        "F2_max_hz": 2643.0,
+        "delta_F2_hz": 494.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_i",
+      "V1": "2",
+      "C": "d",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/2_d_i.wav",
+        "tract": "tract/2_d_i.tract",
+        "spectro_simulation": "spectro/2_d_i_sim.png",
+        "formants": "formants/2_d_i_F123.csv",
+        "seg": "seg/2_d_i.seg",
+        "ges": "seg/2_d_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 217.0,
+        "F2_V2_hz": 2141.0,
+        "F3_V2_hz": 3138.0,
+        "F2_min_hz": 1082.0,
+        "F2_max_hz": 2275.0,
+        "delta_F2_hz": 404.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_o",
+      "V1": "2",
+      "C": "d",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/2_d_o.wav",
+        "tract": "tract/2_d_o.tract",
+        "spectro_simulation": "spectro/2_d_o_sim.png",
+        "formants": "formants/2_d_o_F123.csv",
+        "seg": "seg/2_d_o.seg",
+        "ges": "seg/2_d_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 289.0,
+        "F2_V2_hz": 701.0,
+        "F3_V2_hz": 2995.0,
+        "F2_min_hz": 558.0,
+        "F2_max_hz": 2627.0,
+        "delta_F2_hz": 1036.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_u",
+      "V1": "2",
+      "C": "d",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/2_d_u.wav",
+        "tract": "tract/2_d_u.tract",
+        "spectro_simulation": "spectro/2_d_u_sim.png",
+        "formants": "formants/2_d_u_F123.csv",
+        "seg": "seg/2_d_u.seg",
+        "ges": "seg/2_d_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 213.0,
+        "F2_V2_hz": 892.0,
+        "F3_V2_hz": 2539.0,
+        "F2_min_hz": 718.0,
+        "F2_max_hz": 2586.0,
+        "delta_F2_hz": 845.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_y",
+      "V1": "2",
+      "C": "d",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/2_d_y.wav",
+        "tract": "tract/2_d_y.tract",
+        "spectro_simulation": "spectro/2_d_y_sim.png",
+        "formants": "formants/2_d_y_F123.csv",
+        "seg": "seg/2_d_y.seg",
+        "ges": "seg/2_d_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 239.0,
+        "F2_V2_hz": 1770.0,
+        "F3_V2_hz": 2247.0,
+        "F2_min_hz": 1218.0,
+        "F2_max_hz": 2040.0,
+        "delta_F2_hz": 33.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_E",
+      "V1": "2",
+      "C": "d",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/2_d_E.wav",
+        "tract": "tract/2_d_E.tract",
+        "spectro_simulation": "spectro/2_d_E_sim.png",
+        "formants": "formants/2_d_E_F123.csv",
+        "seg": "seg/2_d_E.seg",
+        "ges": "seg/2_d_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 545.0,
+        "F2_V2_hz": 1735.0,
+        "F3_V2_hz": 2437.0,
+        "F2_min_hz": 469.0,
+        "F2_max_hz": 2318.0,
+        "delta_F2_hz": 2.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_O",
+      "V1": "2",
+      "C": "d",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/2_d_O.wav",
+        "tract": "tract/2_d_O.tract",
+        "spectro_simulation": "spectro/2_d_O_sim.png",
+        "formants": "formants/2_d_O_F123.csv",
+        "seg": "seg/2_d_O.seg",
+        "ges": "seg/2_d_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 561.0,
+        "F2_V2_hz": 1011.0,
+        "F3_V2_hz": 2522.0,
+        "F2_min_hz": 897.0,
+        "F2_max_hz": 2662.0,
+        "delta_F2_hz": 726.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_d_2",
+      "V1": "2",
+      "C": "d",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/2_d_2.wav",
+        "tract": "tract/2_d_2.tract",
+        "spectro_simulation": "spectro/2_d_2_sim.png",
+        "formants": "formants/2_d_2_F123.csv",
+        "seg": "seg/2_d_2.seg",
+        "ges": "seg/2_d_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 300.0,
+        "F2_V2_hz": 1774.0,
+        "F3_V2_hz": 2054.0,
+        "F2_min_hz": 1218.0,
+        "F2_max_hz": 2090.0,
+        "delta_F2_hz": 38.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_a",
+      "V1": "2",
+      "C": "g",
+      "V2": "a",
+      "fichiers": {
+        "wav": "wav/2_g_a.wav",
+        "tract": "tract/2_g_a.tract",
+        "spectro_simulation": "spectro/2_g_a_sim.png",
+        "formants": "formants/2_g_a_F123.csv",
+        "seg": "seg/2_g_a.seg",
+        "ges": "seg/2_g_a.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 687.0,
+        "F2_V2_hz": 1161.0,
+        "F3_V2_hz": 2358.0,
+        "F2_min_hz": 953.0,
+        "F2_max_hz": 2380.0,
+        "delta_F2_hz": 576.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_e",
+      "V1": "2",
+      "C": "g",
+      "V2": "e",
+      "fichiers": {
+        "wav": "wav/2_g_e.wav",
+        "tract": "tract/2_g_e.tract",
+        "spectro_simulation": "spectro/2_g_e_sim.png",
+        "formants": "formants/2_g_e_F123.csv",
+        "seg": "seg/2_g_e.seg",
+        "ges": "seg/2_g_e.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 321.0,
+        "F2_V2_hz": 2246.0,
+        "F3_V2_hz": 2799.0,
+        "F2_min_hz": 760.0,
+        "F2_max_hz": 2708.0,
+        "delta_F2_hz": 509.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_i",
+      "V1": "2",
+      "C": "g",
+      "V2": "i",
+      "fichiers": {
+        "wav": "wav/2_g_i.wav",
+        "tract": "tract/2_g_i.tract",
+        "spectro_simulation": "spectro/2_g_i_sim.png",
+        "formants": "formants/2_g_i_F123.csv",
+        "seg": "seg/2_g_i.seg",
+        "ges": "seg/2_g_i.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 210.0,
+        "F2_V2_hz": 2164.0,
+        "F3_V2_hz": 3187.0,
+        "F2_min_hz": 991.0,
+        "F2_max_hz": 2731.0,
+        "delta_F2_hz": 427.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_o",
+      "V1": "2",
+      "C": "g",
+      "V2": "o",
+      "fichiers": {
+        "wav": "wav/2_g_o.wav",
+        "tract": "tract/2_g_o.tract",
+        "spectro_simulation": "spectro/2_g_o_sim.png",
+        "formants": "formants/2_g_o_F123.csv",
+        "seg": "seg/2_g_o.seg",
+        "ges": "seg/2_g_o.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 256.0,
+        "F2_V2_hz": 618.0,
+        "F3_V2_hz": 3003.0,
+        "F2_min_hz": 554.0,
+        "F2_max_hz": 2689.0,
+        "delta_F2_hz": 1119.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_u",
+      "V1": "2",
+      "C": "g",
+      "V2": "u",
+      "fichiers": {
+        "wav": "wav/2_g_u.wav",
+        "tract": "tract/2_g_u.tract",
+        "spectro_simulation": "spectro/2_g_u_sim.png",
+        "formants": "formants/2_g_u_F123.csv",
+        "seg": "seg/2_g_u.seg",
+        "ges": "seg/2_g_u.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 191.0,
+        "F2_V2_hz": 751.0,
+        "F3_V2_hz": 2562.0,
+        "F2_min_hz": 727.0,
+        "F2_max_hz": 2496.0,
+        "delta_F2_hz": 986.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_y",
+      "V1": "2",
+      "C": "g",
+      "V2": "y",
+      "fichiers": {
+        "wav": "wav/2_g_y.wav",
+        "tract": "tract/2_g_y.tract",
+        "spectro_simulation": "spectro/2_g_y_sim.png",
+        "formants": "formants/2_g_y_F123.csv",
+        "seg": "seg/2_g_y.seg",
+        "ges": "seg/2_g_y.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 229.0,
+        "F2_V2_hz": 1716.0,
+        "F3_V2_hz": 2171.0,
+        "F2_min_hz": 1152.0,
+        "F2_max_hz": 2024.0,
+        "delta_F2_hz": 21.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_E",
+      "V1": "2",
+      "C": "g",
+      "V2": "E",
+      "fichiers": {
+        "wav": "wav/2_g_E.wav",
+        "tract": "tract/2_g_E.tract",
+        "spectro_simulation": "spectro/2_g_E_sim.png",
+        "formants": "formants/2_g_E_F123.csv",
+        "seg": "seg/2_g_E.seg",
+        "ges": "seg/2_g_E.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 549.0,
+        "F2_V2_hz": 1736.0,
+        "F3_V2_hz": 2437.0,
+        "F2_min_hz": 1556.0,
+        "F2_max_hz": 2807.0,
+        "delta_F2_hz": 1.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_O",
+      "V1": "2",
+      "C": "g",
+      "V2": "O",
+      "fichiers": {
+        "wav": "wav/2_g_O.wav",
+        "tract": "tract/2_g_O.tract",
+        "spectro_simulation": "spectro/2_g_O_sim.png",
+        "formants": "formants/2_g_O_F123.csv",
+        "seg": "seg/2_g_O.seg",
+        "ges": "seg/2_g_O.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 557.0,
+        "F2_V2_hz": 961.0,
+        "F3_V2_hz": 2555.0,
+        "F2_min_hz": 898.0,
+        "F2_max_hz": 2577.0,
+        "delta_F2_hz": 776.0,
+        "duree_s": 0.61
+      }
+    },
+    {
+      "id": "2_g_2",
+      "V1": "2",
+      "C": "g",
+      "V2": "2",
+      "fichiers": {
+        "wav": "wav/2_g_2.wav",
+        "tract": "tract/2_g_2.tract",
+        "spectro_simulation": "spectro/2_g_2_sim.png",
+        "formants": "formants/2_g_2_F123.csv",
+        "seg": "seg/2_g_2.seg",
+        "ges": "seg/2_g_2.ges"
+      },
+      "statut": "simule",
+      "date_lancement": "2026-12-03",
+      "metriques": {
+        "F1_V1_hz": 273.0,
+        "F2_V1_hz": 1737.0,
+        "F3_V1_hz": 2207.0,
+        "F1_V2_hz": 285.0,
+        "F2_V2_hz": 1759.0,
+        "F3_V2_hz": 2020.0,
+        "F2_min_hz": 1284.0,
+        "F2_max_hz": 3036.0,
+        "delta_F2_hz": 22.0,
+        "duree_s": 0.61
+      }
+    }
+  ]
+}

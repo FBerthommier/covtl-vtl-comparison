@@ -22,21 +22,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-sys.path.insert(0, "/home/z/my-project/work/covtl-pipeline")
 spec = importlib.util.spec_from_file_location(
-    "cp9v", "/home/z/my-project/scripts/campaign_postprocess_9v.py")
+    "cp9v", Path(__file__).resolve().parent / "campaign_postprocess_9v.py")
 cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)          # main-guarded: definitions only
 
-BASE = Path("/home/z/my-project/download/ohman75")
-LIBS = {"covtl": BASE / "bibliotheque_ohman9v", "vtl": BASE / "bibliotheque_vtl9v"}
+BASE = Path(__file__).resolve().parents[2]
+LIBS = {"covtl": BASE / "extended_9v_libraries" / "covtl_library",
+        "vtl": BASE / "extended_9v_libraries" / "vtl_library"}
 VOY, CONS = "aeiouyEO2", "bdg"
 IDS = [f"{v1}_{c}_{v2}" for v1 in VOY for c in CONS for v2 in VOY]
 
 
 def figure_en(wav_path: Path, png_path: Path, iid: str, chain: str):
-    x, fs = cp.lire_wav(wav_path)
-    t, F1, F2, F3, rms = cp.formants_lpc(x, fs)
+    x, fs = cp.read_wav(wav_path)
+    t, F1, F2, F3, rms = cp.lpc_formants(x, fs)
     mask = ~np.isnan(F2)
     fig, ax = plt.subplots(figsize=(7.0, 3.8), dpi=300)
     ax.specgram(x, NFFT=1024, Fs=fs, noverlap=896, cmap="gray_r",
