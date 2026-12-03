@@ -25,6 +25,7 @@ as-is).
 |---|---|---|---|
 | 1 | **TIMIT-25 four-modality — VTL / COVTL / real USC-TIMIT / TT2-inverted** (entry page) | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) | 582 KB |
 | 2 | TIMIT-25 self-contained — three modalities unpacked (150 media inline); **four modalities as a ZIP** (118 MB page, download + unzip) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) · ZIP: [`comparison_embedded_usctimit_4modality.zip`](timit25/comparison_embedded_usctimit_4modality.zip) | 87 MB · 84 MB |
+| 3 | **TT2 neural sound comparison** — the three TIMIT-25 tract sets re-synthesized by the TT2 neural engine vs the real speaker (25 cards × 4 panels, 100 wav inline, F2 + TDx) | [`timit25/tt2_synth/comparison.html`](timit25/tt2_synth/comparison.html) (self-contained) | 12 MB |
 | 3 | TIMIT-25 EMA edition (coil overlays + TDx) | [`timit25/comparison_ema.html`](timit25/comparison_ema.html) | 380 KB |
 | 4 | TIMIT-25 EMA edition, self-contained | [`timit25/comparison_embedded_ema.html`](timit25/comparison_embedded_ema.html) | 71 MB |
 | 5 | TIMIT-25 binary edition (VTL vs COVTL) | [`timit25/comparison.html`](timit25/comparison.html) | 232 KB |
@@ -355,6 +356,15 @@ VTL-replayed tracts are shipped. The full pipeline is documented in
 [`docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf`](docs/tt2_vtl/tt2_vtl_pipeline_doc.pdf)
 (US English; LaTeX source and figures alongside).
 
+**TT2 neural sound comparison** — the same three tract sets are also
+rendered by the **TT2 neural engine** (`motor_to_speech`: Conformer +
+HiFi-GAN + TitaNet, conditioned on each side's physical-twin voice): 75
+syntheses vs the real speaker, an audio-only four-panel page with F2 and
+TDx tracks — [`timit25/tt2_synth/comparison.html`](timit25/tt2_synth/comparison.html)
+(self-contained, ~12 MB; tract duration fixes the neural wav duration:
+covtl ×2.05 / vtl ×1.09 / tt2 ×0.98 vs real). See
+[`timit25/tt2_synth/README.md`](timit25/tt2_synth/README.md).
+
 ---
 
 ## 3ter. Tooling — external repositories (pinned submodules)
@@ -421,8 +431,10 @@ vtl_vs_covtl_campaign/
 ├── ohman75/                   # the Öhman-75 corpus (see section 3)
 └── timit25/                   # the TIMIT-25 campaign — four-modality comparison
                                #   (see section 3bis): three pages + three self-contained
-                               #   editions, campaign_data.json, assets/ (wav+mp4), tract/,
-                               #   ema_build/ (EMA edition), usctimit_build/ (real USC-TIMIT);
+                               #   editions, campaign_data.json, assets/ (wav+mp4), tract/
+                               #   (vtl/covtl/tt2), ema_build/ (EMA edition),
+                               #   usctimit_build/ (real USC-TIMIT), tt2_build/ (fourth
+                               #   frame), tt2_synth/ (TT2 neural sound comparison);
                                #   tooling pinned as submodules (see section 3ter)
 ```
 

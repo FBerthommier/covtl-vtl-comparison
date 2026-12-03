@@ -1,0 +1,946 @@
+{
+ "campaign": "tt2_synth_timit25",
+ "date": "2026-12-03",
+ "description": "Neural TensorTract2 synthesis of the three TIMIT-25 tract sets (covtl 400 Hz / vtl native / tt2-inversion 441 Hz) + real USC-TIMIT F1 reference + comparison page",
+ "contents": [
+  {
+   "path": "synth/tt2_from_covtl/",
+   "n": 25,
+   "role": "neural TT2 wavs from the COVTL-pipeline tracts (16 kHz)"
+  },
+  {
+   "path": "synth/tt2_from_vtl/",
+   "n": 25,
+   "role": "neural TT2 wavs from the vtl-pipeline tracts (16 kHz)"
+  },
+  {
+   "path": "synth/tt2_from_tt2/",
+   "n": 25,
+   "role": "neural TT2 wavs from the TT2-inversion tracts (16 kHz)"
+  },
+  {
+   "path": "audio_real/",
+   "n": 25,
+   "role": "real USC-TIMIT F1 reference wavs (22 050 Hz)"
+  },
+  {
+   "path": "tract/covtl/",
+   "n": 25,
+   "role": "input tracts \u2014 covtl format, 400 Hz"
+  },
+  {
+   "path": "tract/vtl/",
+   "n": 25,
+   "role": "input tracts \u2014 native VTL format (~400.9 Hz)"
+  },
+  {
+   "path": "tract/tt2/",
+   "n": 25,
+   "role": "input tracts \u2014 TT2-inversion, 441 Hz"
+  },
+  {
+   "path": "comparison.html",
+   "role": "self-contained comparison page (4 panels per sentence, 100 inlined wavs)"
+  },
+  {
+   "path": "campaign_data.json",
+   "role": "campaign data: durations, F2/TDx tracks, correlations, protocols"
+  },
+  {
+   "path": "README.md",
+   "role": "instructions and process description (French)"
+  }
+ ],
+ "files": [
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/001_this_was_easy_for_us.wav",
+   "bytes": 82604,
+   "sha256": "83f113ecf089b3dc24d8663db9af21ab80c732c4a27f33c6a650c18f2cad380e"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/002_jane_may_earn_more_money_by_working_hard.wav",
+   "bytes": 157484,
+   "sha256": "4cfbab20e7cb9d7ce748a92ef59d1de1d0a9c5dd788bf1dd2317a8025f34e556"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/003_she_is_thinner_than_i_am.wav",
+   "bytes": 98604,
+   "sha256": "976246af9f8a0700b6dfc8d91e4896efb0f98ed502c494ec46381d17bfe8e02e"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/004_bright_sunshine_shimmers_on_the_ocean.wav",
+   "bytes": 145324,
+   "sha256": "111a3cb6e26a45720ae3b9d0e7e0cafe9baf7e164ec6c1f4faa3223f67ae80a0"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/005_nothing_is_as_offensive_as_innocence.wav",
+   "bytes": 140844,
+   "sha256": "aa40804b35552c2ea3b288cfe3d44ae205dbe5e48f2443dad92c49077da6c68c"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/006_why_yell_or_worry_over_silly_items.wav",
+   "bytes": 147244,
+   "sha256": "2314a15cc2cd4e49b016c20d70d8360cd0762696ffbfc8365a839b8b7ab0a726"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/007_where_were_you_while_we_were_away.wav",
+   "bytes": 117164,
+   "sha256": "9651c73dd198486db565bec247288e8f382811ebb78ee52d9cdf27ed718bd9d5"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/008_are_your_grades_higher_or_lower_than_nancy_s.wav",
+   "bytes": 172844,
+   "sha256": "4b86f9fea2c2ab3f66a44c1ab2b0335347eafafa629444a83bf09f1c60219ff3"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/009_he_will_allow_a_rare_lie.wav",
+   "bytes": 101804,
+   "sha256": "bb94942c328e0406777afa2433d6a8d829e6cd9a7d1fd7533be13273d3ce03cb"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/010_will_robin_wear_a_yellow_lily.wav",
+   "bytes": 119724,
+   "sha256": "0170bb448d00e1e453df015516418f1ddf39ef8942d15653432aceea599d84d4"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/011_swing_your_arm_as_high_as_you_can.wav",
+   "bytes": 129964,
+   "sha256": "2b9c8021c1316e1abeefd254844d0ab209d9ad3d9c46744f58bb5162899ea329"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/012_before_thursday_s_exam_review_every_formula.wav",
+   "bytes": 186924,
+   "sha256": "dc3b33e31f9e23bdd75aac12f4d0a6733e063be5e05862e96048ad136187fe5f"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/013_the_museum_hires_musicians_every_evening.wav",
+   "bytes": 174124,
+   "sha256": "050d560c4cef804449a1af3eb916ad7337e27e7f13dfd4a589971315ee612286"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/014_a_roll_of_wire_lay_near_the_wall.wav",
+   "bytes": 126124,
+   "sha256": "a57af8791991576dff391ff47bd7b95576d0505c8bcad3270b7553e206072d54"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/015_carl_lives_in_a_lively_home.wav",
+   "bytes": 117804,
+   "sha256": "8e400866a408a88f3a4bb6a7cb501786bc845c98f965a5d2e7a2d8afc0312b38"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/016_alimony_harms_a_divorced_man_s_wealth.wav",
+   "bytes": 151084,
+   "sha256": "13cb72db95c7f587c30fa38b78b2b9c0021caeb76ac941b332ff1dedad6e5b48"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/017_she_wore_warm_fleecy_woolen_overalls.wav",
+   "bytes": 141484,
+   "sha256": "e5e73014ec383c4a015afada8f75ce4d1fcf711542e75ca40a53ca3e7c5f2bd4"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/018_alfalfa_is_healthy_for_you.wav",
+   "bytes": 109484,
+   "sha256": "747e3e8e2a2b5451548d02eb4bbbe24ea3634cd4d4c172865bc16296ee02af2a"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/019_when_all_else_fails_use_force.wav",
+   "bytes": 112044,
+   "sha256": "4ef8bfe3da0981611682c4cbda63c7a4d574858e1fce9ba647e35bf375e396af"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/020_although_always_alone_we_survive.wav",
+   "bytes": 122284,
+   "sha256": "7c8792aeb16614a5cb0778177a8da413e61e220faa73f2e45c16d238843dedc3"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/021_only_lawyers_love_millionaires.wav",
+   "bytes": 122284,
+   "sha256": "5246fcc78b0682dc4c3150b266c94e42ba45899744dc5869250c1c9b149cc525"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/022_did_dad_do_academic_bidding.wav",
+   "bytes": 115244,
+   "sha256": "b6183e075b11e557ca4646535e2664dffbaa388993d993212515610d4745c7ff"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/023_help_greg_to_pick_a_peck_of_potatoes.wav",
+   "bytes": 147884,
+   "sha256": "178101678e955c60c509777f92b7bb18f0fc96bded680889c73ad259967b4a0e"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/024_a_good_attitude_is_unbeatable.wav",
+   "bytes": 115244,
+   "sha256": "fa36224128e5e5d1087af6da6a076e6dc3b592e9d2c43a9b536d73faa41ff11e"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_covtl/025_coconut_cream_pie_makes_a_nice_dessert.wav",
+   "bytes": 160684,
+   "sha256": "06d662d18c91b11cc35dc136542566763ad7879db8db7be8654a1efca32414a7"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/001_this_was_easy_for_us.wav",
+   "bytes": 51244,
+   "sha256": "f7dcbccefc3ce4bce3c9c106df885a08c9cfcb57725abaeca6f83b04e931b9e7"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/002_jane_may_earn_more_money_by_working_hard.wav",
+   "bytes": 80684,
+   "sha256": "47211e1bae66ad8ffe3d1ead2f68a58e987e0017ac6780f4acf65d170506bfa8"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/003_she_is_thinner_than_i_am.wav",
+   "bytes": 49324,
+   "sha256": "28662be6c97f94f56fbfb35e391f5b91f0a0ca2a0fc5aaaa1cd937c669c81190"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/004_bright_sunshine_shimmers_on_the_ocean.wav",
+   "bytes": 75564,
+   "sha256": "802c7b17332168abecc26bd73655f4e8eb12fa2d9af6a5cfaa01e72a7a99c54a"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/005_nothing_is_as_offensive_as_innocence.wav",
+   "bytes": 77484,
+   "sha256": "67118e1777a1fd005bbf4ba53a524e443b382bb1616bf37a82e281f345aeed54"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/006_why_yell_or_worry_over_silly_items.wav",
+   "bytes": 76844,
+   "sha256": "f3d36a4f1d56bf5685299a98cafcc89967cf05a460d4727b97b5f7cdd282241d"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/007_where_were_you_while_we_were_away.wav",
+   "bytes": 61484,
+   "sha256": "19b14ef34fc8fc7e4593b9bb56a5e9328d2ca3d6e176d5f388a96235410eced3"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/008_are_your_grades_higher_or_lower_than_nancy_s.wav",
+   "bytes": 89644,
+   "sha256": "321ece316706b738bfed54816c5f9585371ec8117474cba09ccb1633aa5a8bc0"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/009_he_will_allow_a_rare_lie.wav",
+   "bytes": 49324,
+   "sha256": "5c93e5b16cdfe6ece633d679a76683c865b55fabf30f8a723e436882daf28ddb"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/010_will_robin_wear_a_yellow_lily.wav",
+   "bytes": 60204,
+   "sha256": "e539896729aa332c62865a4f4ae419baf85e5b55e5fdef02c704583c23b6e99a"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/011_swing_your_arm_as_high_as_you_can.wav",
+   "bytes": 69164,
+   "sha256": "df924700024867f9188230e1e2ca15ec71b5168afa06368af81754491b3f7459"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/012_before_thursday_s_exam_review_every_formula.wav",
+   "bytes": 108844,
+   "sha256": "cf3108f2f7431afddedf81b78366f505ca9a545cd7f3bbc5ed0d226063b398b9"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/013_the_museum_hires_musicians_every_evening.wav",
+   "bytes": 106924,
+   "sha256": "d9836298603999078600cf0110c402f063410a41231a8b6a29a5fda2045b5c31"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/014_a_roll_of_wire_lay_near_the_wall.wav",
+   "bytes": 64044,
+   "sha256": "a6dd2d9344c842df8f11568bdf377c37b0ff34dda3ea0782c59b99128f9df6df"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/015_carl_lives_in_a_lively_home.wav",
+   "bytes": 59564,
+   "sha256": "202fc052259dfd94d809eb3d0b9039fe5a0e343ba4493a622c32e6c57a8221e0"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/016_alimony_harms_a_divorced_man_s_wealth.wav",
+   "bytes": 82604,
+   "sha256": "88da9949bd1c5777417528ce470164b79e0bebfe4fec18c31179919d0d7a775a"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/017_she_wore_warm_fleecy_woolen_overalls.wav",
+   "bytes": 81964,
+   "sha256": "68729b0db7212b4328d18d076013b39480e0555f2f6748f9258ef6347db2efe2"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/018_alfalfa_is_healthy_for_you.wav",
+   "bytes": 63404,
+   "sha256": "8e04cc5f14682d6cddeb45972def0a14cfdce689aa0046b1276ad0fc1de95af5"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/019_when_all_else_fails_use_force.wav",
+   "bytes": 66604,
+   "sha256": "2132e24fc51d37de835036ea56847b621d6e81f5e5dccf032555f24615c24c86"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/020_although_always_alone_we_survive.wav",
+   "bytes": 70444,
+   "sha256": "6406f578b1177f5e37d95cbc7d67083c0a6d72f79718128110e92ff287757b97"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/021_only_lawyers_love_millionaires.wav",
+   "bytes": 65964,
+   "sha256": "b4a63d5e6edfd4b9789956372af0485976d84e7ec41e426fa0187305f7fb02ac"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/022_did_dad_do_academic_bidding.wav",
+   "bytes": 50604,
+   "sha256": "ce70a575e2604cc77fb3edc62d31ee6f94cd426a81a2043c1daabf980dfb95f2"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/023_help_greg_to_pick_a_peck_of_potatoes.wav",
+   "bytes": 69164,
+   "sha256": "9c7eee2892b9c2d2de78f63455e1d7f1de1260f41164b1e1e47c0ed2adce0d4e"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/024_a_good_attitude_is_unbeatable.wav",
+   "bytes": 56364,
+   "sha256": "9b3778471260b4e17a72f4b072218eaae09b66539b1f56d7df1269a6f1ee578a"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_vtl/025_coconut_cream_pie_makes_a_nice_dessert.wav",
+   "bytes": 81324,
+   "sha256": "cd68222b68151c812a11b267429a937d2e9a9a0d8ef89fc2c6aa7acc7b3d04ac"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/001_this_was_easy_for_us.wav",
+   "bytes": 39084,
+   "sha256": "4858d51be2ad35fe8d4ce3d2714e8da1d65a530fa2b5d4a9b397cf97767e1268"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/002_jane_may_earn_more_money_by_working_hard.wav",
+   "bytes": 71084,
+   "sha256": "7b8bc28cf555069c39590f9cf133fdbb860e9247800cef96498e82229586f2c8"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/003_she_is_thinner_than_i_am.wav",
+   "bytes": 47404,
+   "sha256": "891683621fb3855b62833cd901e29a7b9bdc7563db35d7ce00addae9dd29331c"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/004_bright_sunshine_shimmers_on_the_ocean.wav",
+   "bytes": 69164,
+   "sha256": "c45a1946c79e3d8a10d9b2d0af9191f0efcda24695f108bd2077a3dcf39c9e67"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/005_nothing_is_as_offensive_as_innocence.wav",
+   "bytes": 67884,
+   "sha256": "9b87ed4a5a0240973ce11991117a0e320da8ac0b0cce066062f22a4bb7750f8a"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/006_why_yell_or_worry_over_silly_items.wav",
+   "bytes": 71724,
+   "sha256": "bbe96d1aab85f3fd4b81651740c3445a946564852e70b57b954c8915682108ba"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/007_where_were_you_while_we_were_away.wav",
+   "bytes": 53804,
+   "sha256": "c53c52095ea3355d158b2d8567d56ca622c3549370c47d2ede5608c2a9dc6484"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/008_are_your_grades_higher_or_lower_than_nancy_s.wav",
+   "bytes": 84524,
+   "sha256": "6113c0a50537b12205249b02b4d067572a262e946f4f8ed15ad672414eee254c"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/009_he_will_allow_a_rare_lie.wav",
+   "bytes": 52524,
+   "sha256": "ced1bb651db59e56bf66ad92fa73a2529c5c69157cbac2f66bf93770e1c045a3"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/010_will_robin_wear_a_yellow_lily.wav",
+   "bytes": 58924,
+   "sha256": "2432cc3dc7ac240d10a1711feb6847228622ef3741c0e37a5fb8019ef397abe2"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/011_swing_your_arm_as_high_as_you_can.wav",
+   "bytes": 58284,
+   "sha256": "fed61b0e3e6892624f45854c167b217afe9841f0696f619a9326258b2bebeb3a"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/012_before_thursday_s_exam_review_every_formula.wav",
+   "bytes": 87084,
+   "sha256": "69f39d4525ca25617f7313476789ffb28e570d6bb7e4cfe1023f5ffa6aa3b0a9"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/013_the_museum_hires_musicians_every_evening.wav",
+   "bytes": 78764,
+   "sha256": "23843bb76c4acc642a9bb3778e26515f6b8dd374ff018959c6d6f78a49d90817"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/014_a_roll_of_wire_lay_near_the_wall.wav",
+   "bytes": 60204,
+   "sha256": "278dcaf878ddfb7f220cc421c0ad4013f12ed521b648cb2310bf72fc8a20e2b7"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/015_carl_lives_in_a_lively_home.wav",
+   "bytes": 55724,
+   "sha256": "631e4484a98b10fdc3254ecd797b55e7338f2b8db8f72ebcbf4a1bb3724d0da4"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/016_alimony_harms_a_divorced_man_s_wealth.wav",
+   "bytes": 76844,
+   "sha256": "82716a09a5111f4407314170edd696c96cd89cad3e7c30fdbaf641297c1c81c7"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/017_she_wore_warm_fleecy_woolen_overalls.wav",
+   "bytes": 70444,
+   "sha256": "d139dece0d3c439f2efe3701b569799fe2df9c4fbbc5f37cbb7b30c6b507e320"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/018_alfalfa_is_healthy_for_you.wav",
+   "bytes": 54444,
+   "sha256": "943a6a544524e7f3a1e622d4969f0fb712e6552370335b099b880a3ee016cc13"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/019_when_all_else_fails_use_force.wav",
+   "bytes": 59564,
+   "sha256": "067c57ea477f5e9f10f2129a659447f5338be730647037835660195eaa602cad"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/020_although_always_alone_we_survive.wav",
+   "bytes": 65964,
+   "sha256": "6c14e60eb3c2fd8ce27fa9f7bad858af4b950612795524cdfab2744f7e7316bf"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/021_only_lawyers_love_millionaires.wav",
+   "bytes": 56364,
+   "sha256": "7f4f0099ee36ab9adafa12fad4d84cc74c7ee40467f751d1c206e57fa7463de8"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/022_did_dad_do_academic_bidding.wav",
+   "bytes": 58924,
+   "sha256": "577755f1349eb8a951c1f547b27b1200a56849c6bdd99fb63472af09b39e6d18"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/023_help_greg_to_pick_a_peck_of_potatoes.wav",
+   "bytes": 66604,
+   "sha256": "f88ad4cd4cd466d29e067814f1d344c529296d6263923c8fba9826fe269fe4a5"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/024_a_good_attitude_is_unbeatable.wav",
+   "bytes": 57004,
+   "sha256": "5ffc2f8ceb320093b408bde831913469249a21e80d56fb640f2cab647107c459"
+  },
+  {
+   "path": "tt2-synth-timit25/synth/tt2_from_tt2/025_coconut_cream_pie_makes_a_nice_dessert.wav",
+   "bytes": 70444,
+   "sha256": "886b5428d885331259f4b0f2017e59c5cfded46d295416324934c8e8b1344c1e"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/001_this_was_easy_for_us.wav",
+   "bytes": 55522,
+   "sha256": "63b0becd42dd0406a77aa9ee0ee1e1fd3288d8114811ad77ddc82ba2913bf02f"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/002_jane_may_earn_more_money_by_working_hard.wav",
+   "bytes": 99490,
+   "sha256": "93b8aa8e714c45ef8b0156b4229619d16a7bba9dcccf591b3e9b41859d6ed0d0"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/003_she_is_thinner_than_i_am.wav",
+   "bytes": 66944,
+   "sha256": "a33e7c53c9913b918b47bdb42314639a5e7b3afe1fd838a3c620be18956f7068"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/004_bright_sunshine_shimmers_on_the_ocean.wav",
+   "bytes": 96888,
+   "sha256": "666ee1e3a33ac7ba65448379af97981ac15a82fba3c8ad5a9eb3133698d3c9a6"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/005_nothing_is_as_offensive_as_innocence.wav",
+   "bytes": 94684,
+   "sha256": "ebbd7acc652784f3def1d9ba757c27d39dd1b42cae4c8f28abb261f9af95e1ab"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/006_why_yell_or_worry_over_silly_items.wav",
+   "bytes": 100416,
+   "sha256": "ff7c43d10db449b79a3cb005da44b187125e20d7aab013e04243bc12059f1915"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/007_where_were_you_while_we_were_away.wav",
+   "bytes": 75720,
+   "sha256": "a8042fb8ead7eeb3d327b56e128a6d6c78d14eb7cad74b47af0e233b29b01ee8"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/008_are_your_grades_higher_or_lower_than_nancy_s.wav",
+   "bytes": 117966,
+   "sha256": "5960740fd559eb5f797b0c42d92d97a68377fb5fb15d8261e68a494709adf0d8"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/009_he_will_allow_a_rare_lie.wav",
+   "bytes": 74000,
+   "sha256": "b2a44de1201605e083f6f1ffef9acf44467e015de921196892ab2288e9ee0814"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/010_will_robin_wear_a_yellow_lily.wav",
+   "bytes": 82334,
+   "sha256": "71729a340bd1346a15b2bd2b43a716d6760fac624f33a6461524de72d1c4c08d"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/011_swing_your_arm_as_high_as_you_can.wav",
+   "bytes": 81894,
+   "sha256": "360174bf89fd7b795e3b5ad1435c12925ae26e7310fd8e41347217bb30c75468"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/012_before_thursday_s_exam_review_every_formula.wav",
+   "bytes": 121936,
+   "sha256": "29adf5d51aecb3f96fd28d88e86037f3eb2edc6321c58dab0d9f8f5b6c5ffeb1"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/013_the_museum_hires_musicians_every_evening.wav",
+   "bytes": 109632,
+   "sha256": "6c86b15b3f4e17ebff514d5ec9acacc756722944718df6e96ca9c179fda10f46"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/014_a_roll_of_wire_lay_near_the_wall.wav",
+   "bytes": 84540,
+   "sha256": "dbaab0450087fefc98e88f4e2095b7fc79cc46b254a54d144c8205b78ef5ac29"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/015_carl_lives_in_a_lively_home.wav",
+   "bytes": 78366,
+   "sha256": "21701cdb72284b09b0b35ce5b5bfa1ef3deef637b736385c909d3dd5b62b9568"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/016_alimony_harms_a_divorced_man_s_wealth.wav",
+   "bytes": 107428,
+   "sha256": "d60ddfc61c6be63ae033e9528e996688d09ed54748f89f3ba0785de94cc36f34"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/017_she_wore_warm_fleecy_woolen_overalls.wav",
+   "bytes": 98166,
+   "sha256": "b081b01d39411a01c975b2d66f0d0385b85f0f399947c0da84ae1f45c3b873ba"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/018_alfalfa_is_healthy_for_you.wav",
+   "bytes": 76600,
+   "sha256": "cc6656ab4c43e7a1077bbc305944a5d014e45b788d6e9497699bfc3d1d3eb20f"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/019_when_all_else_fails_use_force.wav",
+   "bytes": 83218,
+   "sha256": "601e4701b13dc34249efe584a96817c7e7db7658fbbe1240a9309eed2089945c"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/020_although_always_alone_we_survive.wav",
+   "bytes": 92038,
+   "sha256": "f2d42ae1e3207e0fb183fd4bf36cfddf85fafe84f903b496444994274bd90279"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/021_only_lawyers_love_millionaires.wav",
+   "bytes": 78850,
+   "sha256": "7ca932acad3bdf07bbfbf0fd7d17df8d12518a9a1e9b91e6de5f63135e55b8bf"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/022_did_dad_do_academic_bidding.wav",
+   "bytes": 82776,
+   "sha256": "8606bd3efe5c7e7486d6bc1fc4a34b76c50c13ad1d2f72e00f765594a1ae43a8"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/023_help_greg_to_pick_a_peck_of_potatoes.wav",
+   "bytes": 93358,
+   "sha256": "8d61a62d3be523a23c283ede7bfb52d10509ae60e0c5a7712988af5b8e89e17c"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/024_a_good_attitude_is_unbeatable.wav",
+   "bytes": 79690,
+   "sha256": "5ede32992b4f0ff15a05a6b2e34727485e6326b53c394516caa451b87466e1b1"
+  },
+  {
+   "path": "tt2-synth-timit25/audio_real/025_coconut_cream_pie_makes_a_nice_dessert.wav",
+   "bytes": 98652,
+   "sha256": "f72bf98444d0bfca73de5ecf7c0e52d24a249edff500f46f4fa35688497bba3b"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/001_this_was_easy_for_us.tract",
+   "bytes": 289898,
+   "sha256": "fa38e0581f516c9977161b24fbaa028c5a84c1e599309401819750c19b473da3"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/002_jane_may_earn_more_money_by_working_hard.tract",
+   "bytes": 553561,
+   "sha256": "00cde239ae3a9f5e2309b63484189ad87ddd787ed260914c3529672aca90c48c"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/003_she_is_thinner_than_i_am.tract",
+   "bytes": 346857,
+   "sha256": "8f7facea6fd2095fb4337b41a2c2d5dfab7dbc8c961e254b1225ea8489db8648"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/004_bright_sunshine_shimmers_on_the_ocean.tract",
+   "bytes": 510539,
+   "sha256": "913aa22faf7ba31db896f1342907ac9a0c662ec3dd9184c2d729a21e181dfd1f"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/005_nothing_is_as_offensive_as_innocence.tract",
+   "bytes": 494440,
+   "sha256": "d70ea8aa434c2f16e076290e86ea0038c05c5e72c601e915d3ee1a3916ec4269"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/006_why_yell_or_worry_over_silly_items.tract",
+   "bytes": 518301,
+   "sha256": "c49442532fcc69a979e57276efffaef72d5da3d89f01a451aef214688ce4c953"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/007_where_were_you_while_we_were_away.tract",
+   "bytes": 412864,
+   "sha256": "d93ed528f761364c8840e93f96dc27d36df5b46460bf293fc64284ff2f0b32c7"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/008_are_your_grades_higher_or_lower_than_nancy_s.tract",
+   "bytes": 607549,
+   "sha256": "ce030e9ab65830b11044292615c7879dbff47adbcfc23a1d95de1e4cb7667d3d"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/009_he_will_allow_a_rare_lie.tract",
+   "bytes": 358614,
+   "sha256": "345ac74b2d4a1cc5b36cc93d9a65ed020d9e457c1c7d9072f4ac21bcc9e600f4"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/010_will_robin_wear_a_yellow_lily.tract",
+   "bytes": 421642,
+   "sha256": "025e4b86a7d7efcfc40672681e3b8545fb83ab7f631d626a4d63c5a1cfaa5f0c"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/011_swing_your_arm_as_high_as_you_can.tract",
+   "bytes": 456825,
+   "sha256": "f0a02f9257e49d2ae50494a4927c4b93ba3d6879d26791a20d4eb47748a73f71"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/012_before_thursday_s_exam_review_every_formula.tract",
+   "bytes": 657641,
+   "sha256": "b48a13378c7e32f5ca987dd2489961932ce9a2c48460785a82df0f10ead8bd96"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/013_the_museum_hires_musicians_every_evening.tract",
+   "bytes": 612064,
+   "sha256": "1c312c17b7c76f5427abfe459246ac4b7c86aaf5db98f15270069cc919c5f789"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/014_a_roll_of_wire_lay_near_the_wall.tract",
+   "bytes": 443909,
+   "sha256": "f2c1d07868cd8c83353b969a0bd461acbf81c05d66b14596f86c1d0b8323ec44"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/015_carl_lives_in_a_lively_home.tract",
+   "bytes": 414132,
+   "sha256": "06aa91d193b23beef1e2595290abed80abaa5aec2e2e3d0e13cb8cba46c551b7"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/016_alimony_harms_a_divorced_man_s_wealth.tract",
+   "bytes": 531064,
+   "sha256": "c691adfc5bb104110b26800a7d49e293dc3be8e692a0c1cd680c30cd16876e86"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/017_she_wore_warm_fleecy_woolen_overalls.tract",
+   "bytes": 497349,
+   "sha256": "3afbaa4344ef15353dd6f018f0cf22395e12fe92b877286f70aaf5b943c035c1"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/018_alfalfa_is_healthy_for_you.tract",
+   "bytes": 386152,
+   "sha256": "63935afed0c9efd5568dfdcf0156e8ad6bbd12e2d737c76254f3ae8e97335fa9"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/019_when_all_else_fails_use_force.tract",
+   "bytes": 393745,
+   "sha256": "20b95508020762f947fed3a59d62c8e829368ac61497833378e612bc1a44c5d6"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/020_although_always_alone_we_survive.tract",
+   "bytes": 428961,
+   "sha256": "d6866373c2a386a246689c34eec7af3e2eac4a790e94ac44cf1745912f7b4e97"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/021_only_lawyers_love_millionaires.tract",
+   "bytes": 430948,
+   "sha256": "90c271a2e8d7413e6b2341be625b6fc38e3c63babede1e1cacf5b3afbdfe72ce"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/022_did_dad_do_academic_bidding.tract",
+   "bytes": 406621,
+   "sha256": "07ed81748b2d31f8a95494818a8cb731a572f996fd8d2c508dfbc7243f50b93a"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/023_help_greg_to_pick_a_peck_of_potatoes.tract",
+   "bytes": 519566,
+   "sha256": "926aa986fe2167fbe4ff6dd354ce2b7a53455499a9d9cde542e8057fd07ebc61"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/024_a_good_attitude_is_unbeatable.tract",
+   "bytes": 404191,
+   "sha256": "34f868119bb73196aa479d4e1db0ba890db4fce226593932df6830fd2b3cbeed"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/covtl/025_coconut_cream_pie_makes_a_nice_dessert.tract",
+   "bytes": 564272,
+   "sha256": "83f4e976c85d278e80c1035e3dd0363a3790566266318e70da78270a731c3ec1"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/001_this_was_easy_for_us_tract_sequence.txt",
+   "bytes": 158942,
+   "sha256": "945983a1eed5c03d86f3cee5d501de80b5b751ddc88d785c434ab89fd214791d"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/002_jane_may_earn_more_money_by_working_hard_tract_sequence.txt",
+   "bytes": 247362,
+   "sha256": "1d2b3862b21f01c2e41f0224751e9e25d424a4304b54aa67a8cf02a06ab8747a"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/003_she_is_thinner_than_i_am_tract_sequence.txt",
+   "bytes": 150761,
+   "sha256": "d42557bff4b47c7de8944397e43b8b62fb8f52d1838ef1754bec46645a11318d"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/004_bright_sunshine_shimmers_on_the_ocean_tract_sequence.txt",
+   "bytes": 236495,
+   "sha256": "2f8b46e954142912a05a2dd3104dca6ba0be417d4225eea63496ee2213b332bb"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/005_nothing_is_as_offensive_as_innocence_tract_sequence.txt",
+   "bytes": 243929,
+   "sha256": "229f5484ff27c264f1564180943deef7eec5b6742c64561668f4076fc0063c61"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/006_why_yell_or_worry_over_silly_items_tract_sequence.txt",
+   "bytes": 231099,
+   "sha256": "5c864ab0d4cd5ae356dfa25fee100f310c7a0cc5d554c90e93817e9132ffe77f"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/007_where_were_you_while_we_were_away_tract_sequence.txt",
+   "bytes": 178606,
+   "sha256": "2f61b41f04218179a48f00ba39cc75fec4592c44baa2e728fcce3048b8e30581"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/008_are_your_grades_higher_or_lower_than_nancy_s_tract_sequence.txt",
+   "bytes": 271816,
+   "sha256": "2b32095f79118d2b852f525efa3d889185c1b5a5e550437cfb44c19699115cdf"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/009_he_will_allow_a_rare_lie_tract_sequence.txt",
+   "bytes": 143167,
+   "sha256": "4fe1b39ee21f4e357bd0d91af0a39835a5dbc7096215cc32ff99c37088e84d54"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/010_will_robin_wear_a_yellow_lily_tract_sequence.txt",
+   "bytes": 179960,
+   "sha256": "20beb6bc38bf6b35350511e8793fc8afc2d5a591ae737afcbba4418aea14576b"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/011_swing_your_arm_as_high_as_you_can_tract_sequence.txt",
+   "bytes": 213807,
+   "sha256": "ba902267ce78077573e79e849bd272f17f6470d9328668d14218814832fb1f78"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/012_before_thursday_s_exam_review_every_formula_tract_sequence.txt",
+   "bytes": 336205,
+   "sha256": "4af4b398bd030612f0341a22c1c77da52f3f32218e1881b0d92ef37026f4ddad"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/013_the_museum_hires_musicians_every_evening_tract_sequence.txt",
+   "bytes": 325475,
+   "sha256": "5152fac7fdc90dac6f8b746353b1f9937bdc7d2b5b093adcb82bd8edf152426b"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/014_a_roll_of_wire_lay_near_the_wall_tract_sequence.txt",
+   "bytes": 192531,
+   "sha256": "505a7002db73b1c35de613c270f0387c2c832b10b74c9a74bd4ec6d34d4a9772"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/015_carl_lives_in_a_lively_home_tract_sequence.txt",
+   "bytes": 181963,
+   "sha256": "035b6cf32611ecf7ff205bb5093256e5699ca08dd017a190f434ca3ef949b9d3"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/016_alimony_harms_a_divorced_man_s_wealth_tract_sequence.txt",
+   "bytes": 254705,
+   "sha256": "70101b1df0837a6358a986601516a6244296df800472a5c7eb20d7e6a6491e25"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/017_she_wore_warm_fleecy_woolen_overalls_tract_sequence.txt",
+   "bytes": 252849,
+   "sha256": "edc97568e79f26ebd4addbf2ed237ce07915b206695ea5fa4c95d91f901a3339"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/018_alfalfa_is_healthy_for_you_tract_sequence.txt",
+   "bytes": 196440,
+   "sha256": "2afdead4a023ce568e18b9a22f558b82451383c65cc6785bb9563b65a0fd07ed"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/019_when_all_else_fails_use_force_tract_sequence.txt",
+   "bytes": 203451,
+   "sha256": "6e94ea8a9f6ff754d0e70fe813e33598616a7745a7b50d035bd638dcd6479492"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/020_although_always_alone_we_survive_tract_sequence.txt",
+   "bytes": 208493,
+   "sha256": "941b2d11dd4660ff80e1cd75f40b43ab11d3677fea11561eebae0e01eba20e4f"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/021_only_lawyers_love_millionaires_tract_sequence.txt",
+   "bytes": 198383,
+   "sha256": "9d90d45c643fa227a8a31941e9275b5b64d16243b67b80f38e91a9b6bcebf5dd"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/022_did_dad_do_academic_bidding_tract_sequence.txt",
+   "bytes": 156230,
+   "sha256": "305948000028c9259f5292284fafdba532cea8abdcb18a7fdb1cb6ea0a57b476"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/023_help_greg_to_pick_a_peck_of_potatoes_tract_sequence.txt",
+   "bytes": 215488,
+   "sha256": "9a6613deec313a029dede763e2252265f0ecb53568419abd9646cfa41ad85b3f"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/024_a_good_attitude_is_unbeatable_tract_sequence.txt",
+   "bytes": 171184,
+   "sha256": "09da264246e69aa96276e2856705ffb9fedfb51e2c42c74fcfcb270159d5d30d"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/vtl/025_coconut_cream_pie_makes_a_nice_dessert_tract_sequence.txt",
+   "bytes": 252874,
+   "sha256": "e17fe0c3df4345212f765579f6cfa7791637fb4a652aa7f027eebe68edf1c8de"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/001_this_was_easy_for_us.tract",
+   "bytes": 157127,
+   "sha256": "320235565028d8adb46ef60bd7bc04105557a6bc51eb9063561a729170d23dce"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/002_jane_may_earn_more_money_by_working_hard.tract",
+   "bytes": 283623,
+   "sha256": "bc6d0fff337c258c900ea8e3a9b9d92206820279102f2ba5a7e87b7f9b1de10e"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/003_she_is_thinner_than_i_am.tract",
+   "bytes": 189866,
+   "sha256": "c4b5247851a2ff685320f9993f020a80170e0d92df663569903a93bec1db1078"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/004_bright_sunshine_shimmers_on_the_ocean.tract",
+   "bytes": 275593,
+   "sha256": "f6fc91d2695b813384387642dd19bc43884a3bec1fd2ca0b1972f1f02921fd2c"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/005_nothing_is_as_offensive_as_innocence.tract",
+   "bytes": 270144,
+   "sha256": "0598850e87164055b9e2da1560972e74bf9abd05fbef4002e9f3e91e07badaaa"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/006_why_yell_or_worry_over_silly_items.tract",
+   "bytes": 286479,
+   "sha256": "b4d9328ee4ed5797bb2a4e56320fceb7466268556d2ff0379e15d92fd686a956"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/007_where_were_you_while_we_were_away.tract",
+   "bytes": 215450,
+   "sha256": "ba68fb2d67696e322c11c284e99d900f3ef4cf523fe377bbf8aa8505190a93c5"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/008_are_your_grades_higher_or_lower_than_nancy_s.tract",
+   "bytes": 337233,
+   "sha256": "c8886caabcae51407adf01b03289a643480b6d0b83797a80c1d2868328b1b008"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/009_he_will_allow_a_rare_lie.tract",
+   "bytes": 211094,
+   "sha256": "749575e32b4c7860520771150156adfa3f2d675469743d48df08499bda042125"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/010_will_robin_wear_a_yellow_lily.tract",
+   "bytes": 236195,
+   "sha256": "6e5be640eebca3e3ed5b4d57b68dbc865b646e59cf18bb73857a997b2d91ad2a"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/011_swing_your_arm_as_high_as_you_can.tract",
+   "bytes": 233354,
+   "sha256": "5043222e91596bf22fb8eaf1ed6508ef361f4001f3e26eeb860a0b182fe4e5ce"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/012_before_thursday_s_exam_review_every_formula.tract",
+   "bytes": 347324,
+   "sha256": "2ec176ef321661f0fe1afc353124a9c832021a770bc71013f120448e9526a23f"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/013_the_museum_hires_musicians_every_evening.tract",
+   "bytes": 314244,
+   "sha256": "af89110cc5db96183301e8aa8346c482850da47862ad2ac930f112d01954b549"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/014_a_roll_of_wire_lay_near_the_wall.tract",
+   "bytes": 241322,
+   "sha256": "dad7836c1fecaf6bca4ef55488de76b7ec4a1dbd83a82d1fd74525faef4fd26f"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/015_carl_lives_in_a_lively_home.tract",
+   "bytes": 224083,
+   "sha256": "e9da8af4759e1aea2d5fccda7dc746ff0f3ccdc8bd027724a239cb8040f07f1a"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/016_alimony_harms_a_divorced_man_s_wealth.tract",
+   "bytes": 306473,
+   "sha256": "78262a7afc9355316fabe6d7733d5a103e6eeba03ce95b7a1726f7df1068abb5"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/017_she_wore_warm_fleecy_woolen_overalls.tract",
+   "bytes": 281255,
+   "sha256": "0041e419fb45c22239e4e328513de8ada05ad181bcb133d589b9e3730241dffb"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/018_alfalfa_is_healthy_for_you.tract",
+   "bytes": 218491,
+   "sha256": "3697eac0fb86b08deae5bbb72f512599d250fe8106e7a59b258ee2410428da02"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/019_when_all_else_fails_use_force.tract",
+   "bytes": 238286,
+   "sha256": "cd84f81dfd770874be550290321b35fd628a9d9cd4bb2c7e2ab4884b99cd3f1f"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/020_although_always_alone_we_survive.tract",
+   "bytes": 264645,
+   "sha256": "a2d6fd0cbae7ab9f97aa88bd5b5222c30ed8fbad16e8390e1e0a51978851e486"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/021_only_lawyers_love_millionaires.tract",
+   "bytes": 225888,
+   "sha256": "0b5a50d2990416a138c18dcccc316309d0c00b9e41cdae99b8c80fb104fe7611"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/022_did_dad_do_academic_bidding.tract",
+   "bytes": 235952,
+   "sha256": "8be2f68297296a26475fb4389597b03da1d25fe49f47a6e94b77585761443358"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/023_help_greg_to_pick_a_peck_of_potatoes.tract",
+   "bytes": 265944,
+   "sha256": "bf18928c329f1eca9c80a25235d9db0223b0b9104555ec4fd0102260246ddf89"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/024_a_good_attitude_is_unbeatable.tract",
+   "bytes": 228487,
+   "sha256": "f41b9b0d1cd14fa3bd943174d0339c7f7a98457bb1eb7489fe39929e89d2f3d6"
+  },
+  {
+   "path": "tt2-synth-timit25/tract/tt2/025_coconut_cream_pie_makes_a_nice_dessert.tract",
+   "bytes": 281302,
+   "sha256": "976f2e4a347c51b67768788a2d6724add48970add10a75aae0655de071457199"
+  },
+  {
+   "path": "tt2-synth-timit25/comparison.html",
+   "bytes": 12352707,
+   "sha256": "8689c1879bf374821c92561b4a88738268db4f4fc26b33e7e327de6fcdc19438"
+  },
+  {
+   "path": "tt2-synth-timit25/campaign_data.json",
+   "bytes": 610548,
+   "sha256": "9e133402c547d39f019fc95594fe10c532df510ed92099b4486a6c2605df6b01"
+  },
+  {
+   "path": "tt2-synth-timit25/README.md",
+   "bytes": 11286,
+   "sha256": "8909a49bd48d994e83e66e33b4f7c96de752513d5ae1582e51161dccfd6bf444"
+  }
+ ]
+}

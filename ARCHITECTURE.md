@@ -102,12 +102,17 @@ vtl_vs_covtl_campaign/
     │   ├── ema_tracks/tdx_usctimit.json  # 25 real TDx tracks + corr(TDx, F2)
     │   ├── segmentation.json        # the -32 dB gate segmentation (.trans-validated)
     │   └── report/                  # campaign report, pixel QC, per-block render meta
-    └── tt2_build/                   # [fourth frame] TT2-inverted tracts re-synthesized
-        ├── audio/                   #   with VTL: 25 WAVs (44.1 kHz, 441 Hz frame clock)
-        ├── videos_tt2vtl/           # 25 coil-overlay MP4s (110 fps, patch-EMA dots)
-        ├── ema_tracks/tdx_tt2vtl.json    # F2 + TDx + corr + durations (25 sentences)
-        └── report/                  # pixel QC (21/25 strict, 4 documented anchor
-                                     #   coincidences) + campaign QC
+    ├── tt2_build/                   # [fourth frame] TT2-inverted tracts re-synthesized
+    │   ├── audio/                   #   with VTL: 25 WAVs (44.1 kHz, 441 Hz frame clock)
+    │   ├── videos_tt2vtl/           # 25 coil-overlay MP4s (110 fps, patch-EMA dots)
+    │   ├── ema_tracks/tdx_tt2vtl.json    # F2 + TDx + corr + durations (25 sentences)
+    │   └── report/                  # pixel QC (21/25 strict, 4 documented anchor
+    │                                #   coincidences) + campaign QC
+    └── tt2_synth/                    # [sound campaign] TT2 NEURAL synthesis of the three
+        ├── synth/tt2_from_{covtl,vtl,tt2}/  # tract sets: 75 wav (16 kHz) + audio_real/
+        │                                #   (25 real reference wav) + self-contained
+        │                                #   comparison.html (12 MB) + campaign_data.json
+        └── README.md                # campaign overview (US English)
 ```
 
 External tooling (not part of the tree, not redistributed): the EMA edition
@@ -394,6 +399,24 @@ between them are pure engine differences. The direct TT2-neural comparison
 was abandoned as not comparable; only the VTL-replayed tracts are shipped.
 The full TT2→VTL pipeline is documented in `docs/tt2_vtl/`
 (`tt2_vtl_pipeline_doc.pdf`, US English, with the LaTeX source and figures).
+### (d) Sound-comparison flow — TT2 neural synthesis of the three tract sets
+
+```
+timit25/tract/{covtl,vtl,tt2} (this repository)
+──► tt2-vtl-pipeline, tt2 backend: TractSequence.load (header-rate aware)
+    → tract_to_motor_series(441 Hz) → tt2.motor_to_speech (Conformer +
+      HiFi-GAN + TitaNet), conditioning voice = each side's physical twin
+    (assets/covtl, assets/vtl, tt2_build/audio) → 75 wav 16 kHz
+──► F2 (campaign LPC) + TDx (vtl-patch-ema, same side's tract) →
+    timit25/tt2_synth/ (synth/tt2_from_{covtl,vtl,tt2}/, audio_real/,
+    comparison.html self-contained, campaign_data.json)
+```
+
+Tract duration fixes the neural wav duration (covtl ×2.05 / vtl ×1.09 /
+tt2 ×0.98 vs the real 50.57 s); the ×1.10 stretch of the 441 Hz tt2 set
+(hard-coded sr=400 loader) was detected and corrected. Full details and
+checks in `timit25/tt2_synth/README.md`.
+
 The delivered four-modality self-contained page (118 MB) exceeds GitHub's
 100 MB per-file limit as raw HTML and is committed as the ZIP archive
 `timit25/comparison_embedded_usctimit_4modality.zip` (84 MB, the same page
