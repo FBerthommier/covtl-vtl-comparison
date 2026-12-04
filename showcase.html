@@ -61,6 +61,10 @@
   .panel.vtl .f2-cap b, .panel.vtl .tdx-cap b { color: #9a3412; }
   .panel.tt2 .f2-cap b, .panel.tt2 .tdx-cap b { color: #5b21b6; }
   .panel.usctimit .f2-cap b { color: #065f46; }
+  .video-wrap { background: #000; }
+  .video-wrap video { display: block; width: 100%; max-height: 240px; }
+  .video-cap { font-size: .7rem; color: var(--muted); padding: .3rem .7rem .35rem;
+    border-top: 1px solid var(--line); background: #fff; line-height: 1.35; }
   .f2-wrap, .tdx-wrap { position: relative; }
   .f2-wrap canvas { display: block; width: 100%; height: 104px; }
   .tdx-wrap canvas { display: block; width: 100%; height: 88px; }
@@ -77,7 +81,7 @@
   recording. Every audible difference comes from the tract; the engine is the constant.</p>
   <div class="chips">
   <span class="chip">10 sentences &middot; 3 tract sets &middot; 1 neural engine</span>
-  <span class="chip">audio-free exhibit &middot; tracks only</span>
+  <span class="chip">videos + F2/TDx tracks &middot; audio-free page</span>
 </div>
 </header>
 <main>
@@ -88,7 +92,7 @@
     <b style="background:var(--vtl)">TT2 &larr; VTL tract (neural)</b>
     <b style="background:var(--tt2)">TT2 &larr; TT2-inversion tract (neural)</b>
   </div>
-  <p>Each card shows, per side, the <b>F2 trajectory</b> (LPC tracking, 10 ms hop; gaps are
+  <p>Each card shows, per side, the <b>video of the tract</b> (the real rtMRI recording, or the physical VTL/COVTL render of the same tract — the neural engine is audio-only), the <b>F2 trajectory</b> (LPC tracking, 10 ms hop; gaps are
   silent periods) and the <b>simulated EMA TDx track</b> (tongue-dorsum coil on that side own
   tract). Durations isolate the front-end tempo policy: COVTL speaks at its own pace, VTL at
   intrinsic phone durations, TT2-inversion tracks the real recording.</p>
@@ -112,21 +116,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/001_this_was_easy_for_us.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 2190&ndash;3352 Hz &middot; voiced 63% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/001_this_was_easy_for_us.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 2104&ndash;3757 Hz &middot; voiced 93% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.96&ndash;2.69 cm &middot; corr(TDx, F2) +0.27 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/001_this_was_easy_for_us.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1894&ndash;4004 Hz &middot; voiced 64% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.93&ndash;2.52 cm &middot; corr(TDx, F2) +0.20 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/001_this_was_easy_for_us.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 2022&ndash;3833 Hz &middot; voiced 65% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.67&ndash;2.39 cm &middot; corr(TDx, F2) -0.08 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -146,21 +162,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/002_jane_may_earn_more_money_by_working_hard.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1524&ndash;3857 Hz &middot; voiced 36% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/002_jane_may_earn_more_money_by_working_hard.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1586&ndash;3750 Hz &middot; voiced 79% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.04&ndash;2.98 cm &middot; corr(TDx, F2) +0.14 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/002_jane_may_earn_more_money_by_working_hard.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1672&ndash;3225 Hz &middot; voiced 38% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.35&ndash;1.71 cm &middot; corr(TDx, F2) +0.30 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/002_jane_may_earn_more_money_by_working_hard.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 2094&ndash;3125 Hz &middot; voiced 59% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.95&ndash;2.72 cm &middot; corr(TDx, F2) +0.24 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -180,21 +208,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/003_she_is_thinner_than_i_am.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1090&ndash;3684 Hz &middot; voiced 52% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/003_she_is_thinner_than_i_am.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1970&ndash;3860 Hz &middot; voiced 96% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.62&ndash;3.05 cm &middot; corr(TDx, F2) +0.21 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/003_she_is_thinner_than_i_am.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 2086&ndash;3667 Hz &middot; voiced 35% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.54&ndash;1.79 cm &middot; corr(TDx, F2) -0.03 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/003_she_is_thinner_than_i_am.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 2171&ndash;3784 Hz &middot; voiced 28% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.14&ndash;1.94 cm &middot; corr(TDx, F2) +0.30 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -214,21 +254,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/004_bright_sunshine_shimmers_on_the_ocean.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1834&ndash;3822 Hz &middot; voiced 74% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/004_bright_sunshine_shimmers_on_the_ocean.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1944&ndash;3936 Hz &middot; voiced 94% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.66&ndash;3.04 cm &middot; corr(TDx, F2) +0.20 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/004_bright_sunshine_shimmers_on_the_ocean.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1368&ndash;3765 Hz &middot; voiced 44% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.18&ndash;3.06 cm &middot; corr(TDx, F2) -0.30 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/004_bright_sunshine_shimmers_on_the_ocean.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1561&ndash;3783 Hz &middot; voiced 49% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.34&ndash;3.54 cm &middot; corr(TDx, F2) -0.09 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -248,21 +300,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/005_nothing_is_as_offensive_as_innocence.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 889&ndash;3329 Hz &middot; voiced 85% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/005_nothing_is_as_offensive_as_innocence.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1778&ndash;4026 Hz &middot; voiced 87% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.54&ndash;2.88 cm &middot; corr(TDx, F2) +0.29 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/005_nothing_is_as_offensive_as_innocence.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1854&ndash;3834 Hz &middot; voiced 66% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.60&ndash;2.69 cm &middot; corr(TDx, F2) -0.23 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/005_nothing_is_as_offensive_as_innocence.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1178&ndash;3764 Hz &middot; voiced 43% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.99&ndash;2.02 cm &middot; corr(TDx, F2) +0.06 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -282,21 +346,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/006_why_yell_or_worry_over_silly_items.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1757&ndash;3346 Hz &middot; voiced 56% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/006_why_yell_or_worry_over_silly_items.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1906&ndash;3808 Hz &middot; voiced 94% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.75&ndash;3.01 cm &middot; corr(TDx, F2) +0.16 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/006_why_yell_or_worry_over_silly_items.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1904&ndash;3908 Hz &middot; voiced 77% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.16&ndash;3.40 cm &middot; corr(TDx, F2) +0.31 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/006_why_yell_or_worry_over_silly_items.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 964&ndash;3694 Hz &middot; voiced 33% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.06&ndash;1.94 cm &middot; corr(TDx, F2) -0.17 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -316,21 +392,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/007_where_were_you_while_we_were_away.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1703&ndash;3816 Hz &middot; voiced 37% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/007_where_were_you_while_we_were_away.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1860&ndash;3735 Hz &middot; voiced 94% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.20&ndash;3.05 cm &middot; corr(TDx, F2) +0.06 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/007_where_were_you_while_we_were_away.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1939&ndash;3810 Hz &middot; voiced 59% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.24&ndash;3.39 cm &middot; corr(TDx, F2) +0.17 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/007_where_were_you_while_we_were_away.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1405&ndash;3657 Hz &middot; voiced 59% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.11&ndash;2.02 cm &middot; corr(TDx, F2) +0.13 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -350,21 +438,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/008_are_your_grades_higher_or_lower_than_nancy_s.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1736&ndash;3757 Hz &middot; voiced 40% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/008_are_your_grades_higher_or_lower_than_nancy_s.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1023&ndash;3821 Hz &middot; voiced 92% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.75&ndash;2.90 cm &middot; corr(TDx, F2) +0.08 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/008_are_your_grades_higher_or_lower_than_nancy_s.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1324&ndash;3733 Hz &middot; voiced 51% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.32&ndash;2.95 cm &middot; corr(TDx, F2) +0.16 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/008_are_your_grades_higher_or_lower_than_nancy_s.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 725&ndash;3540 Hz &middot; voiced 45% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.21&ndash;2.12 cm &middot; corr(TDx, F2) +0.15 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -384,21 +484,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/009_he_will_allow_a_rare_lie.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1646&ndash;3906 Hz &middot; voiced 32% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/009_he_will_allow_a_rare_lie.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1625&ndash;3644 Hz &middot; voiced 89% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.24&ndash;2.73 cm &middot; corr(TDx, F2) -0.07 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/009_he_will_allow_a_rare_lie.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 2039&ndash;3579 Hz &middot; voiced 73% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.55&ndash;3.44 cm &middot; corr(TDx, F2) +0.43 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/009_he_will_allow_a_rare_lie.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1027&ndash;3771 Hz &middot; voiced 47% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.15&ndash;2.38 cm &middot; corr(TDx, F2) -0.17 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>
@@ -418,21 +530,33 @@
   <div class="panels">
 <div class="panel usctimit">
   <div class="panel-title">USC-TIMIT real F1 <small>recorded sentence &middot; reference</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/usctimit_build/videos_usctimit/010_will_robin_wear_a_yellow_lily.mp4"></video></div>
+  <div class="video-cap">rtMRI video + the six measured EMA coils (real recording).</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1777&ndash;3804 Hz &middot; voiced 53% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="r" aria-label="real F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap"><b>EMA TDx track</b> &mdash; not shown (no tract for the real side; the measured USC-TIMIT EMA coil lives in the reference repository)</div></div>
 </div>
 <div class="panel covtl">
   <div class="panel-title">TT2 &larr; COVTL tract <small>neural &middot; 400&nbsp;Hz covtl-pipeline tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/covtl/010_will_robin_wear_a_yellow_lily.mp4"></video></div>
+  <div class="video-cap">COVTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1967&ndash;3731 Hz &middot; voiced 96% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="a" aria-label="tt2_from_covtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 0.68&ndash;2.78 cm &middot; corr(TDx, F2) +0.24 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="a" aria-label="tt2_from_covtl TDx track"></canvas></div></div>
 </div>
 <div class="panel vtl">
   <div class="panel-title">TT2 &larr; VTL tract <small>neural &middot; native VTL-format tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/assets/vtl/010_will_robin_wear_a_yellow_lily.mp4"></video></div>
+  <div class="video-cap">VTL physical video of the SAME tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1949&ndash;3531 Hz &middot; voiced 69% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="b" aria-label="tt2_from_vtl F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.27&ndash;3.14 cm &middot; corr(TDx, F2) +0.55 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="b" aria-label="tt2_from_vtl TDx track"></canvas></div></div>
 </div>
 <div class="panel tt2">
   <div class="panel-title">TT2 &larr; TT2-inversion tract <small>neural &middot; 441&nbsp;Hz inversion tract</small></div>
+  <div class="video-wrap"><video controls muted preload="metadata" src="timit25/tt2_build/videos_tt2vtl/010_will_robin_wear_a_yellow_lily.mp4"></video></div>
+  <div class="video-cap">VTL replay of the tract — the neural side is audio-only.</div>
+
   <div class="f2-block"><div class="f2-cap"><b>F2 trajectory</b> &mdash; LPC tracking &middot; 10 ms hop &middot; 1658&ndash;3464 Hz &middot; voiced 47% <span class="dim">&middot; gaps = silent periods</span></div><div class="f2-wrap"><canvas class="f2" data-side="c" aria-label="tt2_from_tt2 F2 trajectory"></canvas></div></div>
   <div class="tdx-block"><div class="tdx-cap" title="Pearson corr(TDx, F2) over the frames where both tracks are defined"><b>EMA TDx track</b> &mdash; tongue dorsum (TD) x &middot; cm, +x forward &middot; 1.62&ndash;3.79 cm &middot; corr(TDx, F2) +0.49 <span class="dim">&middot; simulated coil (T3) on this side own tract</span></div><div class="tdx-wrap"><canvas class="tdx" data-side="c" aria-label="tt2_from_tt2 TDx track"></canvas></div></div>
 </div>

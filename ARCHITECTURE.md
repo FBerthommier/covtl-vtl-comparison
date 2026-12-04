@@ -10,8 +10,9 @@ end-to-end processing flow of both campaigns. US English edition.
 ```
 vtl_vs_covtl_campaign/
 ├── README.md                        # repository overview: all campaigns, usage, credits
-├── showcase.html                   # audio-free exhibit: 10 sentences x 4 modalities,
-│                                    #   F2 + TDx tracks only (143 KB, self-contained)
+├── showcase.html                   # exhibit: 10 sentences x 4 modalities with
+│                                    #   tract videos + F2/TDx tracks (152 KB,
+│                                    #   self-contained; videos referenced locally)
 ├── ARCHITECTURE.md                  # this file
 ├── LICENSE                          # MIT - repository code
 ├── LICENSES.md                      # data licensing (CC BY 4.0) and reuse terms
