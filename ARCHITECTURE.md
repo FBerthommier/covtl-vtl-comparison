@@ -10,9 +10,11 @@ end-to-end processing flow of both campaigns. US English edition.
 ```
 vtl_vs_covtl_campaign/
 ├── README.md                        # repository overview: all campaigns, usage, credits
-├── showcase.html                   # exhibit: 10 sentences x 4 modalities with
-│                                    #   tract videos + F2/TDx tracks (152 KB,
-│                                    #   self-contained; videos referenced locally)
+├── showcase.html                   # exhibit: unbiased articulatory comparison,
+│                                    #   10 sentences x 4 modalities (VTL / COVTL /
+│                                    #   real / TT2→VTL), each panel with its OWN
+│                                    #   video + F2 + TDx (451 KB, reduced from
+│                                    #   timit25/comparison_usctimit.html)
 ├── ARCHITECTURE.md                  # this file
 ├── LICENSE                          # MIT - repository code
 ├── LICENSES.md                      # data licensing (CC BY 4.0) and reuse terms
