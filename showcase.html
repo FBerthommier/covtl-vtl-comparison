@@ -119,42 +119,34 @@
 
 <header>
   <h1>Articulatory showcase — four tract-driven modalities (10 sentences)</h1>
-  <p class="sub">The TIMIT-25 matched-pair campaign, extended with a third, <b>real</b> modality
-  (USC-TIMIT speaker F1: real-time <b>MRI</b> + <b>measured EMA</b>, block-level CTW realignment,
-  silences reduced) and with a <b>fourth frame</b>: the same real audio <b>inverted into articulation by
-  TensorTract2</b> (speech_to_motor, 441 Hz), the resulting <b>.tract</b> set being re-synthesized here
-  <b>with VTL</b> (VTL 2.4 + JD3, the tract's true 441 Hz frame clock) — in the same conditions as the
-  campaign's previous simulations with the patch-EMA (coil-overlay videos, F2 and TDx protocols).
-  Every sentence shows <b>four panels</b> — two text-driven engines, one real speaker, and the
-  inversion-driven tract — each with its six-coil video, its F2 strip and its TDx strip on the
-  same shared cm scale.</p>
-  <div class="chips">
-    <span class="chip">25 sentences × 4 modalities · 100 coil videos</span>
-    <span class="chip">real modality: USC-TIMIT F1 — rtMRI 68×68 @ 25 Hz + EMA 6 coils @ 100.08 Hz</span>
-    <span class="chip">4th frame: TT2 inversion (speech_to_motor, 441 Hz) → VTL 2.4 + JD3, same conditions as the previous patch-EMA simulations</span>
-    <span class="chip">block realignment (SPARC-CTW on 001_005, audio-DTW on 006_025) then per-sentence cut, silences reduced</span>
-    <span class="chip">corr(TDx, F2): simulated +0.25 · real +0.36 · TT2&rarr;VTL +0.15</span>
-    <span class="chip">videos @ 100/110 fps — one articulatory state per frame</span>
-    <span class="chip">December 3, 2026</span>
-  </div>
+  <p class="sub">Four articulatory sources, ten TIMIT sentences, one exhibit: 
+  <b style="background:var(--vtl)">VTL</b> and <b style="background:var(--covtl)">COVTL</b> 
+  synthesized from text, <b style="background:var(--real)">real USC-TIMIT speech</b> 
+  (speaker F1, rtMRI + measured EMA), and the 
+  <b style="background:var(--tt2)">TT2-inverted tract</b> 
+  (TensorTract2 inversion of the real audio) re-synthesized with VTL — 
+  each panel showing its own video, its own F2 track and its own TDx track — 
+  an <b>unbiased by construction</b> comparison. The full 25-sentence campaign and 
+  its methods live in <a href="timit25/comparison_usctimit.html">the four-modality 
+  campaign page</a>.</p>
 </header>
 
 <main>
 
 <section id="about">
-  <p><b>Unbiased by construction</b> — every panel is a pure articulatory source: it shows <b>its own tract's physical video</b>, its own LPC F2 track and its own TDx track. The TT2 panel is the TT2-inverted tract re-synthesized with VTL, with its own F2, wav and TDx (not the neural engine, which is audio-only).</p>
-  <h2>About this campaign (TIMIT-25, four modalities)</h2>
-  <p>The campaign series compares two articulatory speech-synthesis engines on
-  <b>10 exhibit sentences (of the 10 exhibit sentences (of the 25 TIMIT prompts))</b>, each synthesized as a matched pair with the same JD3 speaker
-  (VTL 2.3 natural intrinsic durations vs COVTL/VTL 2.4 engine-default timing + expressive
-  prosody). This edition adds the <b>reference the models are trying to imitate: a real
-  human recording of exactly those 25 sentences</b> — speaker F1 of the USC-TIMIT corpus
-  (Narayanan et al. 2014), the corpus the sensor naming and the EMA-coil protocol of this
-  campaign follow. The real modality is not synthesized: it is the measured articulation of
-  one speaker, recorded twice — once in the <b>EMA session</b> (six coils at 100.08 Hz + audio
-  22.05 kHz) and once in the <b>MRI session</b> (real-time mid-sagittal MRI 68×68 px at 25 Hz +
-  audio) — and the two sessions are realigned here <b>block by block</b> (5 sentences per block)
-  before being cut into sentences.</p>
+  <p>Each sentence is shown as four panels. 
+  <b style="background:var(--vtl)">VTL 2.3</b> and 
+  <b style="background:var(--covtl)">COVTL / VTL 2.4</b> synthesize the sentence from 
+  text with the same JD3 speaker; 
+  <b style="background:var(--real)">USC-TIMIT F1</b> is the real reference — speaker F1 of 
+  the USC-TIMIT corpus (Narayanan et al. 2014), rtMRI + measured EMA realigned and cut 
+  per sentence; <b style="background:var(--tt2)">TT2&rarr;VTL</b> is the same real audio 
+  <i>inverted into articulation by TensorTract2</i> and replayed with VTL — its own 
+  simulation, with its own F2, wav and TDx (the neural engine itself is audio-only). 
+  Every panel carries its own six-coil video, its own LPC F2 track and its own TDx 
+  track on a shared cm scale — nothing is cross-contrasted between modalities. 
+  Protocols, realignment and per-modality reports: 
+  <a href="timit25/comparison_usctimit.html">the full campaign page</a>.</p>
   <div class="mod-legend">
     <span><b style="background:var(--vtl)">VTL 2.3</b> simulated · natural intrinsic durations</span>
     <span><b style="background:var(--covtl)">COVTL / VTL 2.4</b> simulated · default timing + expressive prosody</span>
@@ -168,148 +160,25 @@
     <span><span class="dot" style="background:#3cc8ff"></span><b>UL</b> — upper lip</span>
     <span><span class="dot" style="background:#3c82ff"></span><b>LL</b> — lower lip</span>
     <span><span class="dot" style="background:#b43cff"></span><b>JT</b> — jaw / incisor junction</span>
-    <span class="dim">same six-sensor set and colors in all three panels</span>
+    <span class="dim">same six-sensor set and colors in every panel</span>
   </div>
-
-  <h3>How the real modality was built</h3>
-  <p>The blocks of 5 sentences were realigned <b>before cutting</b>, then the
-  sentences were cut on the EMA timeline (the cut windows are
-  realignment-independent). Block 001_005 — the reference block — by
-  <b>SPARC-based CTW</b>: the two session recordings are represented by their
-  SPARC-estimated articulatory trajectories (WavLM-based inversion, 12 channels
-  @ 50 Hz), and the CTW path (tslearn) between the two estimates maps every
-  EMA-session frame to its matching MRI-session instant — the CTW absorbs an
-  inter-session drift of <b>+34 frames (+0.68 s)</b> at the end of the block,
-  with a 12-channel mean correlation of <b>|r| = 0.76</b> between the sessions'
-  estimates (the values documented in the tools repository's README). Blocks
-  006_010–021_025 use the repository's other validated alignment, its
-  <b>audio MFCC-DTW</b> (wrapvideo parameters), applied <b>at block level</b>:
-  one DTW per block through the five sentences (the validated sentence gates
-  find exactly 5 clusters on both sessions; the speech streams are aligned
-  continuously, in order, and the inter-sentence silences — never rendered —
-  are excluded), blended with the sentence-anchor linear map and
-  slope-guaranteed so the MRI always advances (a first per-sentence attempt
-  left frozen stretches of up to 0.95 s on ten sentences; the block-level
-  variant holds the worst frozen stretch at 0.06 s — block-1 level). The
-  Hugging Face hub (needed for the WavLM weights of the SPARC path) stayed
-  hard rate-limited (HTTP 429) for this whole session; the per-block method
-  is recorded in <code>usctimit_build/report/</code>. Either way the <b>MRI
-  video is warped onto the EMA timeline</b> (the measured EMA and its audio
-  stay native and untouched — exactly the reference timeline of the composite
-  videos of <code>usctimit-articulatory-tools</code>). The sentences are then
-  cut on the EMA timeline with a noise-robust gate (100 ms-median RMS
-  envelope, −32 dB), validated against the corpus <code>.trans</code> of the
-  first block (5 sentences found, boundary deviations within ±100 ms;
-  inter-sentence silences reduced to 100/150 ms margins). The videos draw the
-  measured coils on the mirrored MRI with the repository's calibrated
-  projection (the historical plot2irm recipe, head-translation registration
-  by phase correlation) — pixel-verified against the repository's own
-  composite renderer (all six coils within 1.1 px).</p>
-  <p><b>Documented limits of the projection</b> (the repository's own methodological audit,
-  <code>AUDIT_PROJECTION_EMA_IRM.md</code>): the EMA→MRI recipe is an empirical calibration —
-  two affine groups (tongue vs lips-jaw) with fixed anisotropic scales instead of the paper's
-  single rigid transform, translation-only registration (no rotation), and the tongue-tip
-  pellet sits ~5 mm behind the anatomical tip. The composite is therefore an overlay
-  <i>demonstrator</i>, not a measurement instrument; the TDx/F2 analyses below use the raw
-  measured EMA coordinates, which carry none of these limits.</p>
-
-  <h3>How the fourth frame was built</h3>
-  <p>The fourth panel answers the inversion question the first three ask in the opposite direction:
-  instead of synthesizing from text, it takes the <b>real audio of speaker F1</b> (the same cut WAVs as
-  the real modality), runs <b>TensorTract2's acoustic-to-articulatory inversion</b>
-  (<code>speech_to_motor(msrs_type='vtl')</code>, WavLM-large encoder + Conformer decoder) and gets
-  ONE 441 Hz motor series per sentence — 19 supra-glottal + 11 glottal parameters, the VTL
-  <code>.tract</code> exchange format. That single tract set is then re-synthesized here
-  <b>with VTL, in the same conditions as the campaign's previous simulations with the patch-EMA</b>:
-  vocaltractlab-cython (VTL 2.4) + the <b>JD3</b> speaker, 44.1 kHz 16-bit PCM — at the tract's
-  <b>true 441 Hz frame clock</b> (100 audio samples per tract frame; the engine's default
-  110-sample state clock of 400.9 Hz would stretch it by ×1.10). The coil-overlay videos, the F2
-  strip and the TDx strip follow the exact campaign protocols: the same v2 material-point tracker
-  (six coils, USC-TIMIT naming) at every 4th tract frame (110 fps — one articulatory state per
-  video frame, no interpolation, like the 100 fps videos of the 400 Hz tracts), the same LPC F2
-  tracker, the same silence gate and smoothing, so all four TDx strips of a sentence read on one
-  shared cm scale. Because the three non-real panels share the inversion's articulatory estimate,
-  every audible and visible difference between them is an <b>engine</b> difference, never an
-  inversion difference. One honest caveat of the inverted tracts: the neural inversion sometimes
-  produces tongue contours on which the material-point tracker's adjacent anchors collapse onto
-  the same contour point (on sentence 010 the TB/TD anchors coincide on 156/205 frames) — the drawn
-  positions are always the tracked positions, so at exact coincidence the later-drawn dot covers
-  the earlier one; the 4 videos concerned pass at their other sampled frames
-  (<code>tt2_build/report/qc_pixels_tt2vtl.json</code>).</p>
-
-  <h3>How to read the four TDx tracks</h3>
-  <p>Each panel's TDx strip is the tongue-dorsum x coordinate on the same protocol
-  (10 ms hop, same silence gate, same smoothing, gaps = silent periods), and the four
-  strips of a sentence share one cm scale. Read them side by side: the <b>real speaker</b>'s
-  TDx spans -5.0–3.7 cm like the simulated ones (same sensor conventions),
-  but its <b>corr(TDx, F2) averages +0.36</b> (|r| ≥ 0.6 on 5/25) — between
-  the two engines (VTL +0.44, COVTL +0.05)
-  and the inversion-driven tract (TT2&rarr;VTL +0.15, |r| ≥ 0.6 on 3/25 —
-  a single dorsum coordinate of an <i>inverted</i> tract carries the same structural limit).
-  The real data also shows what a single dorsum coordinate cannot encode: on the real speaker,
-  F2 follows the dorsum <b>height</b> and radial distance at least as well as its x
-  (coil diagnostics mean corr: TDy +0.44, TDr −0.51 vs TDx +0.36) — the coarticulation and
-  lip rounding a production model must reproduce.</p>
-
-  <h3>Why the real durations differ from both engines</h3>
-  <p>The real F1 read each TIMIT prompt once per session at her own pace; after the
-  silences are reduced, the sentences run 1.24–2.74 s
-  (mean 2.01 s) — 1.10× the VTL durations on average.
-  The videos start all three players at the same instant and let each run at its own pace;
-  the live pace-gap readouts show the divergence between the real recording and each engine.</p>
 </section>
 
 <section id="summary">
-  <h2>Campaign summary</h2>
+  <h2>At a glance</h2>
   <div class="statchips">
-    <span class="statchip"><b>25</b> sentences × 4 modalities</span>
-    <span class="statchip"><b>100</b> coil videos (100/110 fps)</span>
-    <span class="statchip"><b>50.1 s</b> real audio after silence reduction</span>
+    <span class="statchip"><b>10</b> sentences × 4 modalities</span>
+    <span class="statchip"><b>40</b> coil videos (100/110 fps)</span>
+    <span class="statchip"><b>40</b> panels, each with its own F2 and TDx tracks</span>
     <span class="statchip"><b>+0.36</b> real corr(TDx, F2) — simulated +0.25</span>
-    <span class="statchip"><b>+0.15</b> TT2&rarr;VTL corr(TDx, F2) — 3/25 |r| ≥ 0.6</span>
+    <span class="statchip"><b>+0.15</b> TT2&rarr;VTL corr(TDx, F2)</span>
     <span class="statchip"><b>TD</b> dorsum x range -5.0–3.7 cm (all modalities)</span>
-    <span class="statchip"><b>CTW</b> +34 fr. / |r| 0.76 absorbed on the reference block</span>
-  </div>
-  <div class="tablewrap">
-    <table>
-      <thead>
-        <tr><th>#</th><th class="txt">Sentence</th><th>VTL s</th><th>COVTL s</th>
-        <th>real s</th><th>TT2&rarr;VTL s</th><th>Δ ms</th><th>ratio</th><th>real/VTL</th>
-        <th>TT2/real</th><th>real corr</th><th>TT2 corr</th><th>breath</th><th>F0 σ (st)</th></tr>
-      </thead>
-      <tbody>
-          <tr><td><a href="#s001">001</a></td><td class="txt"><a href="#s001">This was easy for us</a></td><td>1.611</td><td>2.574</td><td>1.240</td><td>1.238</td><td>+963 ms</td><td>&times;1.598</td><td>&times;0.770</td><td>0.998</td><td>+0.34</td><td>+0.80</td><td>0</td><td>1.10 st</td></tr>
-          <tr><td><a href="#s002">002</a></td><td class="txt"><a href="#s002">Jane may earn more money by working hard</a></td><td>2.537</td><td>4.919</td><td>2.240</td><td>2.238</td><td>+2382 ms</td><td>&times;1.939</td><td>&times;0.883</td><td>0.999</td><td>+0.78</td><td>+0.51</td><td>1</td><td>1.41 st</td></tr>
-          <tr><td><a href="#s003">003</a></td><td class="txt"><a href="#s003">She is thinner than I am</a></td><td>1.546</td><td>3.083</td><td>1.500</td><td>1.499</td><td>+1537 ms</td><td>&times;1.994</td><td>&times;0.970</td><td>0.999</td><td>+0.61</td><td>+0.03</td><td>1</td><td>1.36 st</td></tr>
-          <tr><td><a href="#s004">004</a></td><td class="txt"><a href="#s004">Bright sunshine shimmers on the ocean</a></td><td>2.357</td><td>4.540</td><td>2.180</td><td>2.179</td><td>+2183 ms</td><td>&times;1.926</td><td>&times;0.925</td><td>1.000</td><td>+0.48</td><td>+0.42</td><td>1</td><td>1.35 st</td></tr>
-          <tr><td><a href="#s005">005</a></td><td class="txt"><a href="#s005">Nothing is as offensive as innocence</a></td><td>2.432</td><td>4.400</td><td>2.130</td><td>2.138</td><td>+1968 ms</td><td>&times;1.809</td><td>&times;0.876</td><td>1.004</td><td>+0.26</td><td>-0.26</td><td>1</td><td>1.80 st</td></tr>
-          <tr><td><a href="#s006">006</a></td><td class="txt"><a href="#s006">Why yell or worry over silly items</a></td><td>2.402</td><td>4.602</td><td>2.260</td><td>2.259</td><td>+2200 ms</td><td>&times;1.916</td><td>&times;0.941</td><td>0.999</td><td>+0.36</td><td>+0.15</td><td>1</td><td>1.50 st</td></tr>
-          <tr><td><a href="#s007">007</a></td><td class="txt"><a href="#s007">Where were you while we were away?</a></td><td>1.921</td><td>3.662</td><td>1.700</td><td>1.698</td><td>+1741 ms</td><td>&times;1.906</td><td>&times;0.885</td><td>0.999</td><td>+0.41</td><td>-0.16</td><td>1</td><td>1.57 st</td></tr>
-          <tr><td><a href="#s008">008</a></td><td class="txt"><a href="#s008">Are your grades higher or lower than Nancy&#x27;s</a></td><td>2.811</td><td>5.398</td><td>2.650</td><td>2.660</td><td>+2587 ms</td><td>&times;1.920</td><td>&times;0.943</td><td>1.004</td><td>+0.56</td><td>+0.70</td><td>1</td><td>1.25 st</td></tr>
-          <tr><td><a href="#s009">009</a></td><td class="txt"><a href="#s009">He will allow a rare lie</a></td><td>1.551</td><td>3.183</td><td>1.660</td><td>1.660</td><td>+1631 ms</td><td>&times;2.051</td><td>&times;1.070</td><td>1.000</td><td>+0.31</td><td>+0.19</td><td>1</td><td>1.46 st</td></tr>
-          <tr><td><a href="#s010">010</a></td><td class="txt"><a href="#s010">Will robin wear a yellow lily</a></td><td>1.886</td><td>3.741</td><td>1.850</td><td>1.859</td><td>+1856 ms</td><td>&times;1.984</td><td>&times;0.981</td><td>1.005</td><td>+0.15</td><td>+0.35</td><td>1</td><td>1.43 st</td></tr>
-          <tr><td><a href="#s011">011</a></td><td class="txt"><a href="#s011">Swing your arm as high as you can</a></td><td>2.160</td><td>4.061</td><td>1.840</td><td>1.839</td><td>+1901 ms</td><td>&times;1.880</td><td>&times;0.852</td><td>0.999</td><td>+0.51</td><td>+0.43</td><td>1</td><td>1.87 st</td></tr>
-          <tr><td><a href="#s012">012</a></td><td class="txt"><a href="#s012">Before Thursday&#x27;s exam review every formula</a></td><td>3.407</td><td>5.837</td><td>2.740</td><td>2.739</td><td>+2429 ms</td><td>&times;1.713</td><td>&times;0.804</td><td>1.000</td><td>+0.12</td><td>+0.22</td><td>1</td><td>1.15 st</td></tr>
-          <tr><td><a href="#s013">013</a></td><td class="txt"><a href="#s013">The museum hires musicians every evening</a></td><td>3.337</td><td>5.438</td><td>2.470</td><td>2.478</td><td>+2100 ms</td><td>&times;1.629</td><td>&times;0.740</td><td>1.003</td><td>+0.73</td><td>+0.30</td><td>1</td><td>1.07 st</td></tr>
-          <tr><td><a href="#s014">014</a></td><td class="txt"><a href="#s014">A roll of wire lay near the wall</a></td><td>2.010</td><td>3.941</td><td>1.900</td><td>1.898</td><td>+1931 ms</td><td>&times;1.960</td><td>&times;0.945</td><td>0.999</td><td>-0.04</td><td>+0.10</td><td>1</td><td>1.55 st</td></tr>
-          <tr><td><a href="#s015">015</a></td><td class="txt"><a href="#s015">Carl lives in a lively home</a></td><td>1.861</td><td>3.682</td><td>1.760</td><td>1.760</td><td>+1821 ms</td><td>&times;1.979</td><td>&times;0.946</td><td>1.000</td><td>+0.09</td><td>-0.09</td><td>1</td><td>1.54 st</td></tr>
-          <tr><td><a href="#s016">016</a></td><td class="txt"><a href="#s016">Alimony harms a divorced man&#x27;s wealth</a></td><td>2.597</td><td>4.722</td><td>2.420</td><td>2.420</td><td>+2125 ms</td><td>&times;1.818</td><td>&times;0.932</td><td>1.000</td><td>-0.01</td><td>+0.05</td><td>1</td><td>1.43 st</td></tr>
-          <tr><td><a href="#s017">017</a></td><td class="txt"><a href="#s017">She wore warm fleecy woolen overalls</a></td><td>2.577</td><td>4.420</td><td>2.210</td><td>2.220</td><td>+1843 ms</td><td>&times;1.715</td><td>&times;0.858</td><td>1.005</td><td>+0.52</td><td>-0.02</td><td>1</td><td>1.98 st</td></tr>
-          <tr><td><a href="#s018">018</a></td><td class="txt"><a href="#s018">Alfalfa is healthy for you</a></td><td>1.985</td><td>3.432</td><td>1.720</td><td>1.719</td><td>+1447 ms</td><td>&times;1.729</td><td>&times;0.866</td><td>0.999</td><td>+0.27</td><td>+0.08</td><td>0</td><td>1.00 st</td></tr>
-          <tr><td><a href="#s019">019</a></td><td class="txt"><a href="#s019">When all else fails use force</a></td><td>2.080</td><td>3.502</td><td>1.870</td><td>1.880</td><td>+1422 ms</td><td>&times;1.683</td><td>&times;0.899</td><td>1.005</td><td>+0.06</td><td>+0.02</td><td>1</td><td>1.51 st</td></tr>
-          <tr><td><a href="#s020">020</a></td><td class="txt"><a href="#s020">Although always alone we survive</a></td><td>2.200</td><td>3.811</td><td>2.070</td><td>2.079</td><td>+1611 ms</td><td>&times;1.732</td><td>&times;0.941</td><td>1.005</td><td>+0.23</td><td>-0.46</td><td>0</td><td>1.09 st</td></tr>
-          <tr><td><a href="#s021">021</a></td><td class="txt"><a href="#s021">Only lawyers love millionaires</a></td><td>2.070</td><td>3.831</td><td>1.770</td><td>1.778</td><td>+1761 ms</td><td>&times;1.851</td><td>&times;0.855</td><td>1.004</td><td>+0.09</td><td>-0.07</td><td>0</td><td>1.42 st</td></tr>
-          <tr><td><a href="#s022">022</a></td><td class="txt"><a href="#s022">Did dad do academic bidding?</a></td><td>1.596</td><td>3.612</td><td>1.860</td><td>1.859</td><td>+2015 ms</td><td>&times;2.262</td><td>&times;1.165</td><td>1.000</td><td>+0.61</td><td>+0.12</td><td>0</td><td>1.04 st</td></tr>
-          <tr><td><a href="#s023">023</a></td><td class="txt"><a href="#s023">Help greg to pick a peck of potatoes</a></td><td>2.165</td><td>4.620</td><td>2.100</td><td>2.100</td><td>+2454 ms</td><td>&times;2.134</td><td>&times;0.970</td><td>1.000</td><td>+0.56</td><td>-0.04</td><td>1</td><td>1.97 st</td></tr>
-          <tr><td><a href="#s024">024</a></td><td class="txt"><a href="#s024">A good attitude is unbeatable</a></td><td>1.766</td><td>3.592</td><td>1.790</td><td>1.798</td><td>+1826 ms</td><td>&times;2.034</td><td>&times;1.014</td><td>1.005</td><td>+0.31</td><td>-0.41</td><td>0</td><td>1.95 st</td></tr>
-          <tr><td><a href="#s025">025</a></td><td class="txt"><a href="#s025">Coconut cream pie makes a nice dessert</a></td><td>2.547</td><td>5.019</td><td>2.220</td><td>2.220</td><td>+2472 ms</td><td>&times;1.971</td><td>&times;0.872</td><td>1.000</td><td>+0.63</td><td>+0.83</td><td>1</td><td>1.29 st</td></tr>
-      </tbody>
-    </table>
+    <span class="statchip"><b>unbiased</b> — every panel shows its own tract’s video, F2 and TDx</span>
   </div>
 </section>
 
 <section id="sentences">
-  <h2>The twenty-five TIMIT sentences — four modalities, EMA coils, F2 + TDx</h2>
+  <h2>The ten exhibit sentences — four modalities, EMA coils, F2 + TDx</h2>
   
     <article class="card" id="s001" data-n="1"
              data-d="2.5741">

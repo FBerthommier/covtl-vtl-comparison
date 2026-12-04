@@ -15,7 +15,7 @@ USC-TIMIT speaker F1** (rtMRI + measured EMA) speaking the same prompts:
 Every HTML page in the repository is the **US English edition** and opens
 offline in any browser — no server, no external dependency. Start with the
 [showcase](https://fberthommier.github.io/covtl-vtl-comparison/showcase.html)
-(`showcase.html`, 451 KB): the **articulatory four-modality comparison** — videos,
+(`showcase.html`, 435 KB): the **articulatory four-modality comparison** — videos,
 F2 and TDx tracks, each panel from its own tract — of ten sentences.
 
 ## Quick access — all comparison pages (direct pointers)
@@ -35,8 +35,9 @@ every panel shows **its own tract's video, its own F2 track and its own TDx trac
 (the TT2 panel displays the TT2-inverted tract's own simulation: its F2, its wav and
 its TDx). Nothing is cross-contrasted between a neural sound and a physical video —
 the comparison cannot be biased toward (or against) the neural approach. Reduced
-from the four-modality campaign page; the full campaigns are in the table below and
-the 25-sentence self-contained sound page remains available as a zip (row 3).
+from the four-modality campaign page down to a single-paragraph presentation; the
+full campaigns are in the table below and the 25-sentence self-contained sound
+page remains available as a zip (row 3).
 
 ---
  On github.com itself, opening an HTML file always
@@ -46,7 +47,7 @@ first open; the relative-path editions are the fast entry points.
 
 | # | Page | Rendered (GitHub Pages) | File in this repository | Size |
 |---|---|---|---|---|
-| 0 | ⭐ **Showcase — unbiased articulatory four-modality comparison (10 sentences)** | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/showcase.html) | [`showcase.html`](showcase.html) | 451 KB |
+| 0 | ⭐ **Showcase — unbiased articulatory four-modality comparison (10 sentences)** | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/showcase.html) | [`showcase.html`](showcase.html) | 435 KB |
 | 1 | **TIMIT-25 four-modality — VTL / COVTL / real / TT2-inverted** (entry page) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_usctimit.html) | [`timit25/comparison_usctimit.html`](timit25/comparison_usctimit.html) | 582 KB |
 | 2 | TIMIT-25 self-contained, three modalities (150 media inline) | [rendered](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_embedded_usctimit.html) (heavy) | [`timit25/comparison_embedded_usctimit.html`](timit25/comparison_embedded_usctimit.html) | 87 MB |
 | 3 | TIMIT-25 self-contained, **four modalities** (200 media; download + unzip) | — (zip) | [`timit25/comparison_embedded_usctimit_4modality.zip`](timit25/comparison_embedded_usctimit_4modality.zip) ([zip direct](https://fberthommier.github.io/covtl-vtl-comparison/timit25/comparison_embedded_usctimit_4modality.zip)) | 84 MB |

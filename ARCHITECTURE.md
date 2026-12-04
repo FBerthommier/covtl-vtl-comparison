@@ -13,7 +13,7 @@ vtl_vs_covtl_campaign/
 ├── showcase.html                   # exhibit: unbiased articulatory comparison,
 │                                    #   10 sentences x 4 modalities (VTL / COVTL /
 │                                    #   real / TT2→VTL), each panel with its OWN
-│                                    #   video + F2 + TDx (451 KB, reduced from
+│                                    #   video + F2 + TDx (435 KB, reduced from
 │                                    #   timit25/comparison_usctimit.html)
 ├── ARCHITECTURE.md                  # this file
 ├── LICENSE                          # MIT - repository code
